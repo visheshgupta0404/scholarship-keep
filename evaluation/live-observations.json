@@ -1,0 +1,11 @@
+{
+  "observations": {
+    "requirements": 4,
+    "deadlinePresent": true,
+    "tuitionAmountPresent": true,
+    "bilingual": true
+  },
+  "unknownAnswerStatus": "not-stated",
+  "comparisonScope": "same-scope",
+  "note": "Small fictional authored-fixture smoke test; not general accuracy or user research."
+}

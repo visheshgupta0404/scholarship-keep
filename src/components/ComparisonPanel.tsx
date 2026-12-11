@@ -45,7 +45,10 @@ export function ComparisonPanel({
   const input = useRef<HTMLInputElement>(null);
   const previewRef = useRef(previews);
   previewRef.current = previews;
-  useEffect(() => () => previewRef.current.forEach(p => URL.revokeObjectURL(p.url)), []);
+  useEffect(
+    () => () => previewRef.current.forEach((p) => URL.revokeObjectURL(p.url)),
+    [],
+  );
   const all = [...original, ...documents];
   async function upload(files: File[]) {
     setBusy("Reading revised documents…");

@@ -3,7 +3,7 @@ import { bindings, defineConfig } from "cf/config";
 export default defineConfig({
   worker: {
     name: "scholarship-keep",
-    compatibilityDate: "2026-12-12",
+    compatibilityDate: "2026-12-08",
     entrypoint: "./worker/index.ts",
     assets: {
       notFoundHandling: "single-page-application",

@@ -1,0 +1,7 @@
+import fs from 'node:fs/promises';
+import {sampleDocuments} from '../shared/sample.ts';
+const base=process.env.APP_URL||'https://scholarship-keep.visheshg990.workers.dev';
+const d=structuredClone(sampleDocuments[0]);d.id='large-fixture';d.name='20-page fictional payload fixture';d.pages=d.pages.map((p,i)=>({...p,id:`large-p${i+1}`,method:'sample'}));
+const filler='This annex is fictional nonpersonal context for a payload-boundary test. It adds no scholarship condition, deadline, entitlement or required action. Only the renewal policy on the first two pages defines requirements. ';
+for(let i=3;i<=20;i++)d.pages.push({id:`large-p${i}`,page:i,text:`FICTIONAL ANNEX ${i}\n`+filler.repeat(9),method:'sample'});
+const chars=d.pages.reduce((n,p)=>n+p.text.length,0);const started=Date.now();const r=await fetch(`${base}/api/analyse`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({documents:[d]}),signal:AbortSignal.timeout(85000)});const result=await r.json();const report={runAt:new Date().toISOString(),base,pages:d.pages.length,characters:chars,status:r.status,durationMs:Date.now()-started,result,note:'Synthetic payload boundary, not unseen real-world document accuracy or a measured CPU profile.'};await fs.writeFile('evaluation/limits-smoke.json',JSON.stringify(report,null,2));console.log(JSON.stringify({pages:report.pages,characters:chars,status:r.status,durationMs:report.durationMs,error:result.error}));

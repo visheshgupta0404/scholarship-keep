@@ -1,5 +1,23 @@
 # Build status
 
+## Current state — 12 December 2026 IST
+
+App: https://scholarship-keep.visheshg990.workers.dev
+
+Repository: https://github.com/visheshgupta0404/scholarship-keep
+
+M0–M6 implemented and locally verified; public actual-AI browser flow passes. M7 materials prepared, including a local narrated live-app demo. Video not uploaded; entry not submitted. No paid plans activated. API key remains ignored locally and a server secret remotely.
+
+Checks: production build; 15 unit checks; 7 local browser tests; one additional actual-AI public browser flow. OCR succeeds on a synthetic printed page and rejects a blank image. Public 20-page/37,767-character payload returned HTTP 200.
+
+Known observed limitation: some unfamiliar model quotations fail strict source matching even after one bounded repair; results are withheld. EVALUATION.md records failures and a successful separate diagnostic, rather than claiming perfect accuracy. No real-user study, general accuracy or production CPU profile is claimed.
+
+Final source-preview fix: replaced the native PDF iframe (blank in headless recording) with PDF.js canvas rendering. Rebuilt, reran 15 unit checks and 7 local browser tests, deployed, and reran the actual-AI public flow including the canvas (passed, 14.5 seconds). Final deployed version: `ee92bd2f-8d30-4b30-8435-941b21867f17`.
+
+AI Studio account view confirms the supplied key's project is Free tier (billing not set up). Local narrated demo refreshed, 2:22.75, video/audio streams and representative frames inspected. No video upload or hackathon submission performed. Repository handover commit includes implementation, reproducible fixtures, scoped live evidence, evaluation limitations and submission/demo text.
+
+Later sections are chronological checkpoint notes, not the current deployment state.
+
 ## M0 — complete
 
 12 December 2026, approximately 00:40 IST: empty project workspace; Node 24.11.1, npm 11.6.2, Git 2.52.0. Deadline remains open. Rules reconfirmed; previous PS-03 reading retained. No environment Gemini key or Cloudflare authentication found. No existing code modified.

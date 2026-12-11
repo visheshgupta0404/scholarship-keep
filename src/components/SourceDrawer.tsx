@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { X, FileText, Check } from "lucide-react";
 import type { Citation, SourceDocument } from "../../shared/schema";
 import type { LocalFile } from "../documents";
+import { PDFPage } from "./PDFPage";
 export function SourceDrawer({
   citation,
   documents,
@@ -59,11 +60,7 @@ export function SourceDrawer({
       </p>
       {preview ? (
         preview.type === "application/pdf" ? (
-          <iframe
-            title="Original source page"
-            src={`${preview.url}#page=${page?.page}`}
-            className="source-preview"
-          />
+          <PDFPage url={preview.url} pageNumber={page?.page ?? 1} />
         ) : (
           <img
             src={preview.url}

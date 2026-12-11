@@ -11,4 +11,6 @@ Target 2:50; show the working product, not only slides. Use only fictional sampl
 - 2:30–2:45: Download calendar/print plan and prepare a clarification draft. Nothing is sent automatically.
 - 2:45–2:55: State only the actual measured test results and known limitations.
 
-Recording is pending. Use a clear browser window with no secrets or personal documents visible. Upload the final video only with user authorization; verify public viewing access.
+Recorded locally: `Scholarship-Keep-Demo.mp4`, duration **2:22.75**, using the actual deployed app, real model calls and fictional documents. Narration uses the stock Microsoft David synthetic voice. The recording script is in `scripts/record-demo.mjs`; narration generation uses Windows System.Speech. Source narration text is provided in `scripts/demo-narration.json`. Refreshed after replacing the blank native PDF preview with PDF.js canvas rendering.
+
+The video and raw assets are deliberately excluded from Git and have not been publicly uploaded. Upload only with the user's authorization and verify anyone-with-link playback before submission. See `demo-assets/recording.json` for capture details.

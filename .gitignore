@@ -13,3 +13,5 @@ test-results/
 *.log
 *.tsbuildinfo
 work/
+demo-assets/
+Scholarship-Keep-Demo.mp4

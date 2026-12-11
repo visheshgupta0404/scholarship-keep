@@ -1,0 +1,15 @@
+{
+  "url": "https://scholarship-keep.visheshg990.workers.dev",
+  "checkedAt": "2026-12-11T20:02:10.390Z",
+  "analysisProvenance": {
+    "mode": "live",
+    "model": "gemini-3.1-flash-lite",
+    "analysedAt": "2026-12-11T20:02:07.735Z",
+    "repairAttempt": 0
+  },
+  "requirementCount": 4,
+  "unknownAnswer": "not-stated",
+  "comparison": "Live result displays 22 January 2027",
+  "pageErrors": [],
+  "note": "One fictional policy browser flow, not a general accuracy estimate."
+}

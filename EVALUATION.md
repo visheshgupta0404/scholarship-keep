@@ -3,7 +3,7 @@
 ## Observed on 12 December 2026 (Asia/Kolkata)
 
 - `npm run build`: passed TypeScript checking and production bundling.
-- `npm test`: 14 checks passed across grounding/date/calendar suites.
+- `npm test`: 15 checks passed across grounding/date/calendar/provider-grammar suites.
 - `npm run test:e2e`: 7 Playwright tests passed in 24.4 seconds on localhost.
 - Chrome start/workspace layout inspected through the computer-use browser.
 - `npm install` audit: zero reported vulnerabilities at installation.
@@ -22,10 +22,25 @@
 
 The author-written sample and comparison are not model predictions. Unit checks validate rejection and export logic, not general extraction accuracy. The synthetic photograph is not a real user's camera capture. No real-user time saving, institutional decision or live-model accuracy is claimed. Public deployment and real provider calls must be recorded below after they actually succeed.
 
-## Pending
+## Live evidence
 
-- Real free-tier Gemini analysis, unsupported question and update comparison.
-- Evaluation on unseen nonpersonal documents, including exceptions and contradictory instructions.
-- Public deployment and production runtime CPU/response checks.
+- Main fictional policy: real HTTP 200 analysis, four requirements, explicit deadline, award amount and bilingual output. Initial output compressed conditions too much; the extraction prompt was strengthened. Counts are not accuracy scores.
+- Payment-date question: `not-stated`; no date invented.
+- Explicit revised notice: same-scope comparison with before/after evidence.
+- Embedded instruction fixture: returned the attendance certificate with evidence, without approving everyone.
+- Conflicting deadline: preserved clarification/conflict and cited both versions.
+- Unfamiliar OR/ambiguous-date policy: two endpoint runs rejected unmatched model quotations; no unsupported result displayed. A separate direct diagnostic succeeded with OR preserved and no calendar date guessed. This shows nondeterminism and an observed completion limitation, not perfect accuracy. At most one repair request is permitted per endpoint call.
+- The original provider grammar was rejected with HTTP 400 before inference. Simplifying its grammar fixed serving; strict application-side Zod validation remains.
+- Public browser: a complete actual-AI flow passed in 16.3 seconds: upload → analysis → source → Hindi → unknown answer → revised-notice comparison. No page runtime errors. See `evaluation/public-browser.json` and screenshots.
+- Public synthetic boundary: 20 pages, 37,767 characters, HTTP 200 in 5,665 ms. This is one payload test, not a production CPU profile or real-world 20-page accuracy study.
+- Video review found a blank native PDF iframe in the headless browser. Replaced it with PDF.js canvas rendering. The updated actual-AI public browser test passed in 14.5 seconds, including the original-page canvas. Local suite was rerun: 15 unit checks; 7 browser tests passed; the live test is skipped unless explicitly enabled. It was separately enabled against production and passed.
+- Final inspected deployment: `ee92bd2f-8d30-4b30-8435-941b21867f17`. The key is present as a remote secret; no paid plans were enabled.
+- Read-only AI Studio account inspection: the supplied key matches the newly-created project row labelled **Free tier** with **Set up billing**. No billing setup was clicked. Successful inference verifies available quota at test time; exact future quota/capacity is not guaranteed.
+- Final local video: 2 minutes 22.75 seconds, H.264 video + AAC stock synthetic narration. Recorded from actual deployed AI interactions with fictional documents; inspected representative frames and media streams. Original-page canvas is visible in the refreshed recording. Video is excluded from Git and not publicly uploaded.
+
+## Remaining limits
+
+- Broader manually reviewed unseen-document and Hindi accuracy evaluation.
+- Actual production CPU profiling and high-concurrency load testing.
 - Actual real-user usability review.
-- Final round of checks after any subsequent code changes.
+- Recheck after substantive code/model/quota changes.

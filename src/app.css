@@ -1473,6 +1473,18 @@ summary .pill {
   font-size: 13px;
   line-height: 1.8;
 }
+.pdf-page {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+.pdf-page canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
 .print-plan {
   display: none;
 }

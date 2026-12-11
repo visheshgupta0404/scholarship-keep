@@ -10,7 +10,11 @@ Edvinci AI Hackathon 2026 · PS-03: AI for local communities · solo entry by Vi
 
 Local app: http://127.0.0.1:5173
 
-Public URL and repository URL: pending authentication/publication. Do not interpret the local demo as a completed live submission.
+Public app: https://scholarship-keep.visheshg990.workers.dev
+
+Public repository: https://github.com/visheshgupta0404/scholarship-keep
+
+Verified using real Gemini calls and fictional documents. This is not a submitted hackathon entry.
 
 ## Try it
 
@@ -33,7 +37,7 @@ Public URL and repository URL: pending authentication/publication. Do not interp
 - IndexedDB opt-in, restore and clearing; original binary files are not persisted.
 - Responsive light interface, native modal source viewer, keyboard focus and labelled inputs.
 
-Live model quality and deployment verification are tracked separately in STATUS.md and EVALUATION.md. There is no hidden model mock or automatic sample substitution.
+Actual live checks are recorded in STATUS.md and EVALUATION.md. There is no hidden model mock or automatic sample substitution. A schema/source failure permits one bounded repair request; if validation still fails, the output is withheld.
 
 ## Run locally
 
@@ -91,11 +95,11 @@ Limits: 3 files, 20 total pages, 6 scanned/photo pages, 10 MB total input, 40,00
 
 ## Deploy for free
 
-Read the current Cloudflare Free plan and ensure billing upgrades are not enabled. Authenticate with `npx cf auth login`. Build with `npm run build`. Set the server secret through Cloudflare or `cf deploy --secrets-file` using the installed CLI’s documented JSON format, then deploy Cloudflare Build Output with `npm run deploy`.
+Read the current Cloudflare Free plan and ensure billing upgrades are not enabled. Authenticate with `npx cf auth login`. Build with `npm run build`. Set GEMINI_API_KEY as a server secret through Cloudflare or an ignored JSON secrets file containing only that key, then deploy Cloudflare Build Output with `npm run deploy`. GEMINI_MODEL is a nonsecret configuration value: do not upload it as a secret. The account subscription check returned no paid subscriptions during setup.
 
 This is a cf-config project, not a Wrangler project. Do not create a competing Wrangler configuration. The installed cf CLI lacks the `init` command mentioned in its own readme; configuration was authored against installed package types.
 
-Production compatibility date: 2026-12-12. The bundled local runtime initially supports 2026-12-08, so Vite applies a dev-only override. The same application code is used; a deployed production check remains necessary.
+Runtime compatibility target: 2026-12-08, matching the installed runtime in both development and production. The actual build/commit dates remain 12 December 2026 IST. Cloudflare rejected a 12 December compatibility target because its UTC date was still 11 December; runtime compatibility is not a claim about when project code was written.
 
 ## Samples and evaluation
 
@@ -111,7 +115,8 @@ Runtime AI: Gemini via its REST API. Open-source dependencies: React, React DOM,
 
 - No institution integration, renewal approval, automatic application or email sending.
 - No real-user study or proven reduction in missed renewals.
-- Hindi accuracy, extraction accuracy on unfamiliar documents and free AI quotas require live evaluation.
+- Live checks cover the fictional policy and a few adversarial cases, not general Hindi/extraction accuracy or guaranteed future quota.
+- An unfamiliar OR/ambiguous-date case was rejected for unmatched quotations even with bounded repair; a separate diagnostic run succeeded. Strict grounding sometimes withholds otherwise partially useful output. This limitation is disclosed in EVALUATION.md.
 - Scope/conflict detection remains AI-assisted, with cited evidence and uncertainty.
 - Comparison results are not automatically applied to the original checklist or calendar.
 - No automatic background reminders; .ics is a user-initiated export.

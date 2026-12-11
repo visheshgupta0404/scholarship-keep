@@ -10,31 +10,34 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "deploy": "cf deploy --prebuilt",
-    "fixtures": "node scripts/fixtures.mjs"
+    "fixtures": "node scripts/fixtures.mjs",
+    "test:live": "playwright test tests/e2e/live.spec.ts",
+    "format:check": "prettier --check src shared worker tests *.ts"
   },
   "dependencies": {
-    "lucide-react": "^0.577.0",
-    "pdfjs-dist": "^6.5.438",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "tesseract.js": "^7.0.0",
-    "zod": "^4.6.7"
+    "lucide-react": "0.577.0",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tesseract.js": "7.0.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^2.0.3",
-    "@cloudflare/workers-types": "^5.20261209.1",
-    "@playwright/test": "latest",
-    "@tailwindcss/vite": "latest",
-    "@types/node": "latest",
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@cloudflare/vite-plugin": "2.0.3",
+    "@cloudflare/workers-types": "5.20261209.1",
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
     "cf": "1.1.0",
-    "pdf-lib": "latest",
-    "prettier": "^3.10.2",
-    "tailwindcss": "latest",
-    "typescript": "latest",
-    "vite": "^8.4.2",
-    "vitest": "latest"
+    "ffmpeg-static": "5.3.0",
+    "pdf-lib": "1.17.1",
+    "prettier": "3.10.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
   }
 }

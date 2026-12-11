@@ -5,13 +5,13 @@ Build: 12–13 December 2026, Asia/Kolkata. Official deadline: 13 December, 21:0
 ## Milestones
 
 - [x] M0: inspect workspace, rules, toolchain, free architecture and credential availability.
-- [ ] M1: minimal frontend/API, PDF and photograph extraction, real AI request, public deployment.
-- [ ] M2: typed source-grounded extraction and evidence viewer; adversarial logic checks.
-- [ ] M3: all seven PS-03 requirements: multipage PDF/photo, two languages, facts, checklist, cited Q&A, risky-term explanations and advice boundary; consent/deletion.
-- [ ] M4: revised-notice comparison, applicability/conflicts, clarification draft.
-- [ ] M5: printable plan, calendar export, responsive accessible UI.
-- [ ] M6: fixture and browser verification with honest results.
-- [ ] M7: README, samples, demo material, public repo/live URL checks and handover.
+- [x] M1: minimal frontend/API, PDF and photograph extraction, real AI request, public deployment.
+- [x] M2: typed source-grounded extraction and evidence viewer; adversarial logic checks.
+- [x] M3: all seven PS-03 requirements: multipage PDF/photo, two languages, facts, checklist, cited Q&A, risky-term explanations and advice boundary; consent/deletion.
+- [x] M4: revised-notice comparison, applicability/conflicts, clarification draft.
+- [x] M5: printable plan, calendar export, responsive accessible UI.
+- [x] M6: fixture and browser verification with honest results.
+- [x] M7: README, samples, local narrated demo, public repo/live URL checks and handover. Public video upload and hackathon submission await explicit user authorization.
 
 Each milestone: implement increment → verify behaviour → fix → record evidence → commit. Dependencies blocked by credentials remain explicitly pending; continue independent work only.
 

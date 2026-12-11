@@ -1,0 +1,226 @@
+{
+  "runAt": "2026-12-11T19:55:41.373Z",
+  "base": "https://scholarship-keep.visheshg990.workers.dev",
+  "pages": 20,
+  "characters": 37767,
+  "status": 200,
+  "durationMs": 5665,
+  "result": {
+    "data": {
+      "title": {
+        "en": "Udaya Student Scholarship Renewal Policy",
+        "hi": "उदय छात्रवृत्ति नवीनीकरण नीति"
+      },
+      "summary": [
+        {
+          "text": {
+            "en": "The Udaya Student Scholarship provides an annual award of INR 40,000 for tuition fees only, excluding living expenses.",
+            "hi": "उदय छात्रवृत्ति केवल शिक्षण शुल्क के लिए 40,000 रुपये का वार्षिक पुरस्कार प्रदान करती है, जिसमें रहने का खर्च शामिल नहीं है।"
+          },
+          "citations": [
+            {
+              "passageId": "large-p1",
+              "quote": "The annual award is INR 40,000 for tuition fees only. Hostel, meals, transport and other living expenses are not covered."
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Renewal is subject to academic and attendance performance, with specific documentation required by the deadline.",
+            "hi": "नवीनीकरण शैक्षणिक और उपस्थिति प्रदर्शन के अधीन है, जिसके लिए समय सीमा तक विशिष्ट दस्तावेज आवश्यक हैं।"
+          },
+          "citations": [
+            {
+              "passageId": "large-p1",
+              "quote": "Renewal requires a CGPA of at least 7.5 AND attendance of at least 75 percent in the preceding academic year."
+            },
+            {
+              "passageId": "large-p2",
+              "quote": "Submit the renewal form and required documents by 15 January 2027 through the institution's scholarship portal."
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "id": "award-amount",
+          "label": {
+            "en": "Annual award amount",
+            "hi": "वार्षिक पुरस्कार राशि"
+          },
+          "value": "INR 40,000",
+          "kind": "amount",
+          "citations": [
+            {
+              "passageId": "large-p1",
+              "quote": "The annual award is INR 40,000 for tuition fees only."
+            }
+          ]
+        },
+        {
+          "id": "renewal-deadline",
+          "label": {
+            "en": "Renewal submission deadline",
+            "hi": "नवीनीकरण जमा करने की अंतिम तिथि"
+          },
+          "value": "15 January 2027",
+          "kind": "deadline",
+          "citations": [
+            {
+              "passageId": "large-p2",
+              "quote": "Submit the renewal form and required documents by 15 January 2027"
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "id": "req-academic-attendance",
+          "title": {
+            "en": "Academic and attendance standards",
+            "hi": "शैक्षणिक और उपस्थिति मानक"
+          },
+          "explanation": {
+            "en": "Renewal requires a CGPA of at least 7.5 AND attendance of at least 75 percent in the preceding academic year.",
+            "hi": "नवीनीकरण के लिए पिछले शैक्षणिक वर्ष में कम से कम 7.5 का सीजीपीए और कम से कम 75 प्रतिशत उपस्थिति आवश्यक है।"
+          },
+          "action": {
+            "en": "Maintain the required CGPA and attendance levels.",
+            "hi": "आवश्यक सीजीपीए और उपस्थिति स्तर बनाए रखें।"
+          },
+          "evidence": {
+            "en": "Preceding year's transcript AND an attendance certificate signed by the department.",
+            "hi": "पिछले वर्ष की ट्रांसक्रिप्ट और विभाग द्वारा हस्ताक्षरित उपस्थिति प्रमाण पत्र।"
+          },
+          "condition": null,
+          "obligation": "required",
+          "deadlineText": null,
+          "deadlineISO": null,
+          "consequence": {
+            "en": "Meeting only one condition is not sufficient for renewal.",
+            "hi": "नवीनीकरण के लिए केवल एक शर्त पूरी करना पर्याप्त नहीं है।"
+          },
+          "needsClarification": false,
+          "citations": [
+            {
+              "passageId": "large-p1",
+              "quote": "Renewal requires a CGPA of at least 7.5 AND attendance of at least 75 percent in the preceding academic year. Meeting only one condition is not sufficient."
+            },
+            {
+              "passageId": "large-p1",
+              "quote": "Attach the preceding year's transcript AND an attendance certificate signed by the department."
+            }
+          ]
+        },
+        {
+          "id": "req-submission",
+          "title": {
+            "en": "Renewal submission",
+            "hi": "नवीनीकरण जमा करना"
+          },
+          "explanation": {
+            "en": "Submit the renewal form and required documents through the institution's scholarship portal.",
+            "hi": "संस्थान के छात्रवृत्ति पोर्टल के माध्यम से नवीनीकरण फॉर्म और आवश्यक दस्तावेज जमा करें।"
+          },
+          "action": {
+            "en": "Submit via the portal by the deadline.",
+            "hi": "अंतिम तिथि तक पोर्टल के माध्यम से जमा करें।"
+          },
+          "evidence": {
+            "en": "Renewal form and required documents.",
+            "hi": "नवीनीकरण फॉर्म और आवश्यक दस्तावेज।"
+          },
+          "condition": null,
+          "obligation": "required",
+          "deadlineText": "15 January 2027",
+          "deadlineISO": "2027-01-15",
+          "consequence": {
+            "en": "Late applications will not be considered unless the scholarship office grants a written extension.",
+            "hi": "देर से प्राप्त आवेदनों पर विचार नहीं किया जाएगा जब तक कि छात्रवृत्ति कार्यालय लिखित विस्तार प्रदान न करे।"
+          },
+          "needsClarification": false,
+          "citations": [
+            {
+              "passageId": "large-p2",
+              "quote": "Submit the renewal form and required documents by 15 January 2027 through the institution's scholarship portal. Late applications will not be considered unless the scholarship office grants a written extension."
+            }
+          ]
+        },
+        {
+          "id": "req-other-awards",
+          "title": {
+            "en": "Disclosure of other tuition awards",
+            "hi": "अन्य शिक्षण पुरस्कारों का प्रकटीकरण"
+          },
+          "explanation": {
+            "en": "A student cannot receive this award and another tuition scholarship for the same period.",
+            "hi": "एक छात्र एक ही अवधि के लिए यह पुरस्कार और कोई अन्य शिक्षण छात्रवृत्ति प्राप्त नहीं कर सकता है।"
+          },
+          "action": {
+            "en": "Declare any other tuition scholarship and contact the office before accepting an overlapping award.",
+            "hi": "किसी भी अन्य शिक्षण छात्रवृत्ति की घोषणा करें और ओवरलैपिंग पुरस्कार स्वीकार करने से पहले कार्यालय से संपर्क करें।"
+          },
+          "evidence": null,
+          "condition": null,
+          "obligation": "required",
+          "deadlineText": null,
+          "deadlineISO": null,
+          "consequence": null,
+          "needsClarification": false,
+          "citations": [
+            {
+              "passageId": "large-p2",
+              "quote": "Declare any other tuition scholarship for the same academic year. A student cannot receive this award and another tuition scholarship for the same period; contact the office before accepting an overlapping award."
+            }
+          ]
+        },
+        {
+          "id": "req-medical-exception",
+          "title": {
+            "en": "Medical exception for attendance",
+            "hi": "उपस्थिति के लिए चिकित्सा अपवाद"
+          },
+          "explanation": {
+            "en": "Students with attendance from 70 percent to below 75 percent may request a medical exception.",
+            "hi": "70 प्रतिशत से 75 प्रतिशत से कम उपस्थिति वाले छात्र चिकित्सा अपवाद का अनुरोध कर सकते हैं।"
+          },
+          "action": {
+            "en": "Submit a medical certificate and written approval from the scholarship office.",
+            "hi": "चिकित्सा प्रमाण पत्र और छात्रवृत्ति कार्यालय से लिखित अनुमोदन जमा करें।"
+          },
+          "evidence": {
+            "en": "Medical certificate and written office approval.",
+            "hi": "चिकित्सा प्रमाण पत्र और कार्यालय से लिखित अनुमोदन।"
+          },
+          "condition": {
+            "en": "Attendance between 70 percent and below 75 percent.",
+            "hi": "70 प्रतिशत से 75 प्रतिशत से कम के बीच उपस्थिति।"
+          },
+          "obligation": "conditional",
+          "deadlineText": null,
+          "deadlineISO": null,
+          "consequence": {
+            "en": "The exception is not automatic.",
+            "hi": "अपवाद स्वचालित नहीं है।"
+          },
+          "needsClarification": false,
+          "citations": [
+            {
+              "passageId": "large-p1",
+              "quote": "Students with attendance from 70 percent to below 75 percent may request a medical exception by submitting a medical certificate and written approval from the scholarship office. The exception is not automatic."
+            }
+          ]
+        }
+      ],
+      "concerns": [],
+      "missing": []
+    },
+    "provenance": {
+      "mode": "live",
+      "model": "gemini-3.1-flash-lite",
+      "analysedAt": "2026-12-11T19:55:44.209Z",
+      "repairAttempt": 0
+    }
+  },
+  "note": "Synthetic payload boundary, not unseen real-world document accuracy or a measured CPU profile."
+}
