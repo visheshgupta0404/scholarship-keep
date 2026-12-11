@@ -26,14 +26,18 @@ import { SourceDrawer } from "./SourceDrawer";
 
 export function ComparisonPanel({
   original,
+  originalPreviews,
   lang,
   example,
   onError,
+  onRebuild,
 }: {
   original: SourceDocument[];
+  originalPreviews: LocalFile[];
   lang: Language;
   example: boolean;
   onError: (message: string) => void;
+  onRebuild: (documents: SourceDocument[], previews: LocalFile[]) => boolean;
 }) {
   const [documents, setDocuments] = useState<SourceDocument[]>([]);
   const [previews, setPreviews] = useState<LocalFile[]>([]);
@@ -266,13 +270,29 @@ export function ComparisonPanel({
             The original plan and its calendar dates have not been overwritten.
             Confirm applicability before using a revised deadline.
           </p>
+          {result.applicability === "same-scope" &&
+          !result.changes.some((c) => c.requiresClarification) ? (
+            <button
+              className="button secondary"
+              onClick={() => {
+                if (onRebuild(documents, previews)) previewRef.current = [];
+              }}
+            >
+              Review documents and rebuild plan <ArrowRight size={16} />
+            </button>
+          ) : (
+            <p className="clarification-note">
+              Resolve applicability or conflicting instructions with the
+              scholarship office before rebuilding.
+            </p>
+          )}
         </div>
       ) : null}
       {source ? (
         <SourceDrawer
           citation={source}
           documents={all}
-          previews={previews}
+          previews={[...originalPreviews, ...previews]}
           onClose={() => setSource(null)}
         />
       ) : null}

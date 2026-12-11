@@ -44,6 +44,11 @@ export function checkCitations(refs: Citation[], documents: SourceDocument[]) {
   }
 }
 export function parseExplicitDate(value: string): string | null {
+  // A range or multiple alternatives must never become a guessed calendar date.
+  const dates = value.match(
+    /\b20\d{2}-\d{2}-\d{2}\b|\b\d{1,2}\s+(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+20\d{2}\b/gi,
+  );
+  if (dates?.length !== 1) return null;
   const months = [
     "january",
     "february",

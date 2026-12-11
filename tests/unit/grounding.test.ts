@@ -61,6 +61,8 @@ describe("source-grounded analysis", () => {
   });
   it("keeps relative/ambiguous and impossible dates out of calendars", () => {
     expect(parseExplicitDate("within 7 days")).toBeNull();
+    expect(parseExplicitDate("15 January 2027 to 22 January 2027")).toBeNull();
+    expect(parseExplicitDate("2027-01-15 or 2027-01-22")).toBeNull();
     expect(parseExplicitDate("01/02/2027")).toBeNull();
     expect(parseExplicitDate("31 February 2027")).toBeNull();
     expect(parseExplicitDate("15 January 2027")).toBe("2027-01-15");

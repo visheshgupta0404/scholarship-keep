@@ -22,6 +22,22 @@ test("prewritten version comparison has before/after evidence and keeps original
   await expect(page.locator(".change-card")).toContainText("22 January 2027");
   await page.getByRole("button", { name: "Overview", exact: true }).click();
   await expect(page.locator(".fact-grid")).toContainText("15 January 2027");
+  await page
+    .getByRole("button", { name: "Compare update", exact: true })
+    .click();
+  await expect(page.locator(".change-card")).toContainText("22 January 2027");
+  await page
+    .getByRole("button", { name: "Review documents and rebuild plan" })
+    .click();
+  await expect(
+    page.getByText("Previous checklist progress was cleared.", {
+      exact: false,
+    }),
+  ).toBeVisible();
+  await expect(page.locator(".review-document")).toHaveCount(2);
+  await expect(page.locator(".review-document").last()).toContainText(
+    "Udaya revised notice",
+  );
 });
 test("calendar download, print content and editable clarification draft", async ({
   page,
@@ -60,13 +76,11 @@ test("photographed printed page is OCRed; unreadable page fails honestly", async
   const photo = await page.locator("article").screenshot();
   await fs.writeFile("public/samples/printed-notice.png", photo);
   await page.goto("/");
-  await page
-    .getByLabel("Upload scholarship documents")
-    .setInputFiles({
-      name: "printed-notice.png",
-      mimeType: "image/png",
-      buffer: photo,
-    });
+  await page.getByLabel("Upload scholarship documents").setInputFiles({
+    name: "printed-notice.png",
+    mimeType: "image/png",
+    buffer: photo,
+  });
   await expect(
     page.getByRole("heading", { name: "Check what was read." }),
   ).toBeVisible({ timeout: 150000 });
@@ -80,13 +94,11 @@ test("photographed printed page is OCRed; unreadable page fails honestly", async
   const blank = await page.screenshot();
   await fs.writeFile("public/samples/unreadable-page.png", blank);
   await page.goto("/");
-  await page
-    .getByLabel("Upload scholarship documents")
-    .setInputFiles({
-      name: "unreadable.png",
-      mimeType: "image/png",
-      buffer: blank,
-    });
+  await page.getByLabel("Upload scholarship documents").setInputFiles({
+    name: "unreadable.png",
+    mimeType: "image/png",
+    buffer: blank,
+  });
   await expect(page.getByRole("alert")).toContainText(
     "too little readable text",
     { timeout: 150000 },

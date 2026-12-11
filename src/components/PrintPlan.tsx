@@ -27,8 +27,8 @@ export function PrintPlan({
           : "AI-assisted interpretation; check original documents"}
       </p>
       <p>
-        Based on the original analysed document set. A separately compared
-        update is not automatically applied.
+        Based on the current analysed document set. A separately compared update
+        is not automatically applied.
       </p>
       {a.requirements.map((r) => (
         <section key={r.id}>
@@ -70,9 +70,22 @@ export function PrintPlan({
       ))}
       <h2>Terms worth checking</h2>
       {a.concerns.map((c) => (
-        <p key={c.id}>
-          <strong>{c.title[lang]}:</strong> {c.explanation[lang]}
-        </p>
+        <section key={c.id}>
+          <p>
+            <strong>{c.title[lang]}:</strong> {c.explanation[lang]}
+          </p>
+          {c.citations.map((ref, i) => {
+            const doc = documents.find((d) =>
+              d.pages.some((p) => p.id === ref.passageId),
+            );
+            const page = doc?.pages.find((p) => p.id === ref.passageId);
+            return (
+              <blockquote key={i}>
+                {doc?.name}, page {page?.page}: “{ref.quote}”
+              </blockquote>
+            );
+          })}
+        </section>
       ))}
       <h2>Not stated / clarify</h2>
       <ul>

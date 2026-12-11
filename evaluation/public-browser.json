@@ -1,10 +1,10 @@
 {
   "url": "https://scholarship-keep.visheshg990.workers.dev",
-  "checkedAt": "2026-12-11T20:02:10.390Z",
+  "checkedAt": "2026-12-11T20:20:38.559Z",
   "analysisProvenance": {
     "mode": "live",
     "model": "gemini-3.1-flash-lite",
-    "analysedAt": "2026-12-11T20:02:07.735Z",
+    "analysedAt": "2026-12-11T20:20:37.307Z",
     "repairAttempt": 0
   },
   "requirementCount": 4,

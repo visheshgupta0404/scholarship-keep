@@ -1114,13 +1114,47 @@ export default function App() {
                 ) : null}
               </section>
             ) : null}
-            {tab === "compare" && a ? (
-              <ComparisonPanel
-                original={docs}
-                lang={lang}
-                example={state.mode === "example"}
-                onError={setError}
-              />
+            {a ? (
+              <div hidden={tab !== "compare"}>
+                <ComparisonPanel
+                  key={docs.map((d) => d.id).join("|")}
+                  original={docs}
+                  originalPreviews={previews}
+                  lang={lang}
+                  example={state.mode === "example"}
+                  onError={setError}
+                  onRebuild={(updates, files) => {
+                    try {
+                      const documents = [...docs, ...updates];
+                      checkDocuments(documents);
+                      setPreviews((current) => [...current, ...files]);
+                      patch({
+                        documents,
+                        analysis: null,
+                        statuses: {},
+                        mode: null,
+                        model: "",
+                      });
+                      setAnswers([]);
+                      cache.current.clear();
+                      setConsent(false);
+                      setTab("documents");
+                      setError("");
+                      setNotice(
+                        "Original and revised documents are ready for review. Confirm the text, then build a new plan. Previous checklist progress was cleared.",
+                      );
+                      return true;
+                    } catch (e) {
+                      setError(
+                        e instanceof Error
+                          ? e.message
+                          : "Could not prepare the revised plan.",
+                      );
+                      return false;
+                    }
+                  }}
+                />
+              </div>
             ) : null}
             {tab === "checklist" && a ? (
               <ExportPanel

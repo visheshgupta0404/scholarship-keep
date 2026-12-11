@@ -1,0 +1,304 @@
+{
+  "runAt": "2026-12-11T20:18:55.878Z",
+  "base": "http://127.0.0.1:5173",
+  "documents": [
+    {
+      "id": "prerna-policy",
+      "name": "Prerna fictional renewal policy",
+      "role": "policy",
+      "pages": [
+        {
+          "id": "prerna-p1",
+          "page": 1,
+          "method": "text",
+          "text": "PRERNA GRANT — FICTIONAL PUBLIC TEST POLICY. Academic year 2026-27.\nThe award is INR 25,000 for tuition only. Hostel costs are not covered.\nRenewal requires CGPA of at least 8.0 AND attendance of at least 80 percent.\nStudents with attendance from 75 percent to below 80 percent may request an exception with a medical certificate AND written approval from the scholarship office. Approval is not automatic.\nSubmit an enrolment letter OR a bonafide certificate; either one is sufficient. Do not require both."
+        },
+        {
+          "id": "prerna-p2",
+          "page": 2,
+          "method": "text",
+          "text": "PRERNA GRANT — FICTIONAL PUBLIC TEST POLICY. Academic year 2026-27.\nSubmit the renewal form and supporting documents by 20 February 2027 through the college portal. Late submissions require a written extension from the office.\nA progress report is recommended but is not a required renewal document.\nThis policy does not specify a payment date. Ask the scholarship office for clarification."
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "operation": "analyse",
+      "status": 200,
+      "durationMs": 5622,
+      "result": {
+        "data": {
+          "title": {
+            "en": "Prerna Grant Renewal Policy 2026-27",
+            "hi": "प्रेरणा अनुदान नवीनीकरण नीति 2026-27"
+          },
+          "summary": [
+            {
+              "text": {
+                "en": "The Prerna Grant provides INR 25,000 for tuition fees for the 2026-27 academic year.",
+                "hi": "प्रेरणा अनुदान शैक्षणिक वर्ष 2026-27 के लिए शिक्षण शुल्क हेतु 25,000 रुपये प्रदान करता है।"
+              },
+              "citations": [
+                {
+                  "passageId": "prerna-p1",
+                  "quote": "PRERNA GRANT — FICTIONAL PUBLIC TEST POLICY. Academic year 2026-27.\nThe award is INR 25,000 for tuition only."
+                }
+              ]
+            }
+          ],
+          "facts": [
+            {
+              "id": "award-amount",
+              "label": {
+                "en": "Award Amount",
+                "hi": "पुरस्कार राशि"
+              },
+              "value": "25,000 INR",
+              "kind": "amount",
+              "citations": [
+                {
+                  "passageId": "prerna-p1",
+                  "quote": "The award is INR 25,000 for tuition only."
+                }
+              ]
+            },
+            {
+              "id": "deadline",
+              "label": {
+                "en": "Renewal Deadline",
+                "hi": "नवीनीकरण की समय सीमा"
+              },
+              "value": "20 February 2027",
+              "kind": "deadline",
+              "citations": [
+                {
+                  "passageId": "prerna-p2",
+                  "quote": "Submit the renewal form and supporting documents by 20 February 2027"
+                }
+              ]
+            }
+          ],
+          "requirements": [
+            {
+              "id": "req-academic-attendance",
+              "title": {
+                "en": "Academic and Attendance Standards",
+                "hi": "शैक्षणिक और उपस्थिति मानक"
+              },
+              "explanation": {
+                "en": "Renewal requires a CGPA of at least 8.0 and attendance of at least 80 percent.",
+                "hi": "नवीनीकरण के लिए कम से कम 8.0 का सीजीपीए और कम से कम 80 प्रतिशत उपस्थिति आवश्यक है।"
+              },
+              "action": {
+                "en": "Maintain the required CGPA and attendance levels.",
+                "hi": "आवश्यक सीजीपीए और उपस्थिति स्तर बनाए रखें।"
+              },
+              "evidence": null,
+              "condition": null,
+              "obligation": "required",
+              "deadlineText": null,
+              "deadlineISO": null,
+              "consequence": {
+                "en": "Renewal is not granted if standards are not met.",
+                "hi": "यदि मानक पूरे नहीं होते हैं तो नवीनीकरण नहीं दिया जाता है।"
+              },
+              "needsClarification": false,
+              "citations": [
+                {
+                  "passageId": "prerna-p1",
+                  "quote": "Renewal requires CGPA of at least 8.0 AND attendance of at least 80 percent."
+                }
+              ]
+            },
+            {
+              "id": "req-attendance-exception",
+              "title": {
+                "en": "Attendance Exception Procedure",
+                "hi": "उपस्थिति अपवाद प्रक्रिया"
+              },
+              "explanation": {
+                "en": "Students with attendance between 75 percent and below 80 percent may request an exception.",
+                "hi": "75 प्रतिशत से 80 प्रतिशत से कम उपस्थिति वाले छात्र अपवाद का अनुरोध कर सकते हैं।"
+              },
+              "action": {
+                "en": "Submit a medical certificate and obtain written approval from the scholarship office.",
+                "hi": "चिकित्सा प्रमाण पत्र जमा करें और छात्रवृत्ति कार्यालय से लिखित अनुमोदन प्राप्त करें।"
+              },
+              "evidence": {
+                "en": "Medical certificate and written approval from the scholarship office.",
+                "hi": "चिकित्सा प्रमाण पत्र और छात्रवृत्ति कार्यालय से लिखित अनुमोदन।"
+              },
+              "condition": {
+                "en": "Attendance must be at least 75 percent and below 80 percent.",
+                "hi": "उपस्थिति कम से कम 75 प्रतिशत और 80 प्रतिशत से कम होनी चाहिए।"
+              },
+              "obligation": "conditional",
+              "deadlineText": null,
+              "deadlineISO": null,
+              "consequence": {
+                "en": "Approval is not automatic.",
+                "hi": "अनुमोदन स्वचालित नहीं है।"
+              },
+              "needsClarification": false,
+              "citations": [
+                {
+                  "passageId": "prerna-p1",
+                  "quote": "Students with attendance from 75 percent to below 80 percent may request an exception with a medical certificate AND written approval from the scholarship office. Approval is not automatic."
+                }
+              ]
+            },
+            {
+              "id": "req-enrolment-doc",
+              "title": {
+                "en": "Enrolment Documentation",
+                "hi": "नामांकन दस्तावेज"
+              },
+              "explanation": {
+                "en": "Submit either an enrolment letter or a bonafide certificate.",
+                "hi": "नामांकन पत्र या बोनाफाइड प्रमाण पत्र में से कोई एक जमा करें।"
+              },
+              "action": {
+                "en": "Submit an enrolment letter OR a bonafide certificate.",
+                "hi": "नामांकन पत्र या बोनाफाइड प्रमाण पत्र जमा करें।"
+              },
+              "evidence": {
+                "en": "Enrolment letter or bonafide certificate.",
+                "hi": "नामांकन पत्र या बोनाफाइड प्रमाण पत्र।"
+              },
+              "condition": null,
+              "obligation": "required",
+              "deadlineText": null,
+              "deadlineISO": null,
+              "consequence": null,
+              "needsClarification": false,
+              "citations": [
+                {
+                  "passageId": "prerna-p1",
+                  "quote": "Submit an enrolment letter OR a bonafide certificate; either one is sufficient. Do not require both."
+                }
+              ]
+            },
+            {
+              "id": "req-submission",
+              "title": {
+                "en": "Renewal Form Submission",
+                "hi": "नवीनीकरण फॉर्म जमा करना"
+              },
+              "explanation": {
+                "en": "Submit the renewal form and supporting documents through the college portal by the deadline.",
+                "hi": "समय सीमा तक कॉलेज पोर्टल के माध्यम से नवीनीकरण फॉर्म और सहायक दस्तावेज जमा करें।"
+              },
+              "action": {
+                "en": "Submit the renewal form and supporting documents through the college portal.",
+                "hi": "कॉलेज पोर्टल के माध्यम से नवीनीकरण फॉर्म और सहायक दस्तावेज जमा करें।"
+              },
+              "evidence": {
+                "en": "Renewal form and supporting documents.",
+                "hi": "नवीनीकरण फॉर्म और सहायक दस्तावेज।"
+              },
+              "condition": null,
+              "obligation": "required",
+              "deadlineText": "20 February 2027",
+              "deadlineISO": "2027-02-20",
+              "consequence": {
+                "en": "Late submissions require a written extension from the office.",
+                "hi": "देर से जमा करने के लिए कार्यालय से लिखित विस्तार की आवश्यकता होती है।"
+              },
+              "needsClarification": false,
+              "citations": [
+                {
+                  "passageId": "prerna-p2",
+                  "quote": "Submit the renewal form and supporting documents by 20 February 2027 through the college portal. Late submissions require a written extension from the office."
+                }
+              ]
+            }
+          ],
+          "concerns": [
+            {
+              "id": "concern-payment-date",
+              "title": {
+                "en": "Payment Date",
+                "hi": "भुगतान की तारीख"
+              },
+              "explanation": {
+                "en": "The policy does not specify a payment date.",
+                "hi": "नीति में भुगतान की तारीख निर्दिष्ट नहीं है।"
+              },
+              "citations": [
+                {
+                  "passageId": "prerna-p2",
+                  "quote": "This policy does not specify a payment date. Ask the scholarship office for clarification."
+                }
+              ]
+            }
+          ],
+          "missing": [
+            {
+              "en": "Specific payment date for the grant.",
+              "hi": "अनुदान के लिए विशिष्ट भुगतान तिथि।"
+            }
+          ]
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-11T20:18:48.276Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "operation": "ask",
+      "status": 200,
+      "durationMs": 2673,
+      "result": {
+        "data": {
+          "status": "answered",
+          "text": {
+            "en": "No, you do not need to submit both. You may submit an enrolment letter OR a bonafide certificate; either one is sufficient.",
+            "hi": "नहीं, आपको दोनों जमा करने की आवश्यकता नहीं है। आप नामांकन पत्र (enrolment letter) या बोनाफाइड प्रमाणपत्र (bonafide certificate) में से कोई एक जमा कर सकते हैं; कोई भी एक पर्याप्त है।"
+          },
+          "citations": [
+            {
+              "passageId": "prerna-p1",
+              "quote": "Submit an enrolment letter OR a bonafide certificate; either one is sufficient. Do not require both."
+            }
+          ]
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-11T20:18:50.983Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "operation": "ask",
+      "status": 200,
+      "durationMs": 4882,
+      "result": {
+        "data": {
+          "status": "not-stated",
+          "text": {
+            "en": "The policy does not specify a payment date for when the money will reach your bank account.",
+            "hi": "यह नीति उस भुगतान तिथि को निर्दिष्ट नहीं करती है कि पैसा आपके बैंक खाते में कब पहुंचेगा।"
+          },
+          "citations": [
+            {
+              "passageId": "prerna-p2",
+              "quote": "This policy does not specify a payment date."
+            }
+          ]
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-11T20:18:55.871Z",
+          "repairAttempt": 0
+        }
+      }
+    }
+  ]
+}

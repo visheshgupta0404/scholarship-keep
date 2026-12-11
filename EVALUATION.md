@@ -44,3 +44,11 @@ The author-written sample and comparison are not model predictions. Unit checks 
 - Actual production CPU profiling and high-concurrency load testing.
 - Actual real-user usability review.
 - Recheck after substantive code/model/quota changes.
+
+## Judge audit — 12 December 2026 IST
+
+Fixed comparison state disappearing on navigation, added explicit source review and rebuild for applicable nonconflicting updates, retained original file previews in comparison, included concern quotations in print, and refused multiple-date calendar guesses. Regression covers navigation and transfer to two-document review.
+
+A new fictional Prerna policy was analysed by real Gemini: AND thresholds, conditional medical approval, OR certificates and 20 February 2027 deadline were preserved; unknown payment remained not-stated. Initial evidence inferred attendance records; prompt tightened, subsequent output left threshold evidence null. Output can still omit optional recommendations or combine actionable requirements; exact citations do not establish semantic completeness. See evaluation/judge-audit.json.
+
+Explicit rebuild with original plus superseding notice returned 22 January 2027 and no obsolete 15 January date: evaluation/rebuilt-update.json. 15 unit checks and all 7 local browser tests pass; separately enabled production AI browser test passed in 19 seconds. Anonymous app, repository and sample PDFs return HTTP 200. Uploaded Drive demo currently returns HTTP 401 anonymously and MUST NOT be treated as a public submission link yet.

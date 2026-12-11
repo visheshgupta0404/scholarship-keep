@@ -1,4 +1,4 @@
-# Prepared submission — do not submit automatically
+# Authorized submission — awaiting browser sign-in
 
 Project: Scholarship Keep
 
@@ -12,6 +12,8 @@ Public repository: https://github.com/visheshgupta0404/scholarship-keep
 
 Public app: https://scholarship-keep.visheshg990.workers.dev
 
-Video (maximum 3 minutes): local `Scholarship-Keep-Demo.mp4` ready, duration 2:22.75; public upload awaits authorization.
+Video (maximum 3 minutes): uploaded to Google Drive, duration 2:22.75. https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
 
-Before submitting: verify all seven PS-03 requirements against the live model, open every link signed out, keep the repository public, and confirm no secret or personal data is included. Obtain the user's explicit authorization before submitting the form.
+NOT PUBLIC YET: anyone-with-link viewing must be enabled and verified anonymously before using this video URL in the entry.
+
+Before submitting: verify all seven PS-03 requirements against the live model, open every link signed out, keep the repository public, and confirm no secret or personal data is included. User authorized publication and submission on 12 December 2026. The earlier signed-in Chrome window is closed; the available event page requires sign-in. After sign-in, complete public video sharing, fill these fields and verify saved submission.

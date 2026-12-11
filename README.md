@@ -22,8 +22,8 @@ Verified using real Gemini calls and fictional documents. This is not a submitte
 2. To test live AI, download the sample policy, upload the PDF, check extracted text, confirm its nonpersonal scope and click **Build my renewal plan**.
 3. Inspect requirements and click **Source** to read their exact supporting quotations.
 4. Switch English/Hindi, tick actions in **My checklist**, and ask follow-up questions.
-5. In **Compare update**, upload the revised fictional notice. Compare scope and before/after evidence. A newer upload never silently replaces the original plan.
-6. Export a printable plan or full-day calendar events. Calendar dates reflect the original plan; separately reviewed updates are not automatically applied.
+5. In **Compare update**, upload the revised fictional notice. Compare scope and before/after evidence. Results survive tab changes. For an applicable, nonconflicting update, choose **Review documents and rebuild plan**, review both sources and run live AI again. A newer upload never silently replaces the current plan.
+6. Export a printable plan or full-day calendar events. Calendar dates reflect the current analysed plan; separately compared updates take effect only after an explicit rebuild.
 7. Clear the workspace when done. Optional device-local text/plan persistence is off by default.
 
 ## What works locally
