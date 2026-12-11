@@ -1,4 +1,4 @@
-# Authorized submission — awaiting browser sign-in
+# Prepared entry — do not submit
 
 Project: Scholarship Keep
 
@@ -16,4 +16,4 @@ Video (maximum 3 minutes): uploaded to Google Drive, duration 2:22.75. https://d
 
 Public anyone-with-link Viewer permission confirmed through Google metadata; anonymous HTTP 200 video viewer confirmed.
 
-Before submitting: verify all seven PS-03 requirements against the live model, open every link signed out, keep the repository public, and confirm no secret or personal data is included. User authorized publication and submission on 12 December 2026. The earlier signed-in Chrome window is closed; the available event page requires sign-in. After sign-in, complete public video sharing, fill these fields and verify saved submission.
+Before submitting: verify all seven PS-03 requirements against the live model, open every link signed out, keep the repository public, and confirm no secret or personal data is included. Latest user instruction: do not submit now. Project implementation, deployment, repository and public video are complete. Keep these fields ready; a fresh explicit instruction is required before entering or submitting the hackathon form.

@@ -11,7 +11,7 @@ Build: 12–13 December 2026, Asia/Kolkata. Official deadline: 13 December, 21:0
 - [x] M4: revised-notice comparison, applicability/conflicts, clarification draft.
 - [x] M5: printable plan, calendar export, responsive accessible UI.
 - [x] M6: fixture and browser verification with honest results.
-- [x] M7: README, samples, local narrated demo, public repo/live URL checks and handover. Public video upload and hackathon submission await explicit user authorization.
+- [x] M7: README, samples, local narrated demo, public repo/live URL checks and handover. Public video uploaded and public viewing verified. Hackathon submission is intentionally on hold at the user's request.
 
 Each milestone: implement increment → verify behaviour → fix → record evidence → commit. Dependencies blocked by credentials remain explicitly pending; continue independent work only.
 

@@ -16,7 +16,7 @@ Public repository: https://github.com/visheshgupta0404/scholarship-keep
 
 Public demo (2:22.75): https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
 
-Verified using real Gemini calls and fictional documents. Video viewing is public without sign-in. Hackathon form submission awaits account sign-in.
+Verified using real Gemini calls and fictional documents. Video viewing is public without sign-in. Project build and public deliverables are complete. The hackathon entry is intentionally unsubmitted at the user's request.
 
 ## Try it
 
