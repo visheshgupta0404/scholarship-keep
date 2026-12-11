@@ -25,7 +25,7 @@ export async function readFiles(files:File[], onProgress:(value:string)=>void):P
       if(file.type==='application/pdf'){
         const data=new Uint8Array(await file.arrayBuffer());
         if(new TextDecoder().decode(data.slice(0,5))!=='%PDF-')throw new Error('This file is not a valid PDF.');
-        const task=pdf.getDocument({data,isEvalSupported:false,useSystemFonts:true});
+        const task=pdf.getDocument({data,useSystemFonts:true});
         const doc=await task.promise;
         try {
           totalPages+=doc.numPages;if(totalPages>LIMITS.pages)throw new Error('Maximum 20 pages combined. No pages were silently discarded.');
@@ -39,7 +39,7 @@ export async function readFiles(files:File[], onProgress:(value:string)=>void):P
             }
             pages.push({id:`${id}-p${number}`,page:number,text,method});onProgress(`Read ${file.name} · page ${number}/${doc.numPages}`);
           }
-        }finally{await doc.destroy();}
+        }finally{await task.destroy();}
       }else{
         totalPages++;const text=await recognise(url);pages.push({id:`${id}-p1`,page:1,text,method:'ocr'});
       }

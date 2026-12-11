@@ -9,3 +9,15 @@
 Dependency: Gemini free API key and Cloudflare authentication needed for live verification. User asked asynchronously to provide ignored `.dev.vars`. Do not mark live AI/deployment complete until observed. Independent local implementation can continue.
 
 No live AI result, public deployment, public repository, real-user evaluation or submitted entry exists yet.
+
+## M1 / M2 / M3 local checkpoint — 12 December, approximately 01:05 IST
+
+- Production build passes. Local Cloudflare runtime responds on port 5173.
+- Workerd shipped with the toolchain rejects 12 December as newer than its supported runtime. Dev-only compatibility override uses 8 December; production config retains 12 December. No newer runtime-specific APIs are used.
+- Original CLI `cf init` command is absent from cf 1.1.0 despite its readme. Auth status explicitly reports not logged in. Config authored against installed `cf/config` types; build produces Cloudflare Build Output.
+- Browser PDF extraction passes on the two-page fictional sample.
+- Eleven unit checks pass for grounding, date handling, missing evidence and comparison integrity.
+- Four browser tests pass: sample/source/Hindi/checklist; PDF upload/consent/missing-key boundary; explicit local persistence/clear; 390px mobile overflow and clearing.
+- Rendered start and workspace inspected in Chrome. Example is persistently labelled author-written, never represented as a live AI result.
+- `.dev.vars` exists, is ignored, and initially contains a placeholder. User was shown the exact file location. No key printed or committed.
+- M2 local logic complete. M3 interface implemented; live AI quality and OCR still need verification. M1 public/live gates remain pending.

@@ -1,0 +1,10 @@
+import { useEffect,useRef } from 'react';
+import { X,FileText,Check } from 'lucide-react';
+import type { Citation,SourceDocument } from '../../shared/schema';
+import type { LocalFile } from '../documents';
+export function SourceDrawer({citation,documents,previews,onClose}:{citation:Citation;documents:SourceDocument[];previews:LocalFile[];onClose:()=>void}){
+  const dialog=useRef<HTMLDialogElement>(null);
+  useEffect(()=>{dialog.current?.showModal();return()=>dialog.current?.close();},[]);
+  const doc=documents.find(d=>d.pages.some(p=>p.id===citation.passageId));const page=doc?.pages.find(p=>p.id===citation.passageId);const preview=previews.find(p=>p.documentId===doc?.id);
+  return <dialog ref={dialog} className="source-dialog" onCancel={onClose} aria-labelledby="source-title"><div className="drawer-head"><span className="eyebrow"><FileText size={15}/> SOURCE EVIDENCE</span><button className="icon-button" aria-label="Close source" onClick={onClose}><X size={20}/></button></div><h2 id="source-title">{doc?.name??'Source document'}</h2><p className="muted">Page {page?.page} · {page?.method==='ocr'?'OCR transcript — check the original image':'Text excerpt'}</p><div className="source-match"><Check size={15}/> Quotation matched to supplied text</div><blockquote>{citation.quote}</blockquote><p className="small muted">A matching quotation does not guarantee the interpretation is correct. Check the context below.</p>{preview ? preview.type==='application/pdf'?<iframe title="Original source page" src={`${preview.url}#page=${page?.page}`} className="source-preview"/>:<img src={preview.url} alt={`Original page ${page?.page}`} className="source-image"/>:null}<details open={!preview}><summary>Read the full page text</summary><pre className="page-text">{page?.text}</pre></details><button className="button secondary full" onClick={onClose}>Back to my plan</button></dialog>;
+}

@@ -11,4 +11,5 @@ dist/
 playwright-report/
 test-results/
 *.log
+*.tsbuildinfo
 work/

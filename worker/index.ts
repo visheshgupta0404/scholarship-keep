@@ -20,7 +20,8 @@ async function boundedText(body: ReadableStream<Uint8Array>|null, max: number) {
 export default {
   async fetch(request: Request, env: CloudflareBindings): Promise<Response> {
     const url=new URL(request.url);
-    if (url.pathname==='/api/health') return json({aiConfigured:Boolean(env.GEMINI_API_KEY),model:env.GEMINI_MODEL||'gemini-3.1-flash-lite',storage:'No server document storage'});
+    const keyReady=Boolean(env.GEMINI_API_KEY&&env.GEMINI_API_KEY!=='PASTE_YOUR_KEY_HERE');
+    if (url.pathname==='/api/health') return json({aiConfigured:keyReady,model:env.GEMINI_MODEL||'gemini-3.1-flash-lite',storage:'No server document storage'});
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     const op=url.pathname.slice(5) as keyof typeof instructions;
     if (!(op in instructions)) return json({error:'Unknown endpoint.'},404);
@@ -28,7 +29,7 @@ export default {
     const origin=request.headers.get('Origin');
     if (origin && origin!==url.origin) return json({error:'Cross-origin requests are not permitted.'},403);
     if (!request.headers.get('Content-Type')?.includes('application/json')) return json({error:'JSON input required.'},415);
-    if (!env.GEMINI_API_KEY) return json({error:'Live AI is not configured. Add the server-side GEMINI_API_KEY. The preloaded example is available separately; it is not live analysis.'},503);
+    if (!keyReady) return json({error:'Live AI is not configured. Add the server-side GEMINI_API_KEY. The preloaded example is available separately; it is not live analysis.'},503);
     if (env.API_LIMITER) {
       const ip=request.headers.get('CF-Connecting-IP')||'local';
       const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(`${ip}:${new Date().toISOString().slice(0,10)}`));
