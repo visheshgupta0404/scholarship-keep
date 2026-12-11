@@ -1,2 +1,33 @@
-@import 'tailwindcss';
-:root{font-family:Inter,Arial,sans-serif;color:#17352f;background:#f5f7f2;font-synthesis:none}body{margin:0}.proof{max-width:880px;margin:10vh auto;padding:32px}.proof h1{font-size:64px;line-height:1.05;letter-spacing:-3px}.proof button{background:#087f73;border:0;color:white;border-radius:12px;padding:16px 24px;font:inherit;cursor:pointer}:focus-visible{outline:3px solid #b37620;outline-offset:4px}
+@import "tailwindcss";
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #17352f;
+  background: #f5f7f2;
+  font-synthesis: none;
+}
+body {
+  margin: 0;
+}
+.proof {
+  max-width: 880px;
+  margin: 10vh auto;
+  padding: 32px;
+}
+.proof h1 {
+  font-size: 64px;
+  line-height: 1.05;
+  letter-spacing: -3px;
+}
+.proof button {
+  background: #087f73;
+  border: 0;
+  color: white;
+  border-radius: 12px;
+  padding: 16px 24px;
+  font: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #b37620;
+  outline-offset: 4px;
+}

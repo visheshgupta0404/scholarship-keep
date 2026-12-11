@@ -1,0 +1,121 @@
+# Scholarship Keep
+
+**Every condition. A clear next step.**
+
+Scholarship Keep turns public scholarship renewal policies and notices into a source-backed action plan in English and Hindi. Its central workflow is **source clause → condition → action/evidence → deadline → user-marked completion**. It explains documents; it does not approve renewal or decide eligibility.
+
+Edvinci AI Hackathon 2026 · PS-03: AI for local communities · solo entry by Vishesh Gupta.
+
+## Deployment status
+
+Local app: http://127.0.0.1:5173
+
+Public URL and repository URL: pending authentication/publication. Do not interpret the local demo as a completed live submission.
+
+## Try it
+
+1. Choose **Explore the fictional sample** to inspect the authored example without using AI quota. The interface labels this as prewritten.
+2. To test live AI, download the sample policy, upload the PDF, check extracted text, confirm its nonpersonal scope and click **Build my renewal plan**.
+3. Inspect requirements and click **Source** to read their exact supporting quotations.
+4. Switch English/Hindi, tick actions in **My checklist**, and ask follow-up questions.
+5. In **Compare update**, upload the revised fictional notice. Compare scope and before/after evidence. A newer upload never silently replaces the original plan.
+6. Export a printable plan or full-day calendar events. Calendar dates reflect the original plan; separately reviewed updates are not automatically applied.
+7. Clear the workspace when done. Optional device-local text/plan persistence is off by default.
+
+## What works locally
+
+- Text PDFs, scanned PDFs and JPG/PNG photographs, with local text review.
+- Typed AI analysis, question and comparison endpoints, bounded inputs and responses.
+- Bilingual explanations, source viewer, facts, requirements, checklist and uncertainty.
+- Explicit conditional rules and exceptions represented as text with evidence.
+- Revised-notice comparison and editable clarification draft.
+- Print stylesheet and .ics export with UTF-8 line folding.
+- IndexedDB opt-in, restore and clearing; original binary files are not persisted.
+- Responsive light interface, native modal source viewer, keyboard focus and labelled inputs.
+
+Live model quality and deployment verification are tracked separately in STATUS.md and EVALUATION.md. There is no hidden model mock or automatic sample substitution.
+
+## Run locally
+
+Use a current supported Node version. cf 1.1.0 declares Node ^22.23.0, ^24.22.0 or ^26.12.0. The initial environment has Node 24.11.1: local build/tests passed, but upgrade/use a supported project runtime for CLI compatibility.
+
+```powershell
+npm ci
+Copy-Item .dev.vars.example .dev.vars
+# Edit .dev.vars; add a free Gemini API key. Never commit it.
+npm run dev
+```
+
+`.dev.vars`:
+
+```dotenv
+GEMINI_API_KEY=your_server_side_key
+GEMINI_MODEL=gemini-3.1-flash-lite
+```
+
+Keep all keys server-side; never use a VITE_ prefix. The local Cloudflare dev server may need restarting after secret changes.
+
+```powershell
+npm run build
+npm test
+npx playwright install chromium
+npm run test:e2e
+```
+
+Start the dev server before running browser tests. Generate the authored fictional PDFs with `npm run fixtures`. The OCR browser test also creates a photographed-style printed notice and an unreadable PNG.
+
+## Architecture
+
+React + TypeScript + Vite frontend; PDF.js for reading/rendering PDFs; Tesseract.js for browser OCR; Cloudflare Worker for the API; Gemini structured JSON for interpretation; Zod schemas and source checks; no server document database, embedding API or vector store.
+
+Original files → local extraction/OCR → user text review → Worker → Gemini → schema/source validation → action plan.
+
+API routes:
+
+- `GET /api/health`: reports whether a key is configured, not a guarantee that model quota is available.
+- `POST /api/analyse`: `{ documents }` → grounded analysis.
+- `POST /api/ask`: `{ documents, question }` → answered / not-stated / ambiguous.
+- `POST /api/compare`: `{ previous, documents }` → applicability and evidenced changes.
+
+An exact quote match establishes that a passage exists, not that the model interpreted it correctly. Numeric facts and calendar dates have additional checks; interpretation still needs user review. Conditional logic is not executed as an eligibility decision.
+
+## Privacy and free operation
+
+Only public, fictional or properly nonpersonal material is supported by this free hosted version. Do not upload personal award letters, transcripts, bank details, IDs, medical documents or confidential information. The app reminds you to check this before sending text.
+
+Gemini unpaid-service terms permit product improvement/human review and prohibit sensitive, confidential or personal information. Confirmation does not override provider terms. Original files stay in the browser, but reviewed text/questions and generated responses are processed by the provider. Clearing the app removes app-held data; it does not delete provider processing records.
+
+No document content or questions are deliberately logged. API responses use `Cache-Control: no-store`. Worker rate limiting is approximate and location-scoped; the free provider quota is still shared. No paid fallback, account rotation, subscription or purchased domain is configured.
+
+Limits: 3 files, 20 total pages, 6 scanned/photo pages, 10 MB total input, 40,000 extracted characters. Oversized/unreadable input is rejected, not silently truncated. OCR is intended for clear printed text; handwriting and complex layouts are not guaranteed.
+
+## Deploy for free
+
+Read the current Cloudflare Free plan and ensure billing upgrades are not enabled. Authenticate with `npx cf auth login`. Build with `npm run build`. Set the server secret through Cloudflare or `cf deploy --secrets-file` using the installed CLI’s documented JSON format, then deploy Cloudflare Build Output with `npm run deploy`.
+
+This is a cf-config project, not a Wrangler project. Do not create a competing Wrangler configuration. The installed cf CLI lacks the `init` command mentioned in its own readme; configuration was authored against installed package types.
+
+Production compatibility date: 2026-12-12. The bundled local runtime initially supports 2026-12-08, so Vite applies a dev-only override. The same application code is used; a deployed production check remains necessary.
+
+## Samples and evaluation
+
+All fixtures in `public/samples` are fictional and carry explicit demonstration labels. No real scholarship recipient data is used. See EVALUATION.md for test scope and limitations, and `tests/` for reviewed expectations.
+
+## AI assistance and dependencies
+
+Vishesh Gupta directed the product and rules-based scope. Codex assisted with ideation, architecture, code, authored fixtures, debugging and automated tests. The prewritten sample plan was authored with AI coding assistance and manually checked against its fictional source; it is not a recorded inference or a user outcome.
+
+Runtime AI: Gemini via its REST API. Open-source dependencies: React, React DOM, Vite, TypeScript, Tailwind CSS, PDF.js, Tesseract.js, Zod and Lucide. Tooling: Cloudflare cf/Vite plugin/Workers types, Vitest, Playwright, pdf-lib and Prettier. No third-party project template was copied. Retain dependency licences.
+
+## Known limitations
+
+- No institution integration, renewal approval, automatic application or email sending.
+- No real-user study or proven reduction in missed renewals.
+- Hindi accuracy, extraction accuracy on unfamiliar documents and free AI quotas require live evaluation.
+- Scope/conflict detection remains AI-assisted, with cited evidence and uncertainty.
+- Comparison results are not automatically applied to the original checklist or calendar.
+- No automatic background reminders; .ics is a user-initiated export.
+- Device-local saving stores reviewed text/plan, not original file previews or comparison history.
+- Keep the public app and repository available through results on 20 December 2026.
+
+Official rules and all seven PS-03 requirements remain the authority. Submission is prepared separately and is never automatic.
