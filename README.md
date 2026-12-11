@@ -14,7 +14,9 @@ Public app: https://scholarship-keep.visheshg990.workers.dev
 
 Public repository: https://github.com/visheshgupta0404/scholarship-keep
 
-Verified using real Gemini calls and fictional documents. This is not a submitted hackathon entry.
+Public demo (2:22.75): https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
+
+Verified using real Gemini calls and fictional documents. Video viewing is public without sign-in. Hackathon form submission awaits account sign-in.
 
 ## Try it
 

@@ -14,6 +14,6 @@ Public app: https://scholarship-keep.visheshg990.workers.dev
 
 Video (maximum 3 minutes): uploaded to Google Drive, duration 2:22.75. https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
 
-NOT PUBLIC YET: anyone-with-link viewing must be enabled and verified anonymously before using this video URL in the entry.
+Public anyone-with-link Viewer permission confirmed through Google metadata; anonymous HTTP 200 video viewer confirmed.
 
 Before submitting: verify all seven PS-03 requirements against the live model, open every link signed out, keep the repository public, and confirm no secret or personal data is included. User authorized publication and submission on 12 December 2026. The earlier signed-in Chrome window is closed; the available event page requires sign-in. After sign-in, complete public video sharing, fill these fields and verify saved submission.

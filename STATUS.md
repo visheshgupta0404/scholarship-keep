@@ -6,7 +6,7 @@ App: https://scholarship-keep.visheshg990.workers.dev
 
 Repository: https://github.com/visheshgupta0404/scholarship-keep
 
-M0–M6 implemented and locally verified; public actual-AI browser flow passes. M7 materials prepared, including a local narrated live-app demo. Video uploaded privately to Drive; public sharing and entry submission await browser sign-in. No paid plans activated. API key remains ignored locally and a server secret remotely.
+M0–M6 implemented and locally verified; public actual-AI browser flow passes. M7 materials prepared, including a local narrated live-app demo. Video uploaded to Drive and public viewing verified; entry submission awaits Edvinci browser sign-in. No paid plans activated. API key remains ignored locally and a server secret remotely.
 
 Checks: production build; 15 unit checks; 7 local browser tests; one additional actual-AI public browser flow. OCR succeeds on a synthetic printed page and rejects a blank image. Public 20-page/37,767-character payload returned HTTP 200.
 
@@ -16,7 +16,7 @@ Final source-preview fix: replaced the native PDF iframe (blank in headless reco
 
 AI Studio account view confirms the supplied key's project is Free tier (billing not set up). Local narrated demo refreshed, 2:22.75, video/audio streams and representative frames inspected. Video subsequently uploaded privately during judge audit; hackathon submission is authorized but still pending. Repository handover commit includes implementation, reproducible fixtures, scoped live evidence, evaluation limitations and submission/demo text.
 
-Judge audit fixes: comparison persistence, explicit revised-plan rebuild, both original/update file previews, printed warning sources and multiple-date rejection. New fictional policy and rebuilt deadline tested with real AI. Public app/repository/PDF links work anonymously; video remains private. Available browser asks for Edvinci login.
+Judge audit fixes: comparison persistence, explicit revised-plan rebuild, both original/update file previews, printed warning sources and multiple-date rejection. New fictional policy and rebuilt deadline tested with real AI. Public app/repository/PDF links work anonymously; video is public (anyone-reader metadata and anonymous HTTP 200). Available browser asks for Edvinci login.
 
 Later sections are chronological checkpoint notes, not the current deployment state.
 
@@ -51,3 +51,5 @@ No live AI result, public deployment, public repository, real-user evaluation or
 - Prepared README, evaluation scope, submission paragraph and timed demo script. Video not recorded or uploaded.
 - Cloudflare OAuth sign-in initiated after user confirmed account availability; awaiting device authorization. No paid plan activated.
 - Existing GitHub credentials are available; public repository publication planned after scan/checks. No existing repository will be overwritten.
+
+Final judge-audit deployment: ad6c7039-b957-4ce7-8a57-13c539fbc831. Public demo: https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
