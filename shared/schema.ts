@@ -1,0 +1,42 @@
+import { z } from 'zod';
+
+export const bilingual = z.object({ en: z.string().min(1), hi: z.string().min(1) });
+export type Bilingual = z.infer<typeof bilingual>;
+export type Language = 'en' | 'hi';
+export const citationSchema = z.object({ passageId: z.string(), quote: z.string().min(8).max(1800) });
+export const citations = z.array(citationSchema).min(1).max(8);
+export const documentSchema = z.object({
+  id: z.string().max(100), name: z.string().max(200),
+  role: z.enum(['policy', 'award', 'notice', 'update']),
+  pages: z.array(z.object({ id: z.string().max(100), page: z.number().int().min(1), text: z.string().max(40000), method: z.enum(['text', 'ocr', 'sample']) })).min(1).max(20),
+});
+export type SourceDocument = z.infer<typeof documentSchema>;
+export const requirementSchema = z.object({
+  id: z.string(), title: bilingual, explanation: bilingual, action: bilingual,
+  evidence: bilingual.nullable(), condition: bilingual.nullable(),
+  obligation: z.enum(['required', 'conditional', 'recommended']),
+  deadlineText: z.string().nullable(), deadlineISO: z.string().nullable(),
+  consequence: bilingual.nullable(), needsClarification: z.boolean(), citations,
+});
+export const analysisSchema = z.object({
+  title: bilingual,
+  summary: z.array(z.object({ text: bilingual, citations })).min(1).max(8),
+  facts: z.array(z.object({ id: z.string(), label: bilingual, value: z.string(), kind: z.enum(['amount', 'deadline', 'period', 'other']), citations })).max(30),
+  requirements: z.array(requirementSchema).max(30),
+  concerns: z.array(z.object({ id: z.string(), title: bilingual, explanation: bilingual, citations })).max(15),
+  missing: z.array(bilingual).max(15),
+});
+export const answerSchema = z.object({ status: z.enum(['answered', 'not-stated', 'ambiguous']), text: bilingual, citations: z.array(citationSchema).max(10) });
+export const comparisonSchema = z.object({
+  applicability: z.enum(['same-scope', 'uncertain', 'different-scope']),
+  explanation: bilingual,
+  changes: z.array(z.object({ id: z.string(), type: z.enum(['added', 'removed', 'changed', 'conflicting', 'unchanged']), title: bilingual, explanation: bilingual, before: z.array(citationSchema).max(6), after: z.array(citationSchema).max(6), requiresClarification: z.boolean() })).max(25),
+});
+export type Citation = z.infer<typeof citationSchema>;
+export type Analysis = z.infer<typeof analysisSchema>;
+export type Requirement = z.infer<typeof requirementSchema>;
+export type Answer = z.infer<typeof answerSchema>;
+export type Comparison = z.infer<typeof comparisonSchema>;
+export type TaskStatus = 'todo' | 'doing' | 'done';
+export const requestSchema = z.object({ documents: z.array(documentSchema).min(1).max(3), question: z.string().max(1500).optional(), previous: z.array(documentSchema).max(3).optional() });
+export const LIMITS = { documents: 3, pages: 20, ocrPages: 6, bytes: 10 * 1024 * 1024, characters: 40000 };
