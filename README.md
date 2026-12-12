@@ -169,3 +169,7 @@ Official rules and all seven PS-03 requirements remain the authority. Submission
 - Mixed text/image fixture: [mixed-notice.pdf](https://scholarship-keep.visheshg990.workers.dev/samples/mixed-notice.pdf). Recreate with `node scripts/mixed-fixture.mjs`.
 
 Detailed work/status: [WORK_LEDGER.md](WORK_LEDGER.md). Independent student/Hindi reviews remain pending. Final captioned/narrated demo is deferred. Nothing has been submitted.
+
+## Exact quotation and unresolved-clause handling
+
+A concatenation of noncontiguous source sentences is split into separate citations only when each sentence independently matches the same source page verbatim. Fabricated wording is rejected. After bounded repair, unresolved coverage can appear as clearly labeled source-review tasks, with original quotes and no guessed calendar date. Such tasks remain unresolved in source review and do not certify compliance. Latest unfamiliar-policy/image audit: UNFAMILIAR_JUDGE_AUDIT.md.

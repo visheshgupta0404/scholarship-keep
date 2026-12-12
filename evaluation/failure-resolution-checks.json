@@ -1,0 +1,49 @@
+{
+  "note": "Assertions against the stored real public run; fixture-specific checks, not general accuracy or independent language review.",
+  "checks": [
+    {
+      "name": "All seven real public operations completed",
+      "passed": true
+    },
+    {
+      "name": "No page errors",
+      "passed": true
+    },
+    {
+      "name": "Kesar amount and explicit submission date",
+      "passed": true
+    },
+    {
+      "name": "Progress report remains optional",
+      "passed": true
+    },
+    {
+      "name": "Repayment is conditional and has no invented calendar date",
+      "passed": true
+    },
+    {
+      "name": "OR alternatives preserved",
+      "passed": true
+    },
+    {
+      "name": "Exception not automatic",
+      "passed": true
+    },
+    {
+      "name": "Unknown payment date stays unknown",
+      "passed": true
+    },
+    {
+      "name": "Revised date 25 February preserved",
+      "passed": true
+    },
+    {
+      "name": "Information letter invents no tasks",
+      "passed": true
+    },
+    {
+      "name": "Aster photo amount and date",
+      "passed": true
+    }
+  ]
+}
