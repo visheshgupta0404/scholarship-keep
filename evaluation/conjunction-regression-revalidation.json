@@ -1,0 +1,15 @@
+{
+  "note": "Same stored fictional provider outputs, offline deterministic revalidation. No extra model call or model-accuracy claim.",
+  "outcomes": [
+    {
+      "attempt": 0,
+      "accepted": true,
+      "previousIssue": "AND conditions need explicit evidence and both items."
+    },
+    {
+      "attempt": 1,
+      "accepted": true,
+      "previousIssue": "AND conditions need explicit evidence and both items."
+    }
+  ]
+}

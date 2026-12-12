@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2026-12-12T11:19:47.064Z",
+  "checkedAt": "2026-12-12T13:02:50.683Z",
   "url": "https://scholarship-keep.visheshg990.workers.dev",
   "status": 200,
   "result": {
     "data": {
       "title": {
-        "en": "Fictional Scholarship Renewal Requirements",
-        "hi": "काल्पनिक छात्रवृत्ति नवीनीकरण आवश्यकताएं"
+        "en": "Fictional Scholarship Renewal Notice",
+        "hi": "काल्पनिक छात्रवृत्ति नवीनीकरण सूचना"
       },
       "summary": [
         {
           "text": {
-            "en": "Renewal requires submitting specific documents by the deadline.",
-            "hi": "नवीनीकरण के लिए समय सीमा तक विशिष्ट दस्तावेज जमा करना आवश्यक है।"
+            "en": "The scholarship requires annual renewal through specific documentation by a set deadline.",
+            "hi": "छात्रवृत्ति के लिए एक निर्धारित समय सीमा तक विशिष्ट दस्तावेजों के माध्यम से वार्षिक नवीनीकरण की आवश्यकता होती है।"
           },
           "citations": [
             {
-              "passageId": "3065a72c-b21d-46ea-81ac-076cf1a9eae9-p1",
+              "passageId": "bcda9896-8705-485c-9e3c-4712973a94af-p1",
               "quote": "Renewal requires a signed attendance certificate and the preceding year transcript. Submit the renewal form by 15 January 2027."
             }
           ]
@@ -24,16 +24,16 @@
       ],
       "facts": [
         {
-          "id": "award-amount",
+          "id": "fact-001",
           "label": {
-            "en": "Annual tuition award",
-            "hi": "वार्षिक शिक्षण शुल्क पुरस्कार"
+            "en": "Annual tuition award amount",
+            "hi": "वार्षिक शिक्षण शुल्क पुरस्कार राशि"
           },
           "value": "INR 40,000",
           "kind": "amount",
           "citations": [
             {
-              "passageId": "3065a72c-b21d-46ea-81ac-076cf1a9eae9-p1",
+              "passageId": "bcda9896-8705-485c-9e3c-4712973a94af-p1",
               "quote": "The annual tuition award is INR 40,000."
             }
           ]
@@ -41,22 +41,22 @@
       ],
       "requirements": [
         {
-          "id": "renewal-submission",
+          "id": "req-001",
           "title": {
-            "en": "Submit renewal form and documents",
-            "hi": "नवीनीकरण फॉर्म और दस्तावेज जमा करें"
+            "en": "Submit renewal documents",
+            "hi": "नवीनीकरण दस्तावेज जमा करें"
           },
           "explanation": {
-            "en": "You must submit the renewal form, a signed attendance certificate, and the preceding year transcript.",
-            "hi": "आपको नवीनीकरण फॉर्म, एक हस्ताक्षरित उपस्थिति प्रमाण पत्र, और पिछले वर्ष की मार्कशीट जमा करनी होगी।"
+            "en": "You must submit a signed attendance certificate and the preceding year transcript along with the renewal form.",
+            "hi": "आपको नवीनीकरण फॉर्म के साथ एक हस्ताक्षरित उपस्थिति प्रमाण पत्र और पिछले वर्ष की मार्कशीट जमा करनी होगी।"
           },
           "action": {
             "en": "Submit the renewal form, signed attendance certificate, and preceding year transcript.",
             "hi": "नवीनीकरण फॉर्म, हस्ताक्षरित उपस्थिति प्रमाण पत्र, और पिछले वर्ष की मार्कशीट जमा करें।"
           },
           "evidence": {
-            "en": "Renewal form, signed attendance certificate, preceding year transcript",
-            "hi": "नवीनीकरण फॉर्म, हस्ताक्षरित उपस्थिति प्रमाण पत्र, पिछले वर्ष की मार्कशीट"
+            "en": "Signed attendance certificate and preceding year transcript.",
+            "hi": "हस्ताक्षरित उपस्थिति प्रमाण पत्र और पिछले वर्ष की मार्कशीट।"
           },
           "condition": null,
           "obligation": "required",
@@ -66,7 +66,7 @@
           "needsClarification": false,
           "citations": [
             {
-              "passageId": "3065a72c-b21d-46ea-81ac-076cf1a9eae9-p1",
+              "passageId": "bcda9896-8705-485c-9e3c-4712973a94af-p1",
               "quote": "Renewal requires a signed attendance certificate and the preceding year transcript. Submit the renewal form by 15 January 2027."
             }
           ],
@@ -75,23 +75,31 @@
               "operator": "all",
               "items": [
                 {
-                  "en": "Renewal form",
-                  "hi": "नवीनीकरण फॉर्म"
-                },
-                {
                   "en": "Signed attendance certificate",
-                  "hi": "हस्ताक्षरित उपस्थिति प्रमाण पत्र"
+                  "hi": "हस्ताक्षरित उपस्थिति प्रमाण पत्र",
+                  "citations": [
+                    {
+                      "passageId": "bcda9896-8705-485c-9e3c-4712973a94af-p1",
+                      "quote": "Renewal requires a signed attendance certificate"
+                    }
+                  ]
                 },
                 {
                   "en": "Preceding year transcript",
-                  "hi": "पिछले वर्ष की मार्कशीट"
+                  "hi": "पिछले वर्ष की मार्कशीट",
+                  "citations": [
+                    {
+                      "passageId": "bcda9896-8705-485c-9e3c-4712973a94af-p1",
+                      "quote": "and the preceding year transcript."
+                    }
+                  ]
                 }
               ],
               "approval": "not-stated",
               "citations": [
                 {
-                  "passageId": "3065a72c-b21d-46ea-81ac-076cf1a9eae9-p1",
-                  "quote": "Renewal requires a signed attendance certificate and the preceding year transcript. Submit the renewal form by 15 January 2027."
+                  "passageId": "bcda9896-8705-485c-9e3c-4712973a94af-p1",
+                  "quote": "Renewal requires a signed attendance certificate and the preceding year transcript."
                 }
               ]
             }
@@ -100,18 +108,18 @@
       ],
       "concerns": [
         {
-          "id": "living-expenses",
+          "id": "concern-001",
           "title": {
-            "en": "Living expenses not covered",
-            "hi": "रहने का खर्च कवर नहीं किया गया है"
+            "en": "Living expenses exclusion",
+            "hi": "रहने का खर्च शामिल नहीं है"
           },
           "explanation": {
-            "en": "The scholarship does not cover living expenses.",
-            "hi": "छात्रवृत्ति रहने के खर्च को कवर नहीं करती है।"
+            "en": "Living expenses are not covered by the scholarship.",
+            "hi": "रहने का खर्च छात्रवृत्ति द्वारा कवर नहीं किया जाता है।"
           },
           "citations": [
             {
-              "passageId": "3065a72c-b21d-46ea-81ac-076cf1a9eae9-p1",
+              "passageId": "bcda9896-8705-485c-9e3c-4712973a94af-p1",
               "quote": "Living expenses are not covered."
             }
           ]
@@ -122,7 +130,7 @@
     "provenance": {
       "mode": "live",
       "model": "gemini-3.1-flash-lite",
-      "analysedAt": "2026-12-12T11:19:49.794Z",
+      "analysedAt": "2026-12-12T13:02:53.308Z",
       "repairAttempt": 0
     }
   },

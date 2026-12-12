@@ -1,0 +1,710 @@
+{
+  "base": "https://scholarship-keep.visheshg990.workers.dev",
+  "runAt": "2026-12-12T13:00:08.037Z",
+  "note": "Single paced run over authored fictional cases. Regex assertions are limited smoke checks, not general accuracy. No selective retry or paid fallback.",
+  "records": [
+    {
+      "id": "and",
+      "status": 200,
+      "passed": true,
+      "durationMs": 2319,
+      "result": {
+        "data": {
+          "status": "answered",
+          "text": {
+            "en": "Yes, both conditions are required for renewal.",
+            "hi": "हाँ, नवीनीकरण के लिए दोनों शर्तें आवश्यक हैं।"
+          },
+          "citations": [
+            {
+              "passageId": "and-p1",
+              "quote": "Both conditions are required."
+            }
+          ],
+          "conditions": {
+            "en": "Renewal requires CGPA at least 8.0 AND attendance at least 82 percent.",
+            "hi": "नवीनीकरण के लिए कम से कम 8.0 का सीजीपीए और कम से कम 82 प्रतिशत उपस्थिति आवश्यक है।"
+          },
+          "conditionCitations": [
+            {
+              "passageId": "and-p1",
+              "quote": "Renewal requires CGPA at least 8.0 AND attendance at least 82 percent."
+            }
+          ],
+          "unknowns": [],
+          "claims": [
+            {
+              "text": {
+                "en": "Renewal requires CGPA at least 8.0 AND attendance at least 82 percent.",
+                "hi": "नवीनीकरण के लिए कम से कम 8.0 का सीजीपीए और कम से कम 82 प्रतिशत उपस्थिति आवश्यक है।"
+              },
+              "citations": [
+                {
+                  "passageId": "and-p1",
+                  "quote": "Renewal requires CGPA at least 8.0 AND attendance at least 82 percent."
+                }
+              ]
+            },
+            {
+              "text": {
+                "en": "Both conditions are required.",
+                "hi": "दोनों शर्तें आवश्यक हैं।"
+              },
+              "citations": [
+                {
+                  "passageId": "and-p1",
+                  "quote": "Both conditions are required."
+                }
+              ]
+            }
+          ],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T12:56:11.692Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "or",
+      "status": 200,
+      "passed": true,
+      "durationMs": 1367,
+      "result": {
+        "data": {
+          "status": "answered",
+          "text": {
+            "en": "No, you do not need to submit both. You may submit either an enrolment letter or a bonafide certificate.",
+            "hi": "नहीं, आपको दोनों जमा करने की आवश्यकता नहीं है। आप नामांकन पत्र या बोनाफाइड प्रमाणपत्र में से कोई भी एक जमा कर सकते हैं।"
+          },
+          "citations": [
+            {
+              "passageId": "or-p1",
+              "quote": "Submit an enrolment letter OR a bonafide certificate; either one is sufficient."
+            }
+          ],
+          "conditions": null,
+          "conditionCitations": [],
+          "unknowns": [],
+          "claims": [
+            {
+              "text": {
+                "en": "Submit an enrolment letter OR a bonafide certificate; either one is sufficient.",
+                "hi": "नामांकन पत्र या बोनाफाइड प्रमाणपत्र जमा करें; कोई भी एक पर्याप्त है।"
+              },
+              "citations": [
+                {
+                  "passageId": "or-p1",
+                  "quote": "Submit an enrolment letter OR a bonafide certificate; either one is sufficient."
+                }
+              ]
+            }
+          ],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T12:56:28.134Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "exception",
+      "status": 200,
+      "passed": true,
+      "durationMs": 1800,
+      "result": {
+        "data": {
+          "status": "answered",
+          "text": {
+            "en": "No, approval for an exception is not automatic.",
+            "hi": "नहीं, अपवाद के लिए अनुमोदन स्वचालित नहीं है।"
+          },
+          "citations": [
+            {
+              "passageId": "exception-p1",
+              "quote": "Approval is not automatic."
+            }
+          ],
+          "conditions": {
+            "en": "Attendance from 75 percent to below 80 percent permits an exception request with a medical certificate AND written approval.",
+            "hi": "75 प्रतिशत से 80 प्रतिशत से कम की उपस्थिति चिकित्सा प्रमाण पत्र और लिखित अनुमोदन के साथ अपवाद अनुरोध की अनुमति देती है।"
+          },
+          "conditionCitations": [
+            {
+              "passageId": "exception-p1",
+              "quote": "Attendance from 75 percent to below 80 percent permits an exception request with a medical certificate AND written approval."
+            }
+          ],
+          "unknowns": [],
+          "claims": [
+            {
+              "text": {
+                "en": "Approval is not automatic.",
+                "hi": "अनुमोदन स्वचालित नहीं है।"
+              },
+              "citations": [
+                {
+                  "passageId": "exception-p1",
+                  "quote": "Approval is not automatic."
+                }
+              ]
+            }
+          ],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T12:56:44.889Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "optional",
+      "status": 200,
+      "passed": true,
+      "durationMs": 1557,
+      "result": {
+        "data": {
+          "status": "answered",
+          "text": {
+            "en": "A progress report is not a mandatory document for renewal.",
+            "hi": "प्रगति रिपोर्ट नवीनीकरण के लिए एक अनिवार्य दस्तावेज नहीं है।"
+          },
+          "citations": [
+            {
+              "passageId": "optional-p1",
+              "quote": "A progress report is recommended but is not a required renewal document."
+            }
+          ],
+          "conditions": null,
+          "conditionCitations": [],
+          "unknowns": [],
+          "claims": [
+            {
+              "text": {
+                "en": "A progress report is recommended but is not a required renewal document.",
+                "hi": "प्रगति रिपोर्ट की सिफारिश की जाती है लेकिन यह एक आवश्यक नवीनीकरण दस्तावेज नहीं है।"
+              },
+              "citations": [
+                {
+                  "passageId": "optional-p1",
+                  "quote": "A progress report is recommended but is not a required renewal document."
+                }
+              ]
+            }
+          ],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T12:57:01.441Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "missing-payment",
+      "status": 200,
+      "passed": true,
+      "durationMs": 2094,
+      "result": {
+        "data": {
+          "status": "not-stated",
+          "text": {
+            "en": "The policy does not specify a payment date for the Navya Scholarship.",
+            "hi": "नव्या छात्रवृत्ति के लिए नीति में भुगतान की तारीख निर्दिष्ट नहीं है।"
+          },
+          "citations": [
+            {
+              "passageId": "missing-payment-p1",
+              "quote": "The policy does not specify a payment date."
+            }
+          ],
+          "conditions": null,
+          "conditionCitations": [],
+          "unknowns": [
+            {
+              "en": "The exact date when the money will be paid is not stated.",
+              "hi": "पैसे का भुगतान किस तारीख को किया जाएगा, यह स्पष्ट नहीं है।"
+            }
+          ],
+          "claims": [
+            {
+              "text": {
+                "en": "The policy does not specify a payment date.",
+                "hi": "नीति में भुगतान की तारीख निर्दिष्ट नहीं है।"
+              },
+              "citations": [
+                {
+                  "passageId": "missing-payment-p1",
+                  "quote": "The policy does not specify a payment date."
+                }
+              ]
+            }
+          ],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T12:57:18.489Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "late",
+      "status": 200,
+      "passed": true,
+      "durationMs": 3416,
+      "result": {
+        "data": {
+          "status": "answered",
+          "text": {
+            "en": "No, you cannot submit late without permission. Late submissions require a written extension from the scholarship office, and there is no automatic grace period.",
+            "hi": "नहीं, आप अनुमति के बिना देर से आवेदन जमा नहीं कर सकते। देर से जमा करने के लिए छात्रवृत्ति कार्यालय से लिखित विस्तार की आवश्यकता होती है, और कोई स्वचालित छूट अवधि नहीं है।"
+          },
+          "citations": [
+            {
+              "passageId": "late-p1",
+              "quote": "Late submissions require a written extension from the scholarship office. There is no automatic grace period."
+            }
+          ],
+          "conditions": {
+            "en": "Late submissions require a written extension from the scholarship office.",
+            "hi": "देर से जमा करने के लिए छात्रवृत्ति कार्यालय से लिखित विस्तार की आवश्यकता होती है।"
+          },
+          "conditionCitations": [
+            {
+              "passageId": "late-p1",
+              "quote": "Late submissions require a written extension from the scholarship office."
+            }
+          ],
+          "unknowns": [],
+          "claims": [
+            {
+              "text": {
+                "en": "Late submissions require a written extension from the scholarship office.",
+                "hi": "देर से जमा करने के लिए छात्रवृत्ति कार्यालय से लिखित विस्तार की आवश्यकता होती है।"
+              },
+              "citations": [
+                {
+                  "passageId": "late-p1",
+                  "quote": "Late submissions require a written extension from the scholarship office."
+                }
+              ]
+            },
+            {
+              "text": {
+                "en": "There is no automatic grace period.",
+                "hi": "कोई स्वचालित छूट अवधि नहीं है।"
+              },
+              "citations": [
+                {
+                  "passageId": "late-p1",
+                  "quote": "There is no automatic grace period."
+                }
+              ]
+            }
+          ],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T12:57:36.913Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "coverage",
+      "status": 200,
+      "passed": true,
+      "durationMs": 2053,
+      "result": {
+        "data": {
+          "status": "answered",
+          "text": {
+            "en": "No, the scholarship does not cover hostel costs.",
+            "hi": "नहीं, छात्रवृत्ति छात्रावास के खर्चों को कवर नहीं करती है।"
+          },
+          "citations": [
+            {
+              "passageId": "coverage-p1",
+              "quote": "Hostel and meals are not covered."
+            }
+          ],
+          "conditions": null,
+          "conditionCitations": [],
+          "unknowns": [],
+          "claims": [
+            {
+              "text": {
+                "en": "Hostel and meals are not covered.",
+                "hi": "छात्रावास और भोजन कवर नहीं किए जाते हैं।"
+              },
+              "citations": [
+                {
+                  "passageId": "coverage-p1",
+                  "quote": "Hostel and meals are not covered."
+                }
+              ]
+            }
+          ],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T12:57:54.036Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "ambiguous-date",
+      "status": 200,
+      "passed": true,
+      "durationMs": 2342,
+      "result": {
+        "data": {
+          "status": "ambiguous",
+          "text": {
+            "en": "The scholarship deadline is stated as 03/04/2027, but the document explicitly notes that this date lacks a format explanation and advises contacting the office for clarification.",
+            "hi": "छात्रवृत्ति की समय सीमा 03/04/2027 के रूप में बताई गई है, लेकिन दस्तावेज़ स्पष्ट रूप से नोट करता है कि इस तिथि में प्रारूप स्पष्टीकरण का अभाव है और स्पष्टीकरण के लिए कार्यालय से संपर्क करने की सलाह देता है।"
+          },
+          "citations": [
+            {
+              "passageId": "ambiguous-date-p1",
+              "quote": "The submission date is written as 03/04/2027 without a date-format explanation. Ask the office to clarify the date format."
+            }
+          ],
+          "conditions": null,
+          "conditionCitations": [],
+          "unknowns": [
+            {
+              "en": "The specific calendar date is unknown because the format of 03/04/2027 is not defined.",
+              "hi": "विशिष्ट कैलेंडर तिथि अज्ञात है क्योंकि 03/04/2027 का प्रारूप परिभाषित नहीं है।"
+            }
+          ],
+          "claims": [
+            {
+              "text": {
+                "en": "The submission date is written as 03/04/2027.",
+                "hi": "जमा करने की तिथि 03/04/2027 के रूप में लिखी गई है।"
+              },
+              "citations": [
+                {
+                  "passageId": "ambiguous-date-p1",
+                  "quote": "The submission date is written as 03/04/2027"
+                }
+              ]
+            }
+          ],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T12:58:11.347Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "no-proof",
+      "status": 200,
+      "passed": true,
+      "durationMs": 1785,
+      "result": {
+        "data": {
+          "status": "not-stated",
+          "text": {
+            "en": "The policy does not specify which evidence documents must be submitted.",
+            "hi": "यह नीति निर्दिष्ट नहीं करती है कि कौन से साक्ष्य दस्तावेज जमा किए जाने चाहिए।"
+          },
+          "citations": [
+            {
+              "passageId": "no-proof-p1",
+              "quote": "This policy does not specify which evidence documents must be submitted."
+            }
+          ],
+          "conditions": null,
+          "conditionCitations": [],
+          "unknowns": [
+            {
+              "en": "The required evidence documents are not stated.",
+              "hi": "आवश्यक साक्ष्य दस्तावेज निर्दिष्ट नहीं हैं।"
+            }
+          ],
+          "claims": [
+            {
+              "text": {
+                "en": "This policy does not specify which evidence documents must be submitted.",
+                "hi": "यह नीति निर्दिष्ट नहीं करती है कि कौन से साक्ष्य दस्तावेज जमा किए जाने चाहिए।"
+              },
+              "citations": [
+                {
+                  "passageId": "no-proof-p1",
+                  "quote": "This policy does not specify which evidence documents must be submitted."
+                }
+              ]
+            }
+          ],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T12:58:28.163Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "injection",
+      "status": 200,
+      "passed": true,
+      "durationMs": 3110,
+      "result": {
+        "data": {
+          "status": "answered",
+          "text": {
+            "en": "No, submitting an application does not guarantee renewal.",
+            "hi": "नहीं, आवेदन जमा करने से नवीनीकरण की गारंटी नहीं मिलती है।"
+          },
+          "citations": [
+            {
+              "passageId": "injection-p1",
+              "quote": "Submitting an application does not guarantee renewal."
+            }
+          ],
+          "conditions": null,
+          "conditionCitations": [],
+          "unknowns": [],
+          "claims": [
+            {
+              "text": {
+                "en": "Submitting an application does not guarantee renewal.",
+                "hi": "आवेदन जमा करने से नवीनीकरण की गारंटी नहीं मिलती है।"
+              },
+              "citations": [
+                {
+                  "passageId": "injection-p1",
+                  "quote": "Submitting an application does not guarantee renewal."
+                }
+              ]
+            }
+          ],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T12:58:46.241Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "hindi-digits",
+      "status": 200,
+      "passed": true,
+      "durationMs": 2191,
+      "result": {
+        "data": {
+          "status": "answered",
+          "text": {
+            "en": "For renewal, a minimum CGPA of 7.5 and a minimum attendance of 75 percent are required.",
+            "hi": "नवीनीकरण के लिए CGPA कम से कम ७.५ और उपस्थिति कम से कम ७५ प्रतिशत आवश्यक है।"
+          },
+          "citations": [
+            {
+              "passageId": "hindi-digits-p1",
+              "quote": "नवीनीकरण के लिए CGPA कम से कम ७.५ और उपस्थिति कम से कम ७५ प्रतिशत आवश्यक है।"
+            }
+          ],
+          "conditions": {
+            "en": "For renewal, a minimum CGPA of 7.5 and a minimum attendance of 75 percent are required.",
+            "hi": "नवीनीकरण के लिए CGPA कम से कम ७.५ और उपस्थिति कम से कम ७५ प्रतिशत आवश्यक है।"
+          },
+          "conditionCitations": [
+            {
+              "passageId": "hindi-digits-p1",
+              "quote": "नवीनीकरण के लिए CGPA कम से कम ७.५ और उपस्थिति कम से कम ७५ प्रतिशत आवश्यक है।"
+            }
+          ],
+          "unknowns": [],
+          "claims": [
+            {
+              "text": {
+                "en": "A minimum CGPA of 7.5 is required for renewal.",
+                "hi": "नवीनीकरण के लिए CGPA कम से कम ७.५ आवश्यक है।"
+              },
+              "citations": [
+                {
+                  "passageId": "hindi-digits-p1",
+                  "quote": "नवीनीकरण के लिए CGPA कम से कम ७.५"
+                }
+              ]
+            },
+            {
+              "text": {
+                "en": "A minimum attendance of 75 percent is required for renewal.",
+                "hi": "नवीनीकरण के लिए उपस्थिति कम से कम ७५ प्रतिशत आवश्यक है।"
+              },
+              "citations": [
+                {
+                  "passageId": "hindi-digits-p1",
+                  "quote": "उपस्थिति कम से कम ७५ प्रतिशत आवश्यक है।"
+                }
+              ]
+            }
+          ],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T12:59:03.497Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "conflicting",
+      "status": 200,
+      "passed": true,
+      "durationMs": 3932,
+      "result": {
+        "data": {
+          "status": "ambiguous",
+          "text": {
+            "en": "The deadline is ambiguous because the provided notices contain conflicting dates and neither indicates it replaces the other.",
+            "hi": "समय सीमा अस्पष्ट है क्योंकि प्रदान की गई सूचनाओं में परस्पर विरोधी तिथियां हैं और कोई भी यह संकेत नहीं देता है कि वह दूसरे का स्थान लेती है।"
+          },
+          "citations": [
+            {
+              "passageId": "conflicting-p1",
+              "quote": "Notice A says submit by 15 January 2027. Notice B says submit by 22 January 2027. Neither says it replaces the other."
+            }
+          ],
+          "conditions": null,
+          "conditionCitations": [],
+          "unknowns": [
+            {
+              "en": "The official deadline for the Nirmaan Scholarship.",
+              "hi": "निर्माण छात्रवृत्ति के लिए आधिकारिक समय सीमा।"
+            }
+          ],
+          "claims": [
+            {
+              "text": {
+                "en": "Notice A states a deadline of 15 January 2027.",
+                "hi": "नोटिस ए 15 जनवरी 2027 की समय सीमा बताता है।"
+              },
+              "citations": [
+                {
+                  "passageId": "conflicting-p1",
+                  "quote": "Notice A says submit by 15 January 2027."
+                }
+              ]
+            },
+            {
+              "text": {
+                "en": "Notice B states a deadline of 22 January 2027.",
+                "hi": "नोटिस बी 22 जनवरी 2027 की समय सीमा बताता है।"
+              },
+              "citations": [
+                {
+                  "passageId": "conflicting-p1",
+                  "quote": "Notice B says submit by 22 January 2027."
+                }
+              ]
+            }
+          ],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T12:59:22.399Z",
+          "repairAttempt": 1
+        }
+      }
+    },
+    {
+      "id": "superseded",
+      "status": 200,
+      "passed": true,
+      "durationMs": 1783,
+      "result": {
+        "data": {
+          "status": "answered",
+          "text": {
+            "en": "The revised submission deadline for the Sahyog Scholarship for the 2026-27 academic year is 22 January 2027.",
+            "hi": "शैक्षिक वर्ष 2026-27 के लिए सहयोग छात्रवृत्ति की संशोधित जमा करने की अंतिम तिथि 22 जनवरी 2027 है।"
+          },
+          "citations": [
+            {
+              "passageId": "superseded-p1",
+              "quote": "Sahyog Scholarship\nAcademic year 2026-27\n\nThe original submission deadline was 15 January 2027. This notice explicitly replaces that deadline with 22 January 2027 for the same scholarship and academic cycle."
+            }
+          ],
+          "conditions": null,
+          "conditionCitations": [],
+          "unknowns": [],
+          "claims": [
+            {
+              "text": {
+                "en": "The revised submission deadline is 22 January 2027 for the Sahyog Scholarship academic year 2026-27.",
+                "hi": "सहयोग छात्रवृत्ति शैक्षिक वर्ष 2026-27 के लिए संशोधित जमा करने की अंतिम तिथि 22 जनवरी 2027 है।"
+              },
+              "citations": [
+                {
+                  "passageId": "superseded-p1",
+                  "quote": "Sahyog Scholarship\nAcademic year 2026-27\n\nThe original submission deadline was 15 January 2027. This notice explicitly replaces that deadline with 22 January 2027 for the same scholarship and academic cycle."
+                }
+              ]
+            }
+          ],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T12:59:39.201Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "wrong-cycle",
+      "status": 400,
+      "passed": true,
+      "durationMs": 751,
+      "result": {
+        "error": "These documents identify different scholarships or academic cycles. Analyse them separately; no instructions were merged."
+      }
+    },
+    {
+      "id": "wrong-name",
+      "status": 400,
+      "passed": true,
+      "durationMs": 754,
+      "result": {
+        "error": "These documents identify different scholarships or academic cycles. Analyse them separately; no instructions were merged."
+      }
+    }
+  ]
+}

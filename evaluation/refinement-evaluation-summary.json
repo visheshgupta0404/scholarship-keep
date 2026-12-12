@@ -1,0 +1,9 @@
+{
+  "corpusSha256": "52840af8ada0acf03393810b43bb188c293883e5dde21222eab8456bf6182659",
+  "testedDeployment": "d32f78ca-4ae6-498d-8966-1cab866b9e7c",
+  "cases": 15,
+  "metFrozenExpectations": 15,
+  "answers": 13,
+  "expectedScopeBlocks": 2,
+  "note": "Single paced candidate run; no selective retry. Regex assertions and authored fixtures are not semantic accuracy or independent Hindi review. Historical runs occurred at other times and are not a controlled head-to-head model comparison. Subsequent final changes add Hindi-source item support, reset impact acknowledgement and memoize source review; these do not alter the exercised English/Hindi question-answer path."
+}

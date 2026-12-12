@@ -1,6 +1,16 @@
 # Build status
 
-## Current state — 12 December 2026 IST
+> Current work: see [WORK_LEDGER.md](WORK_LEDGER.md). Earlier counts, deployment IDs and completed milestones below are historical checkpoints. Human review, demo production and submission remain on hold.
+
+## Current refinement release — 12 December 2026 IST
+
+Deployed: `aef6d15d-a298-40fe-851b-14220b57b0c7`. See WORK_LEDGER.md for the reconciled Markdown plans, confirmed fixes and verification. Local checks: 75 unit tests and 22 non-live browser tests passed. Frozen candidate: 15/15 fixture expectations (13 answers plus two scope blocks), not a general accuracy claim. Actual PDF/photo AI flows passed after the conjunction correction. Final public release checks are recorded in WORK_LEDGER.md.
+
+New behavior: per-item evidence and bounded contradiction checks; full-clause review/unresolved notice; mixed-page OCR recovery; checklist update impact and session history; quota countdown; evidence packet and source-dialog focus return. No task completion transfers automatically to changed instructions. Human validation, captioned/narrated demo production and submission remain on hold.
+
+## Historical checkpoints
+
+## Earlier judge-audit checkpoint — 12 December 2026 IST
 
 Current judge-audit build: 0bd84ec6-412e-4a55-a2a7-222804f8ee15. Added chat/conditional numerical checks, separately cited structured answers, optional bounded model review, explicit logical groups, classified source review, conservative scope checks and OCR review gates. Implementation prompt: UPGRADE_IMPLEMENTATION_PROMPT.md. Full technical compliance review: HACKATHON_REVIEW.md. Entry remains unsubmitted. Demo production is deferred; final narration must include synchronized captions.
 
@@ -57,3 +67,5 @@ No live AI result, public deployment, public repository, real-user evaluation or
 Final judge-audit deployment: ad6c7039-b957-4ce7-8a57-13c539fbc831. Public demo: https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
 
 Reliability corpus: initial full run 11/15 frozen regex checks; second full run 14/15; the remaining exception was then fixed with condition-specific evidence and passed a targeted live generation + optional review. Initial artifacts remain. This is not a single perfect benchmark run or general accuracy claim. Independent human student/Hindi review is pending; task pack prepared.
+
+Final public release verification: both real provider flows passed on aef6d15d-a298-40fe-851b-14220b57b0c7: PDF/three questions/comparison 21.4 seconds; photo/OCR/analysis 19.9 seconds. Nine targeted public checks passed. Summary artifact: evaluation/refinement-final-verification.json. No demo work or submission; human reviews remain pending.

@@ -1,5 +1,7 @@
 # Scholarship Keep
 
+> Current work: see [WORK_LEDGER.md](WORK_LEDGER.md). Earlier counts, deployment IDs and completed milestones below are historical checkpoints. Human review, demo production and submission remain on hold.
+
 **Every condition. A clear next step.**
 
 Scholarship Keep turns public scholarship renewal policies and notices into a source-backed action plan in English and Hindi. Its central workflow is **source clause → condition → action/evidence → deadline → user-marked completion**. It explains documents; it does not approve renewal or decide eligibility.
@@ -155,3 +157,15 @@ Runtime AI: Gemini via its REST API. Open-source dependencies: React, React DOM,
 - Keep the public app and repository available through results on 20 December 2026.
 
 Official rules and all seven PS-03 requirements remain the authority. Submission is prepared separately and is never automatic.
+
+## Latest reliability refinements
+
+- Logic items may carry their own quotes; narrow contradiction/unsupported-proof checks supplement numeric/source validation. They do not prove general semantics or Hindi accuracy.
+- Source review uses full-clause action linkage and exposes unresolved possible obligations. Empty plans with apparent source obligations are rejected.
+- Sparse text plus images in a PDF triggers OCR; use **Read page image instead** to replace an incomplete page transcription. Check small numbers after any image reading. Original files must still be in the session for rereading.
+- Compare updates to see task impact and confirm before rebuilding. Earlier completion is kept as session-only history, never applied to changed tasks automatically.
+- Provider Retry-After produces an AI cooldown while drafts and manual review remain available.
+- Download an evidence packet from My checklist; it contains quotations and interpreted text, so check it before sharing.
+- Mixed text/image fixture: [mixed-notice.pdf](https://scholarship-keep.visheshg990.workers.dev/samples/mixed-notice.pdf). Recreate with `node scripts/mixed-fixture.mjs`.
+
+Detailed work/status: [WORK_LEDGER.md](WORK_LEDGER.md). Independent student/Hindi reviews remain pending. Final captioned/narrated demo is deferred. Nothing has been submitted.

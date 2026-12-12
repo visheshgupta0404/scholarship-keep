@@ -1,5 +1,7 @@
 # Judge-style bug audit — 12 December 2026 IST
 
+> Current work: see [WORK_LEDGER.md](WORK_LEDGER.md). Earlier counts, deployment IDs and completed milestones below are historical checkpoints. Human review, demo production and submission remain on hold.
+
 Scope: current official PS-03 statement and full rules; saved UPGRADE_IMPLEMENTATION_PROMPT.md; real app behavior, source-grounding, revision workflow, privacy and exports. The latest user instruction overrides the prompt's older demo automation: no demo recording/audio/encoding/upload now, no submission. Final demo is deferred and must include captions with narration.
 
 Official sources checked again:

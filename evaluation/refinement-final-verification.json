@@ -1,0 +1,18 @@
+{
+  "deployment": "aef6d15d-a298-40fe-851b-14220b57b0c7",
+  "unitChecks": 75,
+  "localNonLiveBrowserChecks": 22,
+  "publicTargetedChecks": 9,
+  "publicRealAIFlows": 2,
+  "publicRealAIFlowSeconds": {
+    "pdfQuestionsComparison": 21.4,
+    "photoOCRAnalysis": 19.9
+  },
+  "frozenCases": 15,
+  "metFrozenExpectations": 15,
+  "expectedScopeBlocks": 2,
+  "humanReview": "pending by user choice",
+  "demoProduction": "deferred",
+  "submissionAttempted": false,
+  "limits": "Authored fixtures and software tests are not general semantic accuracy, real-camera validation or independent Hindi review."
+}

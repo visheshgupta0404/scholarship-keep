@@ -1,13 +1,13 @@
 {
   "url": "https://scholarship-keep.visheshg990.workers.dev",
-  "checkedAt": "2026-12-12T11:19:39.939Z",
+  "checkedAt": "2026-12-12T13:02:30.861Z",
   "analysisProvenance": {
     "mode": "live",
     "model": "gemini-3.1-flash-lite",
-    "analysedAt": "2026-12-12T11:19:28.120Z",
+    "analysedAt": "2026-12-12T13:02:21.900Z",
     "repairAttempt": 0
   },
-  "requirementCount": 4,
+  "requirementCount": 3,
   "followUpQuestions": [
     "tuition coverage: answered with quotes",
     "medical exception: not automatic, with quotes",

@@ -1,5 +1,7 @@
 # Scholarship Keep — implementation plan
 
+> Current work: see [WORK_LEDGER.md](WORK_LEDGER.md). Earlier counts, deployment IDs and completed milestones below are historical checkpoints. Human review, demo production and submission remain on hold.
+
 Build: 12–13 December 2026, Asia/Kolkata. Official deadline: 13 December, 21:00 IST. Target submission readiness: 19:00 IST. One solo project; disclose AI assistance; never submit without authorization.
 
 ## Milestones

@@ -1,5 +1,7 @@
 # Performance pass — 12 December 2026
 
+> Current work: see [WORK_LEDGER.md](WORK_LEDGER.md). Earlier counts, deployment IDs and completed milestones below are historical checkpoints. Human review, demo production and submission remain on hold.
+
 Deployed version: `b04fb2bb-563f-46ed-8932-68c1697ab9ef`.
 Public app: https://scholarship-keep.visheshg990.workers.dev/
 

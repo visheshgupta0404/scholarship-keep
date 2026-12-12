@@ -1,0 +1,15 @@
+import {it, expect} from 'vitest';
+import {writeFileSync} from 'node:fs';
+import {validateAnalysis} from '../shared/grounding';
+import {sampleAnalysis,sampleDocuments,pair,ref} from '../shared/sample';
+it('records semantic boundary probes without changing production code',()=>{
+ const result=[];
+ const a=structuredClone(sampleAnalysis);
+ a.summary[0]={text:pair('The annual award is NOT INR 40,000 for tuition fees only.','वार्षिक सहायता INR 40,000 नहीं है।'),citations:ref('coverage')};
+ try{validateAnalysis(a,sampleDocuments);result.push({probe:'negation-with-real-quote',accepted:true})}catch(e){result.push({probe:'negation-with-real-quote',accepted:false,error:String(e)})}
+ const b=structuredClone(sampleAnalysis);b.requirements[0].logic=[{operator:'all',items:[pair('Submit a passport','पासपोर्ट जमा करें'),pair('Submit bank statements','बैंक स्टेटमेंट जमा करें')],approval:'not-stated',citations:ref('coverage')}];
+ try{validateAnalysis(b,sampleDocuments);result.push({probe:'unrelated-AND-items-real-quote',accepted:true})}catch(e){result.push({probe:'unrelated-AND-items-real-quote',accepted:false,error:String(e)})}
+ const c=structuredClone(sampleAnalysis);c.requirements=[];
+ try{validateAnalysis(c,sampleDocuments);result.push({probe:'all-actions-omitted',accepted:true})}catch(e){result.push({probe:'all-actions-omitted',accepted:false,error:String(e)})}
+ writeFileSync('evaluation/deep-review-probes.json',JSON.stringify({note:'Deliberately incorrect authored outputs supplied directly to deterministic validation. Not observed provider outputs or an accuracy estimate.',result},null,2));expect(result).toHaveLength(3);
+});

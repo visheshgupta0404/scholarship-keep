@@ -1,5 +1,7 @@
 # Scholarship Keep: judge review
 
+> Current work: see [WORK_LEDGER.md](WORK_LEDGER.md). Earlier counts, deployment IDs and completed milestones below are historical checkpoints. Human review, demo production and submission remain on hold.
+
 Reviewed 12 December 2026 IST against the live official pages:
 - https://www.edvinci.com/hackathons/edvinci-ai-hackathon-2026
 - https://www.edvinci.com/hackathons/edvinci-ai-hackathon-2026/problems/3
@@ -67,3 +69,7 @@ The strongest remaining external evidence is unchanged: actual students completi
 ## Latest judge audit
 
 See JUDGE_AUDIT.md for ten grouped correctness/lifecycle/export findings, reproduced regressions, fixes and limits. Current checks: 59 unit tests, 15 non-live browser checks, both real deployed PDF/photo flows, actual optional source review and a successful 20-page synthetic payload. Quotes are now visible inline. The latest user instruction defers all further demo production; final captions and narration are pending, and the entry remains unsubmitted.
+
+## Deep refinement checkpoint
+
+See WORK_LEDGER.md for current implementation and tests. Confirmed validator gaps now have rejection regressions; source completeness remains a reader-review task, not a certainty claim. Mixed PDF image recovery, checklist impact/history, quota countdown and evidence export strengthen the renewal workflow. The frozen candidate met 15 authored expectations, including two correct scope blocks, without establishing general accuracy. Final release aef6d15d-a298-40fe-851b-14220b57b0c7; human review and final captioned/narrated demo remain pending. Entry unsubmitted.

@@ -1,5 +1,7 @@
 # Worker profiling and reviewer preparation — 12 December 2026
 
+> Current work: see [WORK_LEDGER.md](WORK_LEDGER.md). Earlier counts, deployment IDs and completed milestones below are historical checkpoints. Human review, demo production and submission remain on hold.
+
 ## Result
 
 A real analysis workload was exercised and a CPU profile was decoded. Profiling is **inconclusive for application hotspots**, not a successful per-request CPU benchmark. No speculative Worker optimization was made. One real error-response issue was fixed and deployed as version `24576bff-630b-4fea-bc84-65d7ca33b8bf`.

@@ -1,5 +1,7 @@
 # Evaluation evidence
 
+> Current work: see [WORK_LEDGER.md](WORK_LEDGER.md). Earlier counts, deployment IDs and completed milestones below are historical checkpoints. Human review, demo production and submission remain on hold.
+
 ## Observed on 12 December 2026 (Asia/Kolkata)
 
 - `npm run build`: passed TypeScript checking and production bundling.
@@ -90,3 +92,9 @@ See JUDGE_AUDIT.md for the new baseline-failing regression tests, code-inspectio
 Fresh 20-page/37,767-character public payload: HTTP 200, 18,724ms. This is not a CPU profile or general accuracy estimate. Latest build: 0bd84ec6-412e-4a55-a2a7-222804f8ee15. No demo production or hackathon submission was performed.
 
 Patched-build optional source review: HTTP 200/reviewed, recorded in evaluation/judge-public-verification.json. No model mock was used for that request.
+
+## Deep refinement release — 12 December 2026 IST
+
+75 unit checks and 22 non-live browser checks pass. The frozen 15-case candidate met 15 predefined expectations (13 answers, two expected scope blocks) in a single paced run; raw results are separate in evaluation/reliability-deep-live-results.json. This is not 100% semantic accuracy or independent language review. Three controlled validation counterexamples now have rejection regressions. A real AND false rejection was diagnosed using stored fictional output and corrected; both unchanged stored outputs pass offline revalidation. See WORK_LEDGER.md for initial failures, correction, public checks and final deployment. Student/Hindi sessions remain pending; no demo or submission work was performed.
+
+Final public release verification: both real provider flows passed on aef6d15d-a298-40fe-851b-14220b57b0c7: PDF/three questions/comparison 21.4 seconds; photo/OCR/analysis 19.9 seconds. Nine targeted public checks passed. Summary artifact: evaluation/refinement-final-verification.json. No demo work or submission; human reviews remain pending.

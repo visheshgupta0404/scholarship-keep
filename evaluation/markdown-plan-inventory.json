@@ -1,0 +1,217 @@
+[
+  {
+    "file": "DEEP_PROJECT_REVIEW.md",
+    "sha256": "b906737627b25b230a3926b31e09a97762fb6ba6a2154947c126aa6b9a0aa60a",
+    "lines": 100,
+    "headings": [
+      "# Deep project review \u2014 12 December 2026",
+      "## Verdict and scope",
+      "## Confirmed findings",
+      "### 1. Exact quotations do not establish meaning \u2014 highest priority",
+      "### 2. AND/OR evidence is too broad",
+      "### 3. Completeness is not validated",
+      "### 4. Actual live-generation reliability is still variable",
+      "### 5. Mixed PDF pages can skip OCR",
+      "### 6. Human usefulness and Hindi correctness remain unproven",
+      "## Best differentiating feature after correctness work",
+      "## Additional engineering and experience improvements",
+      "## Build order and stop conditions",
+      "## Positioning"
+    ]
+  },
+  {
+    "file": "DEMO.md",
+    "sha256": "3992856de8b28a6e77e2b5ffbcc7dfa7884282b6f01a7eb09bb585d423347f48",
+    "lines": 23,
+    "headings": [
+      "# Three-minute demo script",
+      "## Current direction"
+    ]
+  },
+  {
+    "file": "EVALUATION.md",
+    "sha256": "428aaba787657585520e5c16bb3b79664338511b192c7a1c3a6acf38cdea3917",
+    "lines": 92,
+    "headings": [
+      "# Evaluation evidence",
+      "## Observed on 12 December 2026 (Asia/Kolkata)",
+      "## Browser coverage",
+      "## What this does NOT establish",
+      "## Live evidence",
+      "## Remaining limits",
+      "## Judge audit \u2014 12 December 2026 IST",
+      "## Refinement and exact judge walkthrough \u2014 12 December 2026 IST",
+      "## Staged reliability upgrade \u2014 12 December 2026 IST",
+      "## Judge-style bug audit"
+    ]
+  },
+  {
+    "file": "HACKATHON_REVIEW.md",
+    "sha256": "880e449c085b434a1b60b87294d6d21ba76043271164a3706dbce4a4312b6f4b",
+    "lines": 69,
+    "headings": [
+      "# Scholarship Keep: judge review",
+      "## Verdict",
+      "## Seven must-haves",
+      "## Bonuses",
+      "## Judging priorities and candid assessment",
+      "## Rule fit and submission readiness",
+      "## What would most improve competitiveness next",
+      "## Reliability upgrade follow-through",
+      "## Latest judge audit"
+    ]
+  },
+  {
+    "file": "HINDI_REVIEW_CHECKLIST.md",
+    "sha256": "0b76ccade1b1fd998a4baa121f69137e8fe3016ea3567e0a5ca243111acb6f84",
+    "lines": 36,
+    "headings": [
+      "# Independent Hindi review checklist"
+    ]
+  },
+  {
+    "file": "JUDGE_AUDIT.md",
+    "sha256": "ea18c4c8ce723d7bdcd9ba30677d52a0018fa2e3a7ffe27c42e8940478804214",
+    "lines": 48,
+    "headings": [
+      "# Judge-style bug audit \u2014 12 December 2026 IST",
+      "## Baseline and reproductions",
+      "## Fixed findings",
+      "## Rule and feature assessment",
+      "## Final verification"
+    ]
+  },
+  {
+    "file": "PERFORMANCE.md",
+    "sha256": "622c61cda98a893168600770ebdcda7be24c383e50ebdc59444e7ae76ce29cad",
+    "lines": 73,
+    "headings": [
+      "# Performance pass \u2014 12 December 2026",
+      "## Changes",
+      "## Mobile loading",
+      "## OCR memory",
+      "## Cloudflare CPU profiling",
+      "## Validation and remaining work",
+      "## Follow-up profiling and reviewer preparation"
+    ]
+  },
+  {
+    "file": "PLAN.md",
+    "sha256": "96743338dd0f4f021d214128ba7ec3f2a2d35dd3882c07a578e5a4d31b6df798",
+    "lines": 39,
+    "headings": [
+      "# Scholarship Keep \u2014 implementation plan",
+      "## Milestones",
+      "## Priorities and acceptance",
+      "## Architecture",
+      "## Validation",
+      "## Sources checked"
+    ]
+  },
+  {
+    "file": "README.md",
+    "sha256": "5a8890c90990ea70d50198a9c3e9ae269cde9551d68fa6694eb4a1126b7ea43a",
+    "lines": 157,
+    "headings": [
+      "# Scholarship Keep",
+      "## Deployment status",
+      "## Judge audit and current status",
+      "## Reliability upgrade implementation",
+      "## Try it",
+      "## What works locally",
+      "## Run locally",
+      "# Edit .dev.vars; add a free Gemini API key. Never commit it.",
+      "## Architecture",
+      "## Privacy and free operation",
+      "## Deploy for free",
+      "## Samples and evaluation",
+      "## AI assistance and dependencies",
+      "## Known limitations"
+    ]
+  },
+  {
+    "file": "REVIEWER_CHECKLIST.md",
+    "sha256": "1c329b07e43ff2f1ab59bc6b71f6ecf065a170251b63ffb33949d80d01735997",
+    "lines": 43,
+    "headings": [
+      "# Scholarship Keep: student review checklist",
+      "## Part A: no AI quota needed",
+      "## Part B: live upload and answers",
+      "## Feedback"
+    ]
+  },
+  {
+    "file": "STATUS.md",
+    "sha256": "4e740b4a35177ed37a22a7d63e2c2051bacbe11e285c19a42737a4956866e601",
+    "lines": 59,
+    "headings": [
+      "# Build status",
+      "## Current state \u2014 12 December 2026 IST",
+      "## M0 \u2014 complete",
+      "## M1 \u2014 starting",
+      "## M1 / M2 / M3 local checkpoint \u2014 12 December, approximately 01:05 IST",
+      "## M4 / M5 / M6 checkpoint \u2014 approximately 01:10 IST"
+    ]
+  },
+  {
+    "file": "SUBMISSION.md",
+    "sha256": "24e7e9ea295ea2eedb8044d66796d14074b51f360ef1bc177ac93bc934955a24",
+    "lines": 19,
+    "headings": [
+      "# Prepared entry \u2014 do not submit"
+    ]
+  },
+  {
+    "file": "UPGRADE_IMPLEMENTATION_PROMPT.md",
+    "sha256": "9228383507e499e617c46ff4b66a14eab8397dbd4ebec1af346850701847c4e7",
+    "lines": 63,
+    "headings": [
+      "# Scholarship Keep: autonomous staged reliability upgrade prompt",
+      "## Product and constraints",
+      "## Existing architecture",
+      "## Stage 0: baseline and plan",
+      "## Stage 1: numerical grounding in chat",
+      "## Stage 2: structured answers and bounded optional verification",
+      "## Stage 3: explicit logical conditions",
+      "## Stage 4: source review classifications",
+      "## Stage 5: scope and OCR safeguards",
+      "## Stage 6: evaluation and delivery",
+      "## Definition of done"
+    ]
+  },
+  {
+    "file": "UPGRADE_PROGRESS.md",
+    "sha256": "f0b25dcc02e02701fee93c1bf02c7c1bdc47e1ab1a98f6ca1b23b0634d0e61c6",
+    "lines": 39,
+    "headings": [
+      "# Reliability upgrade progress",
+      "## Performance pass \u2014 12 December 2026",
+      "## Profiling and reviewer handoff follow-up"
+    ]
+  },
+  {
+    "file": "USER_VALIDATION_TASK_PACK.md",
+    "sha256": "8321a3da158ef216de16dfdebfbcc415e484c669b69a3b4c39e2a5528fe31172",
+    "lines": 31,
+    "headings": [
+      "# Independent validation task pack (not completed)",
+      "## Facilitator answer key and release decision",
+      "## Student trial: 3-5 volunteers",
+      "## Independent English/Hindi review",
+      "## Decision log template"
+    ]
+  },
+  {
+    "file": "WORKER_PROFILE_REVIEW.md",
+    "sha256": "58ffa92fcdb55ff511d2dfb394122ac5bc1581c6e5b4037ca57d7ac04faac0f2",
+    "lines": 49,
+    "headings": [
+      "# Worker profiling and reviewer preparation \u2014 12 December 2026",
+      "## Result",
+      "## Capture evidence",
+      "## Fix and tests",
+      "## Reproduction and interpretation",
+      "## Human validation"
+    ]
+  }
+]

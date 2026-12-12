@@ -1,0 +1,17 @@
+{
+  "note": "Deliberately incorrect authored outputs supplied directly to deterministic validation. Not observed provider outputs or an accuracy estimate.",
+  "result": [
+    {
+      "probe": "negation-with-real-quote",
+      "accepted": true
+    },
+    {
+      "probe": "unrelated-AND-items-real-quote",
+      "accepted": true
+    },
+    {
+      "probe": "all-actions-omitted",
+      "accepted": true
+    }
+  ]
+}

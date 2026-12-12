@@ -1,5 +1,7 @@
 # Reliability upgrade progress
 
+> Current work: see [WORK_LEDGER.md](WORK_LEDGER.md). Earlier counts, deployment IDs and completed milestones below are historical checkpoints. Human review, demo production and submission remain on hold.
+
 Entry must remain unsubmitted. Existing free-tier accounts and stack only.
 
 Latest direction: defer all further demo production until the final stage. The final demo must include synchronized captions alongside the narration. Existing videos are drafts.
@@ -37,3 +39,7 @@ Targeted loading optimizations are deployed. Main JS reduced from 408.98 KB to 2
 ## Profiling and reviewer handoff follow-up
 
 Real workload profiling attempted; results and limitations are recorded in WORKER_PROFILE_REVIEW.md. Fixed a reproduced model-validation error response (400 technical message -> 422 recoverable message), preserving strict validation and bounded retries. Build, 60 unit checks and five targeted public browser checks pass. Student and Hindi checklists plus empty CSV result sheets are prepared. User opted to arrange reviewers later. No independent-review claim, demo production or submission.
+
+## Consolidated refinement
+
+WORK_LEDGER.md reconciles all 16 prior Markdown files and records each implemented stage. New source-evidence, completeness, mixed-PDF recovery, update-impact, cooldown/export and focus fixes are implemented. 75 unit checks, 22 local browser checks and the 15-case frozen candidate pass their limited assertions. Deployment aef6d15d-a298-40fe-851b-14220b57b0c7. Final public checks are in the ledger. Actual reviewers remain later by user choice; demo and submission remain deferred.
