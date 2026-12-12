@@ -208,6 +208,22 @@ export function validateAnalysis(a: Analysis, documents: SourceDocument[]) {
       )
         throw new Error("Nonautomatic approval needs its own source evidence.");
     }
+    const relative = r.citations
+      .map((c) => c.quote)
+      .join(" ")
+      .match(
+        /within\s+\d+\s+(?:(?:calendar|working|business)\s+)?days?\s+(?:of|after|from)\s+[^.!?;]{1,80}/i,
+      );
+    if (
+      relative &&
+      /repay|reimburse|refund|respond|appeal/i.test(
+        `${r.title.en} ${r.action.en}`,
+      )
+    ) {
+      r.deadlineISO = null;
+      r.deadlineText = relative[0].trim();
+      r.needsClarification = true;
+    }
     if (r.deadlineISO) {
       if (
         !r.deadlineText ||

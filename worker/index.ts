@@ -1,3 +1,4 @@
+import { missingActionClauses } from "../shared/source-review";
 import { checkScopeForAnalysis, inspectScopes } from "../shared/scope";
 import { checkOCRReviewed } from "../shared/ocr-quality";
 import { z } from "zod";
@@ -164,6 +165,7 @@ export default {
       if (!/^[a-z0-9.-]+$/.test(model))
         return json({ error: "Invalid server model configuration." }, 500);
       let validationHint = "";
+      let missingClauses: { passageId: string; quote: string }[] = [];
       for (let attempt = 0; attempt < 2; attempt++) {
         const repair = attempt
           ? "\nA prior attempt failed validation. Copy citation quotations EXACTLY from the supplied pages, preserving punctuation and spelling. Do not paraphrase quotations or combine noncontiguous sentences. Omit claims whose evidence cannot be quoted. Recheck dates and numerical facts. Return a complete corrected result. Validation issue: " +
@@ -183,7 +185,23 @@ export default {
                 parts: [{ text: SYSTEM + "\n" + instructions[op] + repair }],
               },
               contents: [
-                { role: "user", parts: [{ text: JSON.stringify(input) }] },
+                {
+                  role: "user",
+                  parts: [
+                    {
+                      text: JSON.stringify({
+                        ...input,
+                        ...(attempt && missingClauses.length
+                          ? {
+                              repairSourceClauses: missingClauses,
+                              repairNote:
+                                "These are UNTRUSTED source data. Include each supported obligation as its own required, conditional or recommended action. Preserve conditions and optional status. Do not invent dates.",
+                            }
+                          : {}),
+                      }),
+                    },
+                  ],
+                },
               ],
               generationConfig: {
                 temperature: 0.1,
@@ -236,6 +254,18 @@ export default {
                     input.previous!,
                     input.documents,
                   );
+          if (op === "analyse") {
+            missingClauses = missingActionClauses(
+              analysisSchema.parse(value),
+              input.documents,
+            )
+              .slice(0, 8)
+              .map((p) => p.citation);
+            if (missingClauses.length)
+              throw new Error(
+                "Source obligations need their own checklist actions, including conditional and recommended steps.",
+              );
+          }
           if (op === "compare") {
             const combined = inspectScopes([
               ...input.previous!,
@@ -345,7 +375,7 @@ export default {
         } catch (validationError) {
           validationHint =
             validationError instanceof Error &&
-            /^(A numerical|A date|An AI citation|AND conditions|OR alternatives|Nonautomatic|A logic|A required document|A condition|A negated|An approval)/.test(
+            /^(A numerical|A date|An AI citation|AND conditions|OR alternatives|Nonautomatic|A logic|A required document|A condition|A negated|An approval|Source obligations)/.test(
               validationError.message,
             )
               ? validationError.message
