@@ -1,3 +1,4 @@
+import { ConditionLogic } from "./ConditionLogic";
 import type {
   Analysis,
   Language,
@@ -36,6 +37,7 @@ export function PrintPlan({
             {statuses[r.id] === "done" ? "[x]" : "[ ]"} {r.title[lang]}
           </h2>
           <p>{r.explanation[lang]}</p>
+          <ConditionLogic requirement={r} lang={lang} documents={documents} />
           <p>
             <strong>Action:</strong> {r.action[lang]}
           </p>

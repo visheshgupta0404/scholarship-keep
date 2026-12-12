@@ -1,3 +1,4 @@
+import { ConditionLogic } from "./ConditionLogic";
 import { useEffect, useRef, useState } from "react";
 import { Volume2, Square, ArrowLeft, ArrowRight } from "lucide-react";
 import type {
@@ -69,6 +70,20 @@ export function ReadingTools({
         ? [
             r.action[lang],
             r.condition?.[lang],
+            ...(r.logic ?? []).flatMap((g) => [
+              g.operator === "all"
+                ? lang === "en"
+                  ? "All conditions"
+                  : "सभी शर्तें"
+                : g.operator === "any"
+                  ? lang === "en"
+                    ? "One alternative"
+                    : "कोई एक विकल्प"
+                  : lang === "en"
+                    ? "Conditional exception"
+                    : "शर्त के साथ अपवाद",
+              ...g.items.map((item) => item[lang]),
+            ]),
             r.evidence?.[lang],
             r.deadlineText,
             r.consequence?.[lang],
@@ -160,6 +175,12 @@ export function ReadingTools({
                     : t("Required", "ज़रूरी")}
               </span>
               <h3>{r.action[lang]}</h3>
+              <ConditionLogic
+                requirement={r}
+                lang={lang}
+                documents={documents}
+                onOpen={onSource}
+              />
               {r.condition ? (
                 <p>
                   <strong>{t("When:", "कब:")}</strong> {r.condition[lang]}

@@ -44,8 +44,9 @@ export async function ask(
   question: string,
   documents: SourceDocument[],
   signal?: AbortSignal,
+  verify = false,
 ) {
-  const value = await call("ask", { question, documents }, signal);
+  const value = await call("ask", { question, documents, verify }, signal);
   return validateAnswer(answerSchema.parse(value.data), documents);
 }
 export async function compare(

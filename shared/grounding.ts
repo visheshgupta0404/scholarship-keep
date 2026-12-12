@@ -7,6 +7,7 @@ import type {
 } from "./schema";
 import { LIMITS } from "./schema";
 import { addExplicitRiskWarnings } from "./risk-review";
+import { checkNumbers } from "./evidence";
 
 export function normalise(text: string) {
   return text.normalize("NFKC").replace(/\s+/g, " ").trim();
@@ -121,18 +122,34 @@ export function validateAnalysis(a: Analysis, documents: SourceDocument[]) {
     })),
   ];
   for (const claim of numberedClaims) {
-    const digits = claim.text.match(/\d+(?:[,.]\d+)*/g) ?? [];
-    const sourceNumbers = new Set(
-      claim.citations
-        .flatMap((c) => c.quote.match(/\d+(?:[,.]\d+)*/g) ?? [])
-        .map((n) => n.replace(/,/g, "")),
-    );
-    if (digits.some((n) => !sourceNumbers.has(n.replace(/,/g, ""))))
-      throw new Error(
-        "A numerical claim was not supported by its quoted evidence. Please retry.",
-      );
+    checkNumbers(claim.text, claim.citations);
   }
   for (const r of a.requirements) {
+    for (const group of r.logic ?? []) {
+      checkCitations(group.citations, documents);
+      for (const item of group.items)
+        checkNumbers(`${item.en} ${item.hi}`, group.citations);
+      const source = group.citations.map((c) => c.quote).join(" ");
+      if (
+        group.operator === "all" &&
+        (!/\bAND\b|\bboth\b|और|दोनों/i.test(source) || group.items.length < 2)
+      )
+        throw new Error(
+          "AND conditions need explicit evidence and both items.",
+        );
+      if (
+        group.operator === "any" &&
+        (!/\bOR\b|\beither\b|या/i.test(source) || group.items.length < 2)
+      )
+        throw new Error(
+          "OR alternatives need explicit evidence and both items.",
+        );
+      if (
+        group.approval === "not-automatic" &&
+        !/not automatic|not automatically|स्वचालित नहीं|अपने आप नहीं/i.test(source)
+      )
+        throw new Error("Nonautomatic approval needs its own source evidence.");
+    }
     if (r.deadlineISO) {
       if (
         !r.deadlineText ||
@@ -161,6 +178,18 @@ export function validateAnswer(answer: Answer, docs: SourceDocument[]) {
   if (answer.status !== "not-stated" && !answer.citations.length)
     throw new Error("An answer without source evidence was rejected.");
   checkCitations(answer.citations, docs);
+  checkNumbers(`${answer.text.en} ${answer.text.hi}`, answer.citations);
+  if (answer.conditions)
+    checkNumbers(
+      `${answer.conditions.en} ${answer.conditions.hi}`,
+      answer.citations,
+    );
+  for (const item of answer.unknowns ?? [])
+    checkNumbers(`${item.en} ${item.hi}`, answer.citations);
+  for (const claim of answer.claims ?? []) {
+    checkCitations(claim.citations, docs);
+    checkNumbers(`${claim.text.en} ${claim.text.hi}`, claim.citations);
+  }
   return answer;
 }
 export function validateComparison(

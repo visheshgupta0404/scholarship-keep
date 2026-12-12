@@ -41,6 +41,17 @@ export const requirementSchema = z.object({
   consequence: bilingual.nullable(),
   needsClarification: z.boolean(),
   citations,
+  logic: z
+    .array(
+      z.object({
+        operator: z.enum(["all", "any", "exception"]),
+        items: z.array(bilingual).min(1).max(6),
+        approval: z.enum(["not-automatic", "not-stated"]),
+        citations,
+      }),
+    )
+    .max(5)
+    .optional(),
 });
 export const analysisSchema = z.object({
   title: bilingual,
@@ -76,6 +87,15 @@ export const answerSchema = z.object({
   status: z.enum(["answered", "not-stated", "ambiguous"]),
   text: bilingual,
   citations: z.array(citationSchema).max(10),
+  conditions: bilingual.nullable().optional(),
+  unknowns: z.array(bilingual).max(6).optional(),
+  claims: z
+    .array(z.object({ text: bilingual, citations }))
+    .max(8)
+    .optional(),
+  verification: z
+    .enum(["not-requested", "reviewed", "needs-review"])
+    .optional(),
 });
 export const comparisonSchema = z.object({
   applicability: z.enum(["same-scope", "uncertain", "different-scope"]),
@@ -110,6 +130,7 @@ export const requestSchema = z.object({
   documents: z.array(documentSchema).min(1).max(3),
   question: z.string().max(1500).optional(),
   previous: z.array(documentSchema).max(3).optional(),
+  verify: z.boolean().optional(),
 });
 export const LIMITS = {
   documents: 3,

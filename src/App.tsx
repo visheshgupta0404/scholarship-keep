@@ -1,3 +1,4 @@
+import { ConditionLogic } from "./components/ConditionLogic";
 import { useEffect, useReducer, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -116,6 +117,7 @@ export default function App() {
   const [canRestore, setCanRestore] = useState(false);
   const [health, setHealth] = useState<boolean | null>(null);
   const [question, setQuestion] = useState("");
+  const [verifyAnswer, setVerifyAnswer] = useState(false);
   const [answers, setAnswers] = useState<
     { question: string; answer: Answer }[]
   >([]);
@@ -239,7 +241,7 @@ export default function App() {
     const q = value.trim();
     if (!q || busy) return;
     setError("");
-    const key = JSON.stringify([docs, q.toLowerCase()]);
+    const key = JSON.stringify([docs, q.toLowerCase(), verifyAnswer]);
     const saved = cache.current.get(key);
     if (saved) {
       setAnswers((v) => [...v, { question: q, answer: saved }]);
@@ -249,7 +251,12 @@ export default function App() {
     setBusy("Checking your question against the source…");
     controller.current = new AbortController();
     try {
-      const answer = await api.ask(q, docs, controller.current.signal);
+      const answer = await api.ask(
+        q,
+        docs,
+        controller.current.signal,
+        verifyAnswer,
+      );
       cache.current.set(key, answer);
       setAnswers((v) => [...v, { question: q, answer }]);
       setQuestion("");
@@ -932,6 +939,12 @@ export default function App() {
                         <div className="condition-box">
                           <strong>Condition / exception</strong>
                           <p>{r.condition[lang]}</p>
+                          <ConditionLogic
+                            requirement={r}
+                            lang={lang}
+                            documents={docs}
+                            onOpen={setSource}
+                          />
                         </div>
                       ) : null}
                       <div className="requirement-details">
@@ -1021,6 +1034,12 @@ export default function App() {
                     <div>
                       <h3>{r.title[lang]}</h3>
                       <p>{r.action[lang]}</p>
+                      <ConditionLogic
+                        requirement={r}
+                        lang={lang}
+                        documents={docs}
+                        onOpen={setSource}
+                      />
                       {r.evidence ? (
                         <p className="small muted">
                           Evidence: {r.evidence[lang]}
@@ -1063,6 +1082,16 @@ export default function App() {
                   Answers use only supplied documents. Missing or conflicting
                   information stays uncertain.
                 </p>
+                <label className="remember-control">
+                  <input
+                    type="checkbox"
+                    checked={verifyAnswer}
+                    onChange={(e) => setVerifyAnswer(e.target.checked)}
+                    disabled={!!busy}
+                  />
+                  Extra source check for complex questions (one additional
+                  free-quota model call). A model review is not a guarantee.
+                </label>
                 <div className="suggested-questions">
                   {[
                     "Which documents do I need?",
@@ -1092,6 +1121,42 @@ export default function App() {
                           : "Needs clarification"}
                     </span>
                     <p>{item.answer.text[lang]}</p>
+                    {item.answer.conditions ? (
+                      <p>
+                        <strong>
+                          {lang === "en"
+                            ? "Conditions / exceptions:"
+                            : "शर्तें / अपवाद:"}
+                        </strong>{" "}
+                        {item.answer.conditions[lang]}
+                      </p>
+                    ) : null}
+                    {item.answer.unknowns?.length ? (
+                      <ul>
+                        {item.answer.unknowns.map((u, j) => (
+                          <li key={j}>{u[lang]}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    {item.answer.claims?.length ? (
+                      <details>
+                        <summary>Check individual claims</summary>
+                        {item.answer.claims.map((c, j) => (
+                          <div key={j}>
+                            <p>{c.text[lang]}</p>
+                            {refs(c.citations)}
+                          </div>
+                        ))}
+                      </details>
+                    ) : null}
+                    {item.answer.verification &&
+                    item.answer.verification !== "not-requested" ? (
+                      <span className="pill amber">
+                        {item.answer.verification === "reviewed"
+                          ? "Extra model source review completed · still check the source"
+                          : "Extra source check needs review"}
+                      </span>
+                    ) : null}
                     {refs(item.answer.citations)}
                   </article>
                 ))}
