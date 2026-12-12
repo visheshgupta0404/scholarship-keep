@@ -33,8 +33,9 @@ async function call(operation: string, payload: unknown, signal?: AbortSignal) {
 export async function analyse(
   documents: SourceDocument[],
   signal?: AbortSignal,
+  scopeAcknowledged = false,
 ) {
-  const value = await call("analyse", { documents }, signal);
+  const value = await call("analyse", { documents, scopeAcknowledged }, signal);
   return {
     data: validateAnalysis(analysisSchema.parse(value.data), documents),
     provenance: value.provenance,

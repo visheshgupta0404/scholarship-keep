@@ -1,3 +1,4 @@
+import { ocrQuality } from "../shared/ocr-quality";
 import { LIMITS, type SourceDocument } from "../shared/schema";
 import { checkDocuments } from "../shared/grounding";
 import pdfWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
@@ -35,8 +36,14 @@ export async function readFiles(
           );
       },
     });
-    const result = await ocr.recognize(image);
-    return result.data.text;
+    const result = await ocr.recognize(image, {}, { text: true, blocks: true });
+    const words = (result.data.blocks ?? []).flatMap((b) =>
+      b.paragraphs.flatMap((p) => p.lines.flatMap((l) => l.words)),
+    );
+    return {
+      text: result.data.text,
+      quality: ocrQuality(result.data.confidence, words),
+    };
   }
   try {
     for (const file of files) {
@@ -71,17 +78,26 @@ export async function readFiles(
               .join("")
               .trim();
             let method: "text" | "ocr" = "text";
+            let quality: SourceDocument["pages"][number]["ocrQuality"];
             if (text.replace(/\s/g, "").length < 30) {
               const viewport = page.getViewport({ scale: 1.65 });
               const canvas = document.createElement("canvas");
               canvas.width = viewport.width;
               canvas.height = viewport.height;
               await page.render({ canvas, viewport }).promise;
-              text = await recognise(canvas);
+              const recognised = await recognise(canvas);
+              text = recognised.text;
+              quality = recognised.quality;
               method = "ocr";
               canvas.width = canvas.height = 0;
             }
-            pages.push({ id: `${id}-p${number}`, page: number, text, method });
+            pages.push({
+              id: `${id}-p${number}`,
+              page: number,
+              text,
+              method,
+              ...(quality ? { ocrQuality: quality } : {}),
+            });
             onProgress(`Read ${file.name} · page ${number}/${doc.numPages}`);
           }
         } finally {
@@ -89,8 +105,14 @@ export async function readFiles(
         }
       } else {
         totalPages++;
-        const text = await recognise(url);
-        pages.push({ id: `${id}-p1`, page: 1, text, method: "ocr" });
+        const recognised = await recognise(url);
+        pages.push({
+          id: `${id}-p1`,
+          page: 1,
+          text: recognised.text,
+          method: "ocr",
+          ocrQuality: recognised.quality,
+        });
       }
       documents.push({ id, name: file.name, role: "policy", pages });
     }

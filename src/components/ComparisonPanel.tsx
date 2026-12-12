@@ -1,3 +1,6 @@
+import { ScopePanel } from "./ScopePanel";
+import { OCRReview } from "./OCRReview";
+import { checkOCRReviewed } from "../../shared/ocr-quality";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -108,6 +111,7 @@ export function ComparisonPanel({
     onError("");
     setBusy("Checking scope, changes and conflicting instructions…");
     try {
+      checkOCRReviewed(documents);
       setResult(await compare(original, documents));
       setPrewritten(false);
     } catch (e) {
@@ -168,6 +172,7 @@ export function ComparisonPanel({
       {busy ? <p role="status">{busy}</p> : null}
       {documents.length ? (
         <>
+          <ScopePanel documents={all} onSource={setSource} />
           <div className="review-document">
             {documents.map((d, di) => (
               <div key={d.id}>
@@ -183,6 +188,18 @@ export function ComparisonPanel({
                     >
                       Revised notice text page {p.page}
                     </label>
+                    <OCRReview
+                      lang={lang}
+                      page={p}
+                      onSource={setSource}
+                      onReview={(value) => {
+                        const copy = structuredClone(documents);
+                        if (copy[di].pages[pi].ocrQuality)
+                          copy[di].pages[pi].ocrQuality!.reviewed = value;
+                        setDocuments(copy);
+                        setResult(null);
+                      }}
+                    />
                     <textarea
                       id={`update-${p.id}`}
                       className="extracted-text"
@@ -190,6 +207,8 @@ export function ComparisonPanel({
                       onChange={(e) => {
                         const copy = structuredClone(documents);
                         copy[di].pages[pi].text = e.target.value;
+                        if (copy[di].pages[pi].ocrQuality)
+                          copy[di].pages[pi].ocrQuality!.reviewed = false;
                         setDocuments(copy);
                         setResult(null);
                         setPrewritten(false);

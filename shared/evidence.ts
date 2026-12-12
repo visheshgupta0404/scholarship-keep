@@ -41,7 +41,15 @@ export function checkNumbers(text: string, citations: Citation[]) {
           "u",
         ).test(value),
       );
-    if (mentions(claim) && !mentions(source))
+    const looksLikeMayDate =
+      /\d\s+may\b|\bmay\s+\d|\b(?:in|during|by|until|before|after)\s+may\b/.test(
+        claim,
+      );
+    const monthClaim =
+      variants[0] === "may"
+        ? looksLikeMayDate || /मई/.test(claim)
+        : mentions(claim);
+    if (monthClaim && !mentions(source))
       throw new Error(
         "A date month was not supported by its quoted evidence. Please retry.",
       );

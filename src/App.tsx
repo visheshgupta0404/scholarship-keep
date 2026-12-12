@@ -1,3 +1,8 @@
+import { ScopePanel } from "./components/ScopePanel";
+import { OCRReview } from "./components/OCRReview";
+import { checkScopeForAnalysis } from "../shared/scope";
+import { checkOCRReviewed } from "../shared/ocr-quality";
+import type { ReviewCategory } from "../shared/source-review";
 import { ConditionLogic } from "./components/ConditionLogic";
 import { useEffect, useReducer, useRef, useState } from "react";
 import {
@@ -107,6 +112,9 @@ export default function App() {
   const [lang, setLang] = useState<Language>("en");
   const [tab, setTab] = useState<Tab>("overview");
   const [simple, setSimple] = useState(false);
+  const [sourceLabels, setSourceLabels] = useState<
+    Record<string, ReviewCategory>
+  >({});
   const [previews, setPreviews] = useState<LocalFile[]>([]);
   const [source, setSource] = useState<Citation | null>(null);
   const [busy, setBusy] = useState("");
@@ -118,6 +126,7 @@ export default function App() {
   const [health, setHealth] = useState<boolean | null>(null);
   const [question, setQuestion] = useState("");
   const [verifyAnswer, setVerifyAnswer] = useState(false);
+  const [scopeAcknowledged, setScopeAcknowledged] = useState(false);
   const [answers, setAnswers] = useState<
     { question: string; answer: Answer }[]
   >([]);
@@ -128,6 +137,10 @@ export default function App() {
   previewRef.current = previews;
   const a = state.analysis;
   const docs = state.documents;
+  useEffect(() => {
+    setSourceLabels({});
+    setScopeAcknowledged(false);
+  }, [docs]);
   const completed =
     a?.requirements.filter((r) => state.statuses[r.id] === "done").length ?? 0;
   const total = a?.requirements.length ?? 0;
@@ -220,7 +233,13 @@ export default function App() {
     controller.current = new AbortController();
     try {
       checkDocuments(docs);
-      const r = await api.analyse(docs, controller.current.signal);
+      checkOCRReviewed(docs);
+      checkScopeForAnalysis(docs, scopeAcknowledged);
+      const r = await api.analyse(
+        docs,
+        controller.current.signal,
+        scopeAcknowledged,
+      );
       patch({
         analysis: r.data,
         statuses: {},
@@ -326,6 +345,8 @@ export default function App() {
   function editDoc(di: number, pi: number, value: string) {
     const documents = structuredClone(docs);
     documents[di].pages[pi].text = value;
+    if (documents[di].pages[pi].ocrQuality)
+      documents[di].pages[pi].ocrQuality!.reviewed = false;
     patch({ documents, analysis: null, mode: null });
     cache.current.clear();
     setAnswers([]);
@@ -710,6 +731,18 @@ export default function App() {
                         <label className="visually-hidden" htmlFor={p.id}>
                           Extracted text for page {p.page}
                         </label>
+                        <OCRReview
+                          lang={lang}
+                          page={p}
+                          onSource={setSource}
+                          onReview={(value) => {
+                            const documents = structuredClone(docs);
+                            if (documents[di].pages[pi].ocrQuality)
+                              documents[di].pages[pi].ocrQuality!.reviewed =
+                                value;
+                            patch({ documents });
+                          }}
+                        />
                         <textarea
                           id={p.id}
                           className="extracted-text"
@@ -720,6 +753,13 @@ export default function App() {
                     ))}
                   </div>
                 ))}
+                <ScopePanel
+                  lang={lang}
+                  documents={docs}
+                  onSource={setSource}
+                  acknowledged={scopeAcknowledged}
+                  onAcknowledge={setScopeAcknowledged}
+                />
                 <div className="analysis-consent">
                   <label>
                     <input
@@ -905,6 +945,10 @@ export default function App() {
                   </div>
                 </div>
                 <SourceReview
+                  classifications={sourceLabels}
+                  onClassify={(key, value) =>
+                    setSourceLabels((current) => ({ ...current, [key]: value }))
+                  }
                   analysis={a}
                   documents={docs}
                   lang={lang}

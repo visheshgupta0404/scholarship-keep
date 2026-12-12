@@ -16,3 +16,15 @@ it("rejects a wrong month even when day and year match", () => {
     checkNumbers("१५ जनवरी २०२७", ref("15 January 2027")),
   ).not.toThrow();
 });
+
+it("does not treat the modal verb may as a date", () => {
+  expect(() =>
+    checkNumbers(
+      "You may submit either certificate.",
+      ref("Submit one certificate."),
+    ),
+  ).not.toThrow();
+  expect(() =>
+    checkNumbers("Submit by May 2027.", ref("Submit by January 2027.")),
+  ).toThrow("month");
+});

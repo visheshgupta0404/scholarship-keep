@@ -1,85 +1,103 @@
+import { useState } from "react";
 import type {
   Analysis,
   Citation,
   Language,
   SourceDocument,
 } from "../../shared/schema";
-import { normalise } from "../../shared/grounding";
-
+import {
+  reviewPassages,
+  type ReviewCategory,
+} from "../../shared/source-review";
+const categories: Record<ReviewCategory, { en: string; hi: string }> = {
+  action: { en: "Action extracted", hi: "कदम निकाला गया" },
+  warning: { en: "Warning extracted", hi: "चेतावनी निकाली गई" },
+  background: { en: "Background information", hi: "पृष्ठभूमि की जानकारी" },
+  review: { en: "Needs review", hi: "समीक्षा ज़रूरी" },
+};
 export function SourceReview({
   analysis,
   documents,
   lang,
   onSource,
+  classifications,
+  onClassify,
 }: {
   analysis: Analysis;
   documents: SourceDocument[];
   lang: Language;
   onSource: (c: Citation) => void;
+  classifications: Record<string, ReviewCategory>;
+  onClassify: (key: string, value: ReviewCategory) => void;
 }) {
-  const refs = [
-    ...analysis.summary,
-    ...analysis.facts,
-    ...analysis.requirements,
-    ...analysis.concerns,
-  ].flatMap((item) => item.citations);
-  const sections = documents.flatMap((d) =>
-    d.pages.flatMap((p) =>
-      p.text
-        .split(/\n\s*\n|(?<=[.!?])\s+(?=[A-Z0-9])/)
-        .filter((text) => normalise(text).length >= 30)
-        .map((text, i) => ({
-          key: `${p.id}-${i}`,
-          name: d.name,
-          page: p.page,
-          text,
-          citation: { passageId: p.id, quote: text },
-          linked: refs.some(
-            (c) =>
-              c.passageId === p.id &&
-              (normalise(text).includes(normalise(c.quote)) ||
-                normalise(c.quote).includes(normalise(text))),
-          ),
-        })),
-    ),
-  );
-  const unlinked = sections.filter((s) => !s.linked);
+  const [onlyNeedsReview, setOnlyNeedsReview] = useState(false);
+  const passages = reviewPassages(analysis, documents);
+  const category = (key: string, fallback: ReviewCategory) =>
+    classifications[key] ?? fallback;
+  const pending = passages.filter(
+    (p) => category(p.key, p.category) === "review",
+  ).length;
   const t = (en: string, hi: string) => (lang === "en" ? en : hi);
   return (
     <details className="panel source-review">
       <summary>
-        {t("Source review", "स्रोत की समीक्षा")} · {unlinked.length}{" "}
-        {t("passages without a linked quote", "खंडों का उद्धरण नहीं जुड़ा")}
+        {t("Source review", "स्रोत की समीक्षा")} · {pending}{" "}
+        {t("passages need review", "खंडों की समीक्षा ज़रूरी")}
       </summary>
       <p className="small muted">
         {t(
-          "Check what the plan may have missed. These source passages have no matching quotation in the plan. Some may only be headings. A linked quotation does not prove complete or correct interpretation.",
-          "देखें कि योजना में कुछ छूटा तो नहीं। इन स्रोत खंडों का उद्धरण योजना से नहीं जुड़ा है। कुछ केवल शीर्षक हो सकते हैं। उद्धरण मिलने का अर्थ पूरी या सही व्याख्या नहीं है।",
+          "Labels show quotation linkage, not proof of complete or correct interpretation. Reader changes apply to this workspace session and reset when source text changes.",
+          "ये चिह्न उद्धरण का संबंध दिखाते हैं, पूरी या सही व्याख्या का प्रमाण नहीं। पाठक के बदलाव इस सत्र में रहते हैं और स्रोत बदलने पर हट जाते हैं।",
         )}
       </p>
-      {unlinked.length ? (
-        unlinked.map((s) => (
-          <article key={s.key} className="source-review-item">
+      <label className="remember-control">
+        <input
+          type="checkbox"
+          checked={onlyNeedsReview}
+          onChange={(e) => setOnlyNeedsReview(e.target.checked)}
+        />
+        {t("Show only needs review", "केवल समीक्षा वाले खंड दिखाएँ")}
+      </label>
+      {passages
+        .filter(
+          (p) => !onlyNeedsReview || category(p.key, p.category) === "review",
+        )
+        .map((p) => (
+          <article key={p.key} className="source-review-item">
             <strong>
-              {s.name} · {t("page", "पृष्ठ")} {s.page}
+              {p.name} · {t("page", "पृष्ठ")} {p.page}
             </strong>
-            <p>{s.text}</p>
+            <p>{p.text}</p>
+            <span className="pill neutral">
+              {classifications[p.key]
+                ? t("Reader classification", "पाठक का चिह्न")
+                : t("Suggested from quotes", "उद्धरण से सुझाया गया")}{" "}
+              · {categories[category(p.key, p.category)][lang]}
+            </span>
+            <label>
+              {t("Review classification", "समीक्षा चिह्न")}
+              <select
+                aria-label={`Review classification: ${p.key}`}
+                value={category(p.key, p.category)}
+                onChange={(e) =>
+                  onClassify(p.key, e.target.value as ReviewCategory)
+                }
+              >
+                {(Object.keys(categories) as ReviewCategory[]).map((c) => (
+                  <option value={c} key={c}>
+                    {categories[c][lang]}
+                  </option>
+                ))}
+              </select>
+            </label>
             <button
               className="text-button"
-              onClick={() => onSource(s.citation)}
+              onClick={() => onSource(p.citation)}
             >
               {t("Read original page", "मूल पृष्ठ पढ़ें")}
             </button>
           </article>
-        ))
-      ) : (
-        <p>
-          {t(
-            "Every passage has at least one linked quote. Still review the original wording.",
-            "हर खंड का कम से कम एक उद्धरण जुड़ा है। फिर भी मूल शब्दों की समीक्षा करें।",
-          )}
-        </p>
-      )}
+        ))}
     </details>
   );
 }

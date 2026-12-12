@@ -62,6 +62,6 @@ test("simple reading keeps exceptions and warnings; speech stops on language cha
   await page.getByRole("button", { name: "English", exact: true }).click();
   await page.getByText(/Source review ·/).click();
   await expect(page.locator(".source-review[open]")).toContainText(
-    "does not prove complete",
+    "not proof of complete",
   );
 });

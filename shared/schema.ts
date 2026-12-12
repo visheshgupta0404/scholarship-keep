@@ -22,6 +22,20 @@ export const documentSchema = z.object({
         page: z.number().int().min(1),
         text: z.string().max(40000),
         method: z.enum(["text", "ocr", "sample"]),
+        ocrQuality: z
+          .object({
+            confidence: z.number().min(0).max(100),
+            suspectTokens: z
+              .array(
+                z.object({
+                  text: z.string().max(150),
+                  confidence: z.number().min(0).max(100),
+                }),
+              )
+              .max(100),
+            reviewed: z.boolean(),
+          })
+          .optional(),
       }),
     )
     .min(1)
@@ -131,6 +145,7 @@ export const requestSchema = z.object({
   question: z.string().max(1500).optional(),
   previous: z.array(documentSchema).max(3).optional(),
   verify: z.boolean().optional(),
+  scopeAcknowledged: z.boolean().optional(),
 });
 export const LIMITS = {
   documents: 3,

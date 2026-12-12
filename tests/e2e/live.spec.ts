@@ -149,6 +149,10 @@ test("printed-page photo → OCR review → real AI with deadline and warnings",
     { timeout: 150000 },
   );
   await page.getByRole("checkbox", { name: /I reviewed the text/ }).check();
+  for (const review of await page
+    .getByRole("checkbox", { name: /I checked this flagged page/ })
+    .all())
+    await review.check();
   const event = page.waitForResponse((r) => r.url().endsWith("/api/analyse"), {
     timeout: 85000,
   });

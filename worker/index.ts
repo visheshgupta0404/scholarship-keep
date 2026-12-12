@@ -1,3 +1,5 @@
+import { checkScopeForAnalysis, inspectScopes } from "../shared/scope";
+import { checkOCRReviewed } from "../shared/ocr-quality";
 import { z } from "zod";
 import {
   reviewAnswer,
@@ -27,7 +29,7 @@ The evidence field must be null unless the source explicitly names proof or a do
 Inspect every section for consequential terms: excluded costs, forfeiture, late rejection, overlapping awards, repayment, unilateral changes or uncertain approvals. When present, include a concern explaining the specific practical risk and an exact supporting quote. Do not invent a risk when the source has none.
 If a same-scope update explicitly replaces a clause, use the replacement for the new plan, cite replacement/scope and retain other original conditions. Unresolved conflicts require clarification, with no calendar-ready date.
 Audit section coverage before returning. Keep requirements complete, summaries concise, and IDs unique. Mark missing information unknown. Never add a requirement absent from the source.`,
-  ask: "Answer the question using only supplied pages. If the answer is absent, status not-stated and explain it is not stated; use empty citations. If contradictory or ambiguous, status ambiguous and cite the conflicting passages. Answered statements require exact quotations. Return conditions, unknowns and atomic claims with their own citations. Include every direct-answer assertion in the claims. Do not repeat hypothetical numbers from the question unless the source supports them. Preserve exact AND/OR and exceptions. Dates must retain the source month and year; do not calculate or infer values. Set verification to not-requested; only the server may set a reviewed state.",
+  ask: "Answer the question using only supplied pages. If the answer is absent, status not-stated and explain it is not stated; use empty citations. If contradictory or ambiguous, status ambiguous and cite the conflicting passages. Answered statements require exact quotations. Return conditions, unknowns and atomic claims with their own citations. Include every direct-answer assertion in the claims. Do not repeat hypothetical numbers from the question unless the source supports them. Preserve exception bounds literally: never turn below 80 into 79 or calculate a missing value. Each atomic claim must quote a passage containing every number in that claim, in both languages. Preserve exact AND/OR and exceptions. Dates must retain the source month and year; do not calculate or infer values. Set verification to not-requested; only the server may set a reviewed state.",
   compare:
     "Compare previous documents to new documents. First determine scholarship and cycle applicability. Never assume a newer upload supersedes older rules: require explicit evidence. Return specific changes with exact before/after citations. Changed/conflicting/unchanged entries need both. Added needs after, removed needs before. Ambiguity or contradictory rules requires clarification. Do not replace the original plan.",
 };
@@ -128,6 +130,9 @@ export default {
         JSON.parse(await boundedText(request.body, 256000)),
       );
       checkDocuments(input.documents);
+      checkOCRReviewed(input.documents);
+      if (op === "analyse")
+        checkScopeForAnalysis(input.documents, input.scopeAcknowledged);
       if (op === "ask" && !input.question?.trim())
         return json({ error: "Enter a question." }, 400);
       if (op === "compare") {
@@ -143,14 +148,18 @@ export default {
           ? analysisSchema
           : op === "ask"
             ? answerSchema
+                .required({ conditions: true, unknowns: true, claims: true })
+                .omit({ verification: true })
             : comparisonSchema;
       const outputSchema = providerSchema(schema);
       const model = env.GEMINI_MODEL || "gemini-3.1-flash-lite";
       if (!/^[a-z0-9.-]+$/.test(model))
         return json({ error: "Invalid server model configuration." }, 500);
+      let validationHint = "";
       for (let attempt = 0; attempt < 2; attempt++) {
         const repair = attempt
-          ? "\nA prior attempt failed validation. Copy citation quotations EXACTLY from the supplied pages, preserving punctuation and spelling. Do not paraphrase quotations or combine noncontiguous sentences. Omit claims whose evidence cannot be quoted. Recheck dates and numerical facts. Return a complete corrected result."
+          ? "\nA prior attempt failed validation. Copy citation quotations EXACTLY from the supplied pages, preserving punctuation and spelling. Do not paraphrase quotations or combine noncontiguous sentences. Omit claims whose evidence cannot be quoted. Recheck dates and numerical facts. Return a complete corrected result. Validation issue: " +
+            validationHint
           : "";
         const response = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
@@ -219,6 +228,35 @@ export default {
                     input.previous!,
                     input.documents,
                   );
+          if (op === "compare") {
+            const combined = inspectScopes([
+              ...input.previous!,
+              ...input.documents,
+            ]);
+            if (combined.status !== "same") {
+              const comparison = comparisonSchema.parse(value);
+              comparison.applicability =
+                combined.status === "different"
+                  ? "different-scope"
+                  : "uncertain";
+              comparison.explanation = {
+                en: "Detected document identity or academic cycle differs or is uncertain. Do not apply this notice without checking scope with the scholarship office.",
+                hi: "दस्तावेज़ की पहचान या शैक्षणिक वर्ष अलग या अनिश्चित है। छात्रवृत्ति कार्यालय से पुष्टि के बिना यह सूचना लागू न करें।",
+              };
+              comparison.changes.forEach(
+                (c) => (c.requiresClarification = true),
+              );
+              return json({
+                data: comparison,
+                provenance: {
+                  mode: "live",
+                  model,
+                  analysedAt: new Date().toISOString(),
+                  repairAttempt: attempt,
+                },
+              });
+            }
+          }
           let output = value;
           if (op === "ask") {
             const answer = answerSchema.parse(value);
@@ -297,6 +335,13 @@ export default {
             },
           });
         } catch (validationError) {
+          validationHint =
+            validationError instanceof Error &&
+            /^(A numerical|A date|An AI citation|AND conditions|OR alternatives|Nonautomatic)/.test(
+              validationError.message,
+            )
+              ? validationError.message
+              : "Check the required JSON structure and exact source references.";
           if (attempt === 1) throw validationError;
         }
       }
