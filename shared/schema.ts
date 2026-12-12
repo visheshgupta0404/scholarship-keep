@@ -59,7 +59,10 @@ export const requirementSchema = z.object({
     .array(
       z.object({
         operator: z.enum(["all", "any", "exception"]),
-        items: z.array(bilingual).min(1).max(6),
+        items: z
+          .array(bilingual.extend({ citations: citations.optional() }))
+          .min(1)
+          .max(6),
         approval: z.enum(["not-automatic", "not-stated"]),
         citations,
       }),

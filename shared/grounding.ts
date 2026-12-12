@@ -5,8 +5,10 @@ import type {
   Comparison,
   SourceDocument,
 } from "./schema";
+import { reviewPassages } from "./source-review";
 import { LIMITS } from "./limits";
 import { addExplicitRiskWarnings } from "./risk-review";
+import { checkMeaning, checkLogicItem } from "./semantic";
 import { checkNumbers } from "./evidence";
 
 export function normalise(text: string) {
@@ -99,6 +101,13 @@ export function parseExplicitDate(value: string): string | null {
 }
 export function validateAnalysis(a: Analysis, documents: SourceDocument[]) {
   checkDocuments(documents);
+  if (
+    !a.requirements.length &&
+    reviewPassages(a, documents).some((p) => p.actionable)
+  )
+    throw new Error(
+      "Source obligations need actions or an explicit review; an empty plan was rejected.",
+    );
   const ids = a.requirements.map((r) => r.id);
   if (new Set(ids).size !== ids.length)
     throw new Error("The AI returned duplicate requirements. Please retry.");
@@ -142,27 +151,57 @@ export function validateAnalysis(a: Analysis, documents: SourceDocument[]) {
   ];
   for (const claim of numberedClaims) {
     checkNumbers(claim.text, claim.citations);
+    checkMeaning(claim.text, claim.citations);
   }
   for (const r of a.requirements) {
     for (const group of r.logic ?? []) {
       checkCitations(group.citations, documents);
-      for (const item of group.items)
-        checkNumbers(`${item.en} ${item.hi}`, group.citations);
+      for (const item of group.items) {
+        const refs = item.citations ?? group.citations;
+        checkCitations(refs, documents);
+        checkNumbers(`${item.en} ${item.hi}`, refs);
+        checkLogicItem(item, refs);
+      }
+      const candidates = [
+        ...group.citations,
+        ...r.citations,
+        ...group.items.flatMap((item) => item.citations ?? []),
+      ];
+      if (group.operator === "all" || group.operator === "any") {
+        const marker =
+          group.operator === "all"
+            ? /\bAND\b|\bboth\b|और|दोनों/i
+            : /\bOR\b|\beither\b|या/i;
+        const relationship = candidates.find(
+          (c) =>
+            marker.test(c.quote) &&
+            group.items.every((item) => {
+              try {
+                checkLogicItem(item, [c]);
+                checkNumbers(`${item.en} ${item.hi}`, [c]);
+                return true;
+              } catch {
+                return false;
+              }
+            }),
+        );
+        if (group.items.length < 2 || !relationship)
+          throw new Error(
+            group.operator === "all"
+              ? "AND conditions need explicit evidence and both items."
+              : "OR alternatives need explicit evidence and both items.",
+          );
+        if (
+          group.citations.length < 8 &&
+          !group.citations.some(
+            (c) =>
+              c.passageId === relationship.passageId &&
+              c.quote === relationship.quote,
+          )
+        )
+          group.citations.push(relationship);
+      }
       const source = group.citations.map((c) => c.quote).join(" ");
-      if (
-        group.operator === "all" &&
-        (!/\bAND\b|\bboth\b|और|दोनों/i.test(source) || group.items.length < 2)
-      )
-        throw new Error(
-          "AND conditions need explicit evidence and both items.",
-        );
-      if (
-        group.operator === "any" &&
-        (!/\bOR\b|\beither\b|या/i.test(source) || group.items.length < 2)
-      )
-        throw new Error(
-          "OR alternatives need explicit evidence and both items.",
-        );
       if (
         group.approval === "not-automatic" &&
         !/not automatic|not automatically|स्वचालित नहीं|अपने आप नहीं/i.test(source)
@@ -199,10 +238,13 @@ export function validateAnswer(answer: Answer, docs: SourceDocument[]) {
     throw new Error("An answer without source evidence was rejected.");
   checkCitations(answer.citations, docs);
   checkNumbers(`${answer.text.en} ${answer.text.hi}`, answer.citations);
+  if (answer.status === "answered")
+    checkMeaning(`${answer.text.en} ${answer.text.hi}`, answer.citations);
   if (answer.conditions) {
     const evidence = answer.conditionCitations ?? answer.citations;
     checkCitations(evidence, docs);
     checkNumbers(`${answer.conditions.en} ${answer.conditions.hi}`, evidence);
+    checkMeaning(`${answer.conditions.en} ${answer.conditions.hi}`, evidence);
     if (!evidence.length)
       throw new Error("Conditions require their own source evidence.");
   }
@@ -211,6 +253,7 @@ export function validateAnswer(answer: Answer, docs: SourceDocument[]) {
   for (const claim of answer.claims ?? []) {
     checkCitations(claim.citations, docs);
     checkNumbers(`${claim.text.en} ${claim.text.hi}`, claim.citations);
+    checkMeaning(`${claim.text.en} ${claim.text.hi}`, claim.citations);
   }
   return answer;
 }

@@ -16,8 +16,13 @@ export function SourceDrawer({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    dialog.current?.showModal();
-    return () => dialog.current?.close();
+    const previous = document.activeElement as HTMLElement | null;
+    const element = dialog.current;
+    element?.showModal();
+    return () => {
+      element?.close();
+      if (previous?.isConnected) previous.focus();
+    };
   }, []);
   const doc = documents.find((d) =>
     d.pages.some((p) => p.id === citation.passageId),

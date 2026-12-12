@@ -1,4 +1,6 @@
+import { useRetryCooldown } from "../useRetryCooldown";
 import { ScopePanel } from "./ScopePanel";
+import { PageRecovery } from "./PageRecovery";
 import { OCRReview } from "./OCRReview";
 import { checkOCRReviewed } from "../../shared/ocr-quality";
 import { useEffect, useRef, useState } from "react";
@@ -23,12 +25,16 @@ import {
 } from "../../shared/sample";
 import { validateComparison } from "../../shared/grounding";
 import { readFiles, type LocalFile } from "../documents";
+import { checklistImpact } from "../../shared/update-impact";
+import type { Analysis, TaskStatus } from "../../shared/schema";
 import { compare } from "../api";
 import { Evidence } from "./Evidence";
 import { SourceDrawer } from "./SourceDrawer";
 
 export function ComparisonPanel({
   original,
+  analysis,
+  statuses,
   originalPreviews,
   lang,
   example,
@@ -36,18 +42,22 @@ export function ComparisonPanel({
   onRebuild,
 }: {
   original: SourceDocument[];
+  analysis: Analysis;
+  statuses: Record<string, TaskStatus>;
   originalPreviews: LocalFile[];
   lang: Language;
   example: boolean;
   onError: (message: string) => void;
   onRebuild: (documents: SourceDocument[], previews: LocalFile[]) => boolean;
 }) {
+  const retrySeconds = useRetryCooldown();
   const [documents, setDocuments] = useState<SourceDocument[]>([]);
   const [previews, setPreviews] = useState<LocalFile[]>([]);
   const [result, setResult] = useState<Comparison | null>(null);
   const [busy, setBusy] = useState("");
   const [consent, setConsent] = useState(false);
   const [source, setSource] = useState<Citation | null>(null);
+  const [impactReviewed, setImpactReviewed] = useState(false);
   const [prewritten, setPrewritten] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const version = useRef(0);
@@ -60,6 +70,7 @@ export function ComparisonPanel({
     setResult(null);
     setSource(null);
     setPrewritten(false);
+    setImpactReviewed(false);
   }
 
   const previewRef = useRef(previews);
@@ -147,6 +158,7 @@ export function ComparisonPanel({
     controller.current?.abort();
     const request = new AbortController();
     controller.current = request;
+    setImpactReviewed(false);
     setResult(null);
     onError("");
     setBusy("Checking scope, changes and conflicting instructions…");
@@ -231,6 +243,17 @@ export function ComparisonPanel({
                     >
                       Revised notice text page {p.page}
                     </label>
+                    <PageRecovery
+                      page={p}
+                      preview={previews.find((f) => f.documentId === d.id)}
+                      onError={onError}
+                      onReplace={(next) => {
+                        invalidate();
+                        const copy = structuredClone(documents);
+                        copy[di].pages[pi] = next;
+                        setDocuments(copy);
+                      }}
+                    />
                     <OCRReview
                       lang={lang}
                       page={p}
@@ -276,7 +299,7 @@ export function ComparisonPanel({
           </label>
           <button
             className="button primary"
-            disabled={!consent || !!busy}
+            disabled={!consent || !!busy || retrySeconds > 0}
             onClick={() => void run()}
           >
             Compare with live AI
@@ -330,6 +353,50 @@ export function ComparisonPanel({
               ) : null}
             </article>
           ))}
+          <section className="panel">
+            <h3>
+              {lang === "en"
+                ? "What changed in my checklist?"
+                : "मेरी कार्यसूची में क्या बदला?"}
+            </h3>
+            <p className="small muted">
+              Matches use quoted source overlap, not task titles. No linked
+              change does not prove a task is unchanged. New clauses without an
+              old task still need review below.
+            </p>
+            {checklistImpact(analysis, result, statuses).map((row) => (
+              <article className="change-card" key={row.task.id}>
+                <strong>{row.task.title[lang]}</strong>
+                <p>
+                  Previous status: {row.previousStatus} ·{" "}
+                  {row.reviewAgain
+                    ? "Review again"
+                    : "No linked change found — check source"}
+                  {row.uncertain ? " · applicability needs clarification" : ""}
+                </p>
+                {row.changes.map((change) => (
+                  <div key={change.id}>
+                    <p>{change.explanation[lang]}</p>
+                    {change.before.map((c, i) => (
+                      <blockquote key={`b${i}`}>Before: {c.quote}</blockquote>
+                    ))}
+                    {change.after.map((c, i) => (
+                      <blockquote key={`a${i}`}>After: {c.quote}</blockquote>
+                    ))}
+                  </div>
+                ))}
+              </article>
+            ))}
+            <label className="remember-control">
+              <input
+                type="checkbox"
+                checked={impactReviewed}
+                onChange={(e) => setImpactReviewed(e.target.checked)}
+              />
+              I reviewed checklist impact. Rebuilding resets completion; an
+              earlier checklist stays as session history only.
+            </label>
+          </section>
           <p className="small muted">
             The original plan and its calendar dates have not been overwritten.
             Confirm applicability before using a revised deadline.
@@ -338,6 +405,7 @@ export function ComparisonPanel({
           !result.changes.some((c) => c.requiresClarification) ? (
             <button
               className="button secondary"
+              disabled={!impactReviewed}
               onClick={() => {
                 if (onRebuild(documents, previews)) previewRef.current = [];
               }}

@@ -4,6 +4,8 @@ const corpus = JSON.parse(
   await fs.readFile("evaluation/reliability-corpus.json", "utf8"),
 );
 const records = [];
+if (process.env.EVAL_INITIAL_WAIT === "1")
+  await new Promise((resolve) => setTimeout(resolve, 60000));
 for (const [index, c] of corpus.cases.entries()) {
   if (index) await new Promise((resolve) => setTimeout(resolve, 15000));
   const scope = c.expectedStatus === "scope-block";
@@ -34,7 +36,7 @@ for (const [index, c] of corpus.cases.entries()) {
     console.log(c.id, "TRANSPORT FAILURE");
   }
   await fs.writeFile(
-    "evaluation/reliability-live-results.json",
+    process.env.EVAL_OUTPUT || "evaluation/reliability-live-results.json",
     JSON.stringify(
       {
         base,

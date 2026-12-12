@@ -68,6 +68,18 @@ export function SourceReview({
               {p.name} · {t("page", "पृष्ठ")} {p.page}
             </strong>
             <p>{p.text}</p>
+            <p className="small muted">
+              {lang === "en"
+                ? p.reason
+                : p.action
+                  ? "पूरा उद्धरण एक कदम से जुड़ा है; अर्थ की पुष्टि अभी भी ज़रूरी है।"
+                  : p.actionable
+                    ? "संभावित शर्त के लिए पूरे खंड से जुड़ा कदम नहीं मिला।"
+                    : "यह स्रोत के आधार पर सुझाव है, पूर्णता का प्रमाण नहीं।"}{" "}
+              {p.linkedOutputIds.length
+                ? `Linked actions: ${p.linkedOutputIds.join(", ")}`
+                : ""}
+            </p>
             <span className="pill neutral">
               {classifications[p.key]
                 ? t("Reader classification", "पाठक का चिह्न")

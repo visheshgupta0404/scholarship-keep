@@ -1,3 +1,4 @@
+import { respectRetryAfter, retryMilliseconds } from "./retry-window";
 import {
   analysisSchema,
   answerSchema,
@@ -15,6 +16,10 @@ type Provenance = {
   analysedAt: string;
 };
 async function call(operation: string, payload: unknown, signal?: AbortSignal) {
+  if (retryMilliseconds())
+    throw new Error(
+      "Please wait for the retry countdown. Your workspace is preserved.",
+    );
   const response = await fetch(`/api/${operation}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -26,8 +31,11 @@ async function call(operation: string, payload: unknown, signal?: AbortSignal) {
     data: unknown;
     provenance: Provenance;
   };
-  if (!response.ok)
+  if (!response.ok) {
+    if (response.status === 429)
+      respectRetryAfter(response.headers.get("Retry-After"));
     throw new Error(result.error || "Unable to complete the request.");
+  }
   return result;
 }
 export async function analyse(

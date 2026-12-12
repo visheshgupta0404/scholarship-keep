@@ -1,9 +1,15 @@
+import { useRetryCooldown } from "./useRetryCooldown";
 import { QuotedEvidence } from "./components/QuotedEvidence";
 import { ScopePanel } from "./components/ScopePanel";
+import {
+  ChecklistHistory,
+  type PreviousChecklist,
+} from "./components/ChecklistHistory";
+import { PageRecovery } from "./components/PageRecovery";
 import { OCRReview } from "./components/OCRReview";
 import { checkScopeForAnalysis } from "../shared/scope";
 import { checkOCRReviewed } from "../shared/ocr-quality";
-import type { ReviewCategory } from "../shared/source-review";
+import { reviewPassages, type ReviewCategory } from "../shared/source-review";
 import { ConditionLogic } from "./components/ConditionLogic";
 import { lazy, Suspense, useEffect, useReducer, useRef, useState } from "react";
 import {
@@ -109,6 +115,9 @@ const nav = [
 ] as const;
 
 export default function App() {
+  const retrySeconds = useRetryCooldown();
+  const [previousChecklist, setPreviousChecklist] =
+    useState<PreviousChecklist | null>(null);
   const [state, dispatch] = useReducer(reducer, empty);
   const [lang, setLang] = useState<Language>("en");
   const [tab, setTab] = useState<Tab>("overview");
@@ -197,6 +206,7 @@ export default function App() {
         await import("../shared/sample");
       if (version !== workVersion.current) return;
       resetPreviews();
+      setPreviousChecklist(null);
       patch({
         documents: structuredClone(sampleDocuments),
         analysis: validateAnalysis(
@@ -253,6 +263,7 @@ export default function App() {
       setAnswers([]);
       cache.current.clear();
       setConsent(false);
+      setPreviousChecklist(null);
       setTab("documents");
     } catch (e) {
       if (version === workVersion.current)
@@ -353,6 +364,7 @@ export default function App() {
         ? validateAnalysis(analysisSchema.parse(saved.analysis), documents)
         : null;
       resetPreviews();
+      setPreviousChecklist(null);
       patch({
         ...saved,
         documents,
@@ -387,6 +399,7 @@ export default function App() {
     try {
       setRemember(false);
       resetPreviews();
+      setPreviousChecklist(null);
       dispatch({ type: "clear" });
       setAnswers([]);
       setSource(null);
@@ -697,6 +710,12 @@ export default function App() {
             </div>
           </aside>
           <main id="main" className="workspace-main">
+            {retrySeconds > 0 ? (
+              <p className="alert" role="status">
+                AI retry available in {retrySeconds}s. Your drafts, source text
+                and checklist remain available.
+              </p>
+            ) : null}
             <div className="breadcrumb">
               My workspace
               <ChevronRight size={13} />
@@ -793,6 +812,20 @@ export default function App() {
                         <label className="visually-hidden" htmlFor={p.id}>
                           Extracted text for page {p.page}
                         </label>
+                        <PageRecovery
+                          page={p}
+                          preview={previews.find((f) => f.documentId === d.id)}
+                          onError={setError}
+                          onReplace={(next) => {
+                            invalidateWork();
+                            const documents = structuredClone(docs);
+                            documents[di].pages[pi] = next;
+                            patch({ documents, analysis: null, mode: null });
+                            cache.current.clear();
+                            setAnswers([]);
+                            setConsent(false);
+                          }}
+                        />
                         <OCRReview
                           lang={lang}
                           page={p}
@@ -849,7 +882,7 @@ export default function App() {
                 <div className="review-actions">
                   <button
                     className="button primary"
-                    disabled={!!busy || !consent}
+                    disabled={!!busy || !consent || retrySeconds > 0}
                     onClick={() => void build()}
                   >
                     <Sparkles size={17} />
@@ -863,6 +896,36 @@ export default function App() {
                   ) : null}
                 </div>
               </section>
+            ) : null}
+            {a &&
+            reviewPassages(a, docs).some(
+              (p) =>
+                p.actionable &&
+                (sourceLabels[p.key] ?? p.category) === "review",
+            ) ? (
+              <aside className="alert" role="status">
+                {lang === "en"
+                  ? "Some possible obligations still need source review. This plan is not a completeness certificate."
+                  : "कुछ संभावित शर्तों की स्रोत से समीक्षा बाकी है। यह योजना पूर्णता का प्रमाण नहीं है।"}
+                <button
+                  className="text-button"
+                  onClick={() => {
+                    setTab("overview");
+                    setTimeout(() => {
+                      const el =
+                        document.querySelector<HTMLDetailsElement>(
+                          ".source-review",
+                        );
+                      if (el) {
+                        el.open = true;
+                        el.scrollIntoView({ block: "start" });
+                      }
+                    }, 0);
+                  }}
+                >
+                  Review source clauses
+                </button>
+              </aside>
             ) : null}
             {tab === "overview" && a ? (
               <>
@@ -1312,7 +1375,7 @@ export default function App() {
                   <button
                     className="button primary"
                     type="submit"
-                    disabled={!!busy || !question.trim()}
+                    disabled={!!busy || !question.trim() || retrySeconds > 0}
                   >
                     Ask
                     <ArrowRight size={16} />
@@ -1332,6 +1395,8 @@ export default function App() {
                   <ComparisonPanel
                     key={docs.map((d) => d.id).join("|")}
                     original={docs}
+                    analysis={a}
+                    statuses={state.statuses}
                     originalPreviews={previews}
                     lang={lang}
                     example={state.mode === "example"}
@@ -1341,6 +1406,10 @@ export default function App() {
                         const documents = [...docs, ...updates];
                         checkDocuments(documents);
                         invalidateWork();
+                        setPreviousChecklist({
+                          analysis: structuredClone(a),
+                          statuses: { ...state.statuses },
+                        });
                         setPreviews((current) => [...current, ...files]);
                         patch({
                           documents,
@@ -1355,7 +1424,7 @@ export default function App() {
                         setTab("documents");
                         setError("");
                         setNotice(
-                          "Original and revised documents are ready for review. Confirm the text, then build a new plan. Previous checklist progress was cleared.",
+                          "Original and revised documents are ready for review. Confirm the text, then build a new plan. Current completion was reset; the earlier checklist is retained as session history.",
                         );
                         return true;
                       } catch (e) {
@@ -1371,11 +1440,16 @@ export default function App() {
                 </Suspense>
               </div>
             ) : null}
+            {previousChecklist ? (
+              <ChecklistHistory snapshot={previousChecklist} lang={lang} />
+            ) : null}
             {tab === "checklist" && a ? (
               <ExportPanel
                 analysis={a}
                 documents={docs}
                 lang={lang}
+                statuses={state.statuses}
+                sourceLabels={sourceLabels}
                 onError={setError}
                 onNotice={setNotice}
               />

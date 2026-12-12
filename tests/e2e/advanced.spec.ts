@@ -19,18 +19,25 @@ test("prewritten version comparison has before/after evidence and keeps original
   await expect(
     page.getByText("Author-written example · not live AI"),
   ).toBeVisible();
-  await expect(page.locator(".change-card")).toContainText("22 January 2027");
+  await expect(page.locator(".comparison-result")).toContainText(
+    "22 January 2027",
+  );
   await page.getByRole("button", { name: "Overview", exact: true }).click();
   await expect(page.locator(".fact-grid")).toContainText("15 January 2027");
   await page
     .getByRole("button", { name: "Compare update", exact: true })
     .click();
-  await expect(page.locator(".change-card")).toContainText("22 January 2027");
+  await expect(page.locator(".comparison-result")).toContainText(
+    "22 January 2027",
+  );
+  await page
+    .getByRole("checkbox", { name: /I reviewed checklist impact/ })
+    .check();
   await page
     .getByRole("button", { name: "Review documents and rebuild plan" })
     .click();
   await expect(
-    page.getByText("Previous checklist progress was cleared.", {
+    page.getByText("Current completion was reset;", {
       exact: false,
     }),
   ).toBeVisible();

@@ -10,6 +10,7 @@ export async function readFiles(
   files: File[],
   onProgress: (value: string) => void,
   signal?: AbortSignal,
+  options: { forceOCRPages?: number[] } = {},
 ): Promise<{ documents: SourceDocument[]; previews: LocalFile[] }> {
   signal?.throwIfAborted();
   if (!files.length || files.length > LIMITS.documents)
@@ -110,8 +111,33 @@ export async function readFiles(
               .trim();
             let method: "text" | "ocr" = "text";
             let quality: SourceDocument["pages"][number]["ocrQuality"];
-            if (text.replace(/\s/g, "").length < 30) {
-              const viewport = page.getViewport({ scale: 1.65 });
+            const textLength = text.replace(/\s/g, "").length;
+            const ops =
+              textLength < 450
+                ? await abortable(page.getOperatorList(), signal)
+                : null;
+            const mixed = !!ops?.fnArray.some((op) =>
+              [
+                pdf.OPS.paintImageXObject,
+                pdf.OPS.paintInlineImageXObject,
+                pdf.OPS.paintImageMaskXObject,
+              ].includes(op),
+            );
+            if (
+              textLength < 30 ||
+              mixed ||
+              options.forceOCRPages?.includes(number)
+            ) {
+              const base = page.getViewport({ scale: 1 });
+              const scale = Math.min(
+                1.65,
+                Math.sqrt(4_000_000 / (base.width * base.height)),
+              );
+              const viewport = page.getViewport({ scale });
+              if (scale < 1.65)
+                onProgress(
+                  "Large page rendered at a bounded resolution. Check small numbers against the original.",
+                );
               const canvas = document.createElement("canvas");
               canvas.width = viewport.width;
               canvas.height = viewport.height;

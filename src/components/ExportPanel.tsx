@@ -1,3 +1,6 @@
+import { evidencePacket } from "../../shared/evidence-packet";
+import type { TaskStatus } from "../../shared/schema";
+import type { ReviewCategory } from "../../shared/source-review";
 import { useState } from "react";
 import { ArrowRight, CalendarDays, Printer } from "lucide-react";
 import type { Analysis, Language, SourceDocument } from "../../shared/schema";
@@ -6,12 +9,16 @@ export function ExportPanel({
   analysis: a,
   documents,
   lang,
+  statuses,
+  sourceLabels,
   onError,
   onNotice,
 }: {
   analysis: Analysis;
   documents: SourceDocument[];
   lang: Language;
+  statuses: Record<string, TaskStatus>;
+  sourceLabels: Record<string, ReviewCategory>;
   onError: (s: string) => void;
   onNotice: (s: string) => void;
 }) {
@@ -34,6 +41,11 @@ export function ExportPanel({
         Exports reflect the current analysed plan. A separately compared revised
         notice is not automatically applied.
       </p>
+      <p className="small muted">
+        Evidence exports contain interpreted text and source quotations,
+        including unresolved clauses. Check for sensitive content before
+        sharing. They are not official certificates.
+      </p>
       <div className="comparison-actions">
         <button className="button secondary" onClick={() => window.print()}>
           <Printer size={16} />
@@ -52,6 +64,22 @@ export function ExportPanel({
         >
           <CalendarDays size={16} />
           Download calendar ({count})
+        </button>
+        <button
+          className="button secondary"
+          onClick={() =>
+            downloadFile(
+              JSON.stringify(
+                evidencePacket(a, documents, lang, statuses, sourceLabels),
+                null,
+                2,
+              ),
+              "scholarship-keep-evidence.json",
+              "application/json",
+            )
+          }
+        >
+          Download evidence packet
         </button>
         <button className="text-button" onClick={prepare}>
           Prepare clarification draft

@@ -36,7 +36,16 @@ export function ConditionLogic({
           </strong>
           <ul>
             {g.items.map((item, j) => (
-              <li key={j}>{item[lang]}</li>
+              <li key={j}>
+                {item[lang]}
+                {item.citations?.length ? (
+                  <small>
+                    {item.citations.map((c, k) => (
+                      <blockquote key={k}>{c.quote}</blockquote>
+                    ))}
+                  </small>
+                ) : null}
+              </li>
             ))}
           </ul>
           {g.approval === "not-automatic" ? (
