@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-12-12T19:52:21.289Z",
+  "links": [
+    {
+      "url": "https://scholarship-keep.visheshg990.workers.dev/",
+      "status": 200
+    },
+    {
+      "url": "https://scholarship-keep.visheshg990.workers.dev/api/health",
+      "status": 200,
+      "health": {
+        "aiConfigured": true,
+        "model": "gemini-3.1-flash-lite",
+        "storage": "No server document storage"
+      }
+    },
+    {
+      "url": "https://scholarship-keep.visheshg990.workers.dev/samples/udaya-renewal-policy.pdf",
+      "status": 200
+    },
+    {
+      "url": "https://scholarship-keep.visheshg990.workers.dev/samples/udaya-revised-notice.pdf",
+      "status": 200
+    },
+    {
+      "url": "https://scholarship-keep.visheshg990.workers.dev/samples/mixed-notice.pdf",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/visheshgupta0404/scholarship-keep",
+      "status": 200
+    }
+  ],
+  "secretInClientAssets": false,
+  "secretFilesTracked": false,
+  "note": "Anonymous link checks. Health means key configured, not guaranteed free provider quota. No secret values recorded. Existing draft video remains deferred and is not certified as the final demo."
+}

@@ -1622,3 +1622,26 @@ summary .pill {
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
+/* Reflow by available content width, including magnified layouts. */
+.workspace-main {
+  container-type: inline-size;
+  min-width: 0;
+}
+@container (max-width: 740px) {
+  .workspace-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 520px) {
+  .fact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fact-card,
+  .workspace-columns .panel {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

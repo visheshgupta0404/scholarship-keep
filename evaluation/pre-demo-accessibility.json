@@ -1,0 +1,40 @@
+{
+  "runAt": "2026-12-12T19:54:34.112Z",
+  "base": "https://scholarship-keep.visheshg990.workers.dev",
+  "note": "Uses the visibly labeled prewritten sample. No model calls, recording or audio generation.",
+  "checks": [
+    {
+      "name": "Keyboard Enter opens source and Escape closes it",
+      "passed": true
+    },
+    {
+      "name": "English at simulated 200 percent CSS zoom",
+      "passed": true,
+      "metrics": {
+        "width": 1280,
+        "contentWidth": 1280
+      },
+      "clipped": [],
+      "note": "CSS zoom lab check, not assistive-technology or physical-device certification."
+    },
+    {
+      "name": "हिन्दी at simulated 200 percent CSS zoom",
+      "passed": true,
+      "metrics": {
+        "width": 1280,
+        "contentWidth": 1280
+      },
+      "clipped": [],
+      "note": "CSS zoom lab check, not assistive-technology or physical-device certification."
+    },
+    {
+      "name": "390 px update-impact layout",
+      "passed": true
+    },
+    {
+      "name": "No browser runtime errors",
+      "passed": true,
+      "errors": []
+    }
+  ]
+}
