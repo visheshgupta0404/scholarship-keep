@@ -28,3 +28,8 @@ it("does not treat the modal verb may as a date", () => {
     checkNumbers("Submit by May 2027.", ref("Submit by January 2027.")),
   ).toThrow("month");
 });
+
+it("preserves ambiguous comma decimals and accepts equivalent explicit decimals", () => {
+  expect(() => checkNumbers("75", ref("7,5"))).toThrow("numerical");
+  expect(() => checkNumbers("7.50", ref("7.5"))).not.toThrow();
+});

@@ -111,3 +111,36 @@ it.each(["scope", "ocr"])(
     expect(fetcher).not.toHaveBeenCalled();
   },
 );
+it.each(["ask-scope", "compare-original-ocr"])(
+  "checks the remaining %s boundary without model use",
+  async (mode) => {
+    const docs = structuredClone(sampleDocuments);
+    const fetcher = vi.fn();
+    vi.stubGlobal("fetch", fetcher);
+    if (mode === "ask-scope")
+      docs[0].pages[0].text += "\nAcademic year 2029-30";
+    else {
+      docs[0].pages[0].method = "ocr";
+      docs[0].pages[0].ocrQuality = {
+        confidence: 40,
+        reviewed: false,
+        suspectTokens: [],
+      };
+    }
+    const op = mode === "ask-scope" ? "ask" : "compare";
+    const body =
+      mode === "ask-scope"
+        ? { documents: docs, question: "What applies?" }
+        : { documents: sampleDocuments, previous: docs };
+    const response = await worker.fetch(
+      new Request(`https://fixture.test/api/${op}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }),
+      env,
+    );
+    expect(response.status).toBe(400);
+    expect(fetcher).not.toHaveBeenCalled();
+  },
+);

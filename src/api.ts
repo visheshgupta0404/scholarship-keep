@@ -46,8 +46,13 @@ export async function ask(
   documents: SourceDocument[],
   signal?: AbortSignal,
   verify = false,
+  scopeAcknowledged = false,
 ) {
-  const value = await call("ask", { question, documents, verify }, signal);
+  const value = await call(
+    "ask",
+    { question, documents, verify, scopeAcknowledged },
+    signal,
+  );
   return validateAnswer(answerSchema.parse(value.data), documents);
 }
 export async function compare(

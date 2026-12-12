@@ -29,7 +29,7 @@ The evidence field must be null unless the source explicitly names proof or a do
 Inspect every section for consequential terms: excluded costs, forfeiture, late rejection, overlapping awards, repayment, unilateral changes or uncertain approvals. When present, include a concern explaining the specific practical risk and an exact supporting quote. Do not invent a risk when the source has none.
 If a same-scope update explicitly replaces a clause, use the replacement for the new plan, cite replacement/scope and retain other original conditions. Unresolved conflicts require clarification, with no calendar-ready date.
 Audit section coverage before returning. Keep requirements complete, summaries concise, and IDs unique. Mark missing information unknown. Never add a requirement absent from the source.`,
-  ask: "Answer the question using only supplied pages. If the answer is absent, status not-stated and explain it is not stated; use empty citations. If contradictory or ambiguous, status ambiguous and cite the conflicting passages. Answered statements require exact quotations. Return conditions, unknowns and atomic claims with their own citations. Include every direct-answer assertion in the claims. Do not repeat hypothetical numbers from the question unless the source supports them. Preserve exception bounds literally: never turn below 80 into 79 or calculate a missing value. Each atomic claim must quote a passage containing every number in that claim, in both languages. Preserve exact AND/OR and exceptions. Dates must retain the source month and year; do not calculate or infer values. Set verification to not-requested; only the server may set a reviewed state.",
+  ask: "Answer the question using only supplied pages. If the answer is absent, status not-stated and explain it is not stated; use empty citations. If contradictory or ambiguous, status ambiguous and cite the conflicting passages. Answered statements require exact quotations. Return conditions, conditionCitations, unknowns and atomic claims with their own citations. When conditions are present, conditionCitations must quote the entire relevant conditional rule, including all its numeric bounds. Citing only the short direct answer is not sufficient. If conditions are null, conditionCitations is empty. Include every direct-answer assertion in the claims. Do not repeat hypothetical numbers from the question unless the source supports them. Preserve exception bounds literally: never turn below 80 into 79 or calculate a missing value. Each atomic claim must quote a passage containing every number in that claim, in both languages. Preserve exact AND/OR and exceptions. Dates must retain the source month and year; do not calculate or infer values. Set verification to not-requested; only the server may set a reviewed state.",
   compare:
     "Compare previous documents to new documents. First determine scholarship and cycle applicability. Never assume a newer upload supersedes older rules: require explicit evidence. Return specific changes with exact before/after citations. Changed/conflicting/unchanged entries need both. Added needs after, removed needs before. Ambiguity or contradictory rules requires clarification. Do not replace the original plan.",
 };
@@ -131,7 +131,7 @@ export default {
       );
       checkDocuments(input.documents);
       checkOCRReviewed(input.documents);
-      if (op === "analyse")
+      if (op === "analyse" || op === "ask")
         checkScopeForAnalysis(input.documents, input.scopeAcknowledged);
       if (op === "ask" && !input.question?.trim())
         return json({ error: "Enter a question." }, 400);
@@ -142,13 +142,19 @@ export default {
             400,
           );
         checkDocuments(input.previous);
+        checkOCRReviewed(input.previous);
       }
       const schema =
         op === "analyse"
           ? analysisSchema
           : op === "ask"
             ? answerSchema
-                .required({ conditions: true, unknowns: true, claims: true })
+                .required({
+                  conditions: true,
+                  conditionCitations: true,
+                  unknowns: true,
+                  claims: true,
+                })
                 .omit({ verification: true })
             : comparisonSchema;
       const outputSchema = providerSchema(schema);

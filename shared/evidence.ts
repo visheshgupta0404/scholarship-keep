@@ -5,9 +5,16 @@ export function asciiDigits(text: string) {
     .replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x966));
 }
 export function numericTokens(text: string) {
-  return (asciiDigits(text).match(/\d+(?:[,.]\d+)*/g) ?? []).map((n) =>
-    n.replace(/,/g, ""),
-  );
+  return (asciiDigits(text).match(/\d+(?:[,.]\d+)*/g) ?? []).map((n) => {
+    const grouped =
+      /^\d{1,3}(?:,\d{3})+(?:\.\d+)?$|^\d{1,2}(?:,\d{2})*,\d{3}(?:\.\d+)?$/.test(
+        n,
+      );
+    const value = grouped ? n.replace(/,/g, "") : n;
+    return value.includes(".")
+      ? value.replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "")
+      : value;
+  });
 }
 const months = [
   ["january", "जनवरी"],

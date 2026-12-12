@@ -275,6 +275,7 @@ export default function App() {
         docs,
         controller.current.signal,
         verifyAnswer,
+        scopeAcknowledged,
       );
       cache.current.set(key, answer);
       setAnswers((v) => [...v, { question: q, answer }]);
@@ -1166,14 +1167,19 @@ export default function App() {
                     </span>
                     <p>{item.answer.text[lang]}</p>
                     {item.answer.conditions ? (
-                      <p>
-                        <strong>
-                          {lang === "en"
-                            ? "Conditions / exceptions:"
-                            : "शर्तें / अपवाद:"}
-                        </strong>{" "}
-                        {item.answer.conditions[lang]}
-                      </p>
+                      <div className="answer-conditions">
+                        <p>
+                          <strong>
+                            {lang === "en"
+                              ? "Conditions / exceptions:"
+                              : "शर्तें / अपवाद:"}
+                          </strong>{" "}
+                          {item.answer.conditions[lang]}
+                        </p>
+                        {item.answer.conditionCitations?.length
+                          ? refs(item.answer.conditionCitations)
+                          : null}
+                      </div>
                     ) : null}
                     {item.answer.unknowns?.length ? (
                       <ul>

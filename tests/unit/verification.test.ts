@@ -7,6 +7,30 @@ const answer = {
   text: pair("The award is INR 40,000.", "पुरस्कार INR 40,000 है।"),
   citations: ref("coverage"),
 };
+it("supports separately quoted exception conditions without borrowing unrelated evidence", () => {
+  const result = validateAnswer(
+    {
+      status: "answered",
+      text: pair("Approval is not automatic.", "अनुमोदन स्वचालित नहीं है।"),
+      citations: [
+        { passageId: "udaya-p1", quote: "The exception is not automatic." },
+      ],
+      conditions: pair(
+        "70 percent to below 75 percent.",
+        "70 प्रतिशत से 75 प्रतिशत से कम।",
+      ),
+      conditionCitations: ref("exception"),
+    },
+    sampleDocuments,
+  );
+  expect(result.conditions?.en).toContain("below 75");
+  expect(() =>
+    validateAnswer(
+      { ...result, conditionCitations: ref("coverage") },
+      sampleDocuments,
+    ),
+  ).toThrow("numerical");
+});
 it("rejects an invented chat threshold despite a matching quote", () =>
   expect(() =>
     validateAnswer(

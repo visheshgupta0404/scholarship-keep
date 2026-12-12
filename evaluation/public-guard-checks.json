@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-12T10:30:59.790Z",
+  "base": "https://scholarship-keep.visheshg990.workers.dev",
+  "records": [
+    {
+      "operation": "ask",
+      "status": 400,
+      "result": {
+        "error": "These documents identify different scholarships or academic cycles. Analyse them separately; no instructions were merged."
+      }
+    },
+    {
+      "operation": "compare",
+      "status": 400,
+      "result": {
+        "error": "Review the flagged OCR pages against the originals and confirm each page before AI processing."
+      }
+    }
+  ],
+  "health": {
+    "aiConfigured": true,
+    "model": "gemini-3.1-flash-lite",
+    "storage": "No server document storage"
+  }
+}

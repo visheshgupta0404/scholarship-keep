@@ -50,6 +50,7 @@ try {
     .getByLabel("Upload scholarship documents")
     .setInputFiles("public/samples/udaya-renewal-policy.pdf");
   await page.getByRole("heading", { name: "Check what was read." }).waitFor();
+  await page.locator(".scope-panel").scrollIntoViewIfNeeded();
   await page.getByRole("checkbox", { name: /I reviewed the text/ }).check();
   await narrate(1);
   await page.getByRole("button", { name: "Build my renewal plan" }).click();
@@ -91,7 +92,10 @@ try {
   await page
     .getByLabel("Upload revised notice")
     .setInputFiles("public/samples/udaya-revised-notice.pdf");
-  await page.getByText("udaya-revised-notice.pdf", { exact: true }).waitFor();
+  await page
+    .locator(".comparison-panel .review-document")
+    .getByText("udaya-revised-notice.pdf", { exact: true })
+    .waitFor();
   await page.getByRole("checkbox", { name: /I reviewed the new text/ }).check();
   await page.getByRole("button", { name: "Compare with live AI" }).click();
   await page.locator(".comparison-result").waitFor({ timeout: 80000 });

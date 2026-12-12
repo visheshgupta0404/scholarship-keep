@@ -28,6 +28,11 @@ test("public live flow: PDF → grounded plan → unknown answer → update comp
   const result = await response.json();
   expect(response.status(), JSON.stringify(result)).toBe(200);
   expect(result.provenance.mode).toBe("live");
+  expect(
+    result.data.requirements.some(
+      (r: { logic?: unknown[] }) => r.logic?.length,
+    ),
+  ).toBe(true);
   await expect(
     page.getByText("Live AI analysis", { exact: true }),
   ).toBeVisible();
@@ -92,7 +97,9 @@ test("public live flow: PDF → grounded plan → unknown answer → update comp
     .getByLabel("Upload revised notice")
     .setInputFiles("public/samples/udaya-revised-notice.pdf");
   await expect(
-    page.getByText("udaya-revised-notice.pdf", { exact: true }),
+    page
+      .locator(".comparison-panel .review-document")
+      .getByText("udaya-revised-notice.pdf", { exact: true }),
   ).toBeVisible();
   await page.getByRole("checkbox", { name: /I reviewed the new text/ }).check();
   await page.getByRole("button", { name: "Compare with live AI" }).click();

@@ -8,7 +8,7 @@ Entry must remain unsubmitted. Existing free-tier accounts and stack only.
 - [x] Stage 3: explicit logical conditions.
 - [x] Stage 4: classified source review.
 - [x] Stage 5: scope and OCR review safeguards.
-- [ ] Stage 6: evaluation, documentation, deployment and public checks.
+- [x] Stage 6: evaluation, documentation, deployment and public checks.
 
 Independent student usability and Hindi review cannot be fabricated; prepare a task pack and report those checks pending real participants.
 
@@ -19,3 +19,9 @@ Stage 3: 31 unit checks and production build passed. AND/OR require explicit ope
 Stages 4-5: 35 unit checks and production build passed. Classified linkage is not semantic completeness. Scope uses labelled academic cycles, not issue years. OCR thresholds are review heuristics; original text is not auto-corrected. Browser regressions and live cases are next.
 
 Final-stage checkpoint: 44 unit checks, 11 local browser checks and formatting pass. Initial 15-case real-model run: 11 frozen checks passed; one optional-case regex missed the correct phrase not a mandatory, one month-token false positive (may) was fixed, one numeric exception result was safely withheld, and one supersession call timed out. Initial artifacts preserved. A second paced run is in progress; no perfect/general accuracy claim is made.
+
+Release checks: 46 unit checks, formatting, build and 11 local browser tests pass. Deployed PDF + three questions + comparison and photo OCR tests pass. Public optional extra review returned 200/reviewed. Second corpus run: 14/15; separately cited conditions fixed the remaining exception, which passed a targeted real generation and extra review. Demo refresh and final Git/public-link handover are in progress.
+
+All six engineering stages complete. Public build d55cc27a-cb71-4af6-b3b0-724e851add47. Final demo refreshed (2:30.45), complete media decode and representative frames checked, public file updated in place. Independent human validation remains pending as stated, not part of the completed automated work. Entry remains unsubmitted.
+
+Final boundary audit: scoped chat and original-document OCR in comparisons also fail before model transport. 48 unit tests pass. Final release 2826b2a8-7194-4b29-8e16-490d634969d6. Public guard requests return 400 as intended; health remains configured. Demo checksum matches the public Drive file, and anyone-reader permission remains enabled.

@@ -1,0 +1,53 @@
+{
+  "runAt": "2026-12-12T10:20:33.866Z",
+  "base": "localhost",
+  "note": "Targeted regression after adding separate conditional evidence; real free model generation plus one optional verification call.",
+  "status": 200,
+  "result": {
+    "data": {
+      "status": "answered",
+      "text": {
+        "en": "No, exception approval is not automatic.",
+        "hi": "नहीं, अपवाद अनुमोदन स्वचालित नहीं है।"
+      },
+      "citations": [
+        {
+          "passageId": "exception-p1",
+          "quote": "Approval is not automatic."
+        }
+      ],
+      "conditions": {
+        "en": "Attendance from 75 percent to below 80 percent permits an exception request with a medical certificate AND written approval.",
+        "hi": "75 प्रतिशत से 80 प्रतिशत से कम उपस्थिति चिकित्सा प्रमाण पत्र और लिखित अनुमोदन के साथ अपवाद अनुरोध की अनुमति देती है।"
+      },
+      "conditionCitations": [
+        {
+          "passageId": "exception-p1",
+          "quote": "Attendance from 75 percent to below 80 percent permits an exception request with a medical certificate AND written approval."
+        }
+      ],
+      "unknowns": [],
+      "claims": [
+        {
+          "text": {
+            "en": "Approval is not automatic.",
+            "hi": "अनुमोदन स्वचालित नहीं है।"
+          },
+          "citations": [
+            {
+              "passageId": "exception-p1",
+              "quote": "Approval is not automatic."
+            }
+          ]
+        }
+      ],
+      "verification": "reviewed"
+    },
+    "provenance": {
+      "mode": "live",
+      "model": "gemini-3.1-flash-lite",
+      "analysedAt": "2026-12-12T10:20:33.843Z",
+      "repairAttempt": 0
+    }
+  }
+}

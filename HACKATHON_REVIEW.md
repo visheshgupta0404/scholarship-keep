@@ -55,3 +55,11 @@ The product fits PS-03 and implements all seven technical must-haves. The statem
 3. Build a small manually reviewed corpus with OR alternatives, conflicting cycles, scanned pages, missing years and superseding notices. Current tests establish working examples, not a population accuracy percentage.
 
 Do not spend the remaining event window adding unrelated agents, social features or dashboards. The highest-value next evidence is reliable completion and user comprehension, rather than a longer feature list.
+
+## Reliability upgrade follow-through
+
+All six engineering upgrades are implemented. See UPGRADE_IMPLEMENTATION_PROMPT.md and UPGRADE_PROGRESS.md. Typed chat/conditional citations now receive their own numeric/date checks; optional one-call model review fails closed; logical groups are shared across output modes; all substantive passages have transparent suggested/manual review labels; detected cross-scheme/cycle merging is blocked; flagged OCR pages need reader confirmation.
+
+Final automated evidence: 48 unit checks, 11 local browser checks, successful deployed PDF/three-question/comparison and photo/OCR/AI tests, and a real public optional source review. Fifteen unfamiliar fictional cases and two full paced runs are preserved, including errors and the later targeted exception fix. Exact quotations, numeric agreement and another model review still do not prove semantic completeness.
+
+The strongest remaining external evidence is unchanged: actual students completing the tasks and an independent bilingual reviewer. USER_VALIDATION_TASK_PACK.md is a protocol, not a completed study. The entry remains unsubmitted.

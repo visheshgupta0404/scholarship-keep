@@ -11,6 +11,8 @@ Target 2:50; show the working product, not only slides. Use only fictional sampl
 - 2:30–2:45: Download calendar/print plan and prepare a clarification draft. Nothing is sent automatically.
 - 2:45–2:55: State only the actual measured test results and known limitations.
 
-Recorded locally: `Scholarship-Keep-Demo.mp4`, duration **2:25.55**, using the actual deployed app, real model calls and fictional documents. Narration uses the stock Microsoft David synthetic voice. The recording script is in `scripts/record-demo.mjs`; narration generation uses Windows System.Speech. Source narration text is provided in `scripts/demo-narration.json`. Refreshed after replacing the blank native PDF preview with PDF.js canvas rendering.
+Recorded locally: `Scholarship-Keep-Demo.mp4`, duration **2:30.45**, using the actual deployed app, real model calls and fictional documents. Narration uses the stock Microsoft David synthetic voice. The recording script is in `scripts/record-demo.mjs`; narration generation uses Windows System.Speech. Source narration text is provided in `scripts/demo-narration.json`. Refreshed after replacing the blank native PDF preview with PDF.js canvas rendering.
 
 The video and raw assets are deliberately excluded from Git. The refreshed video includes simple reading and is published at https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view with anyone-with-link Viewer access. The full encoded video/audio decode successfully; representative source, reading and closing frames were inspected. The entry remains unsubmitted. See `demo-assets/recording.json` for capture details.
+
+Reliability release: video refreshed to show scope metadata, explicit conditions and structured Q&A / extra-review option. Duration 2:30.45; full video/audio decode passes. Representative scope, original-source and answer frames inspected. Drive file updated in place; no hackathon form submitted.

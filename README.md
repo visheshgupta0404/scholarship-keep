@@ -14,9 +14,23 @@ Public app: https://scholarship-keep.visheshg990.workers.dev
 
 Public repository: https://github.com/visheshgupta0404/scholarship-keep
 
-Public demo (2:25.55): https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
+Public demo (2:30.45): https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
 
 Verified using real Gemini calls and fictional documents. Video viewing is public without sign-in. Project build and public deliverables are complete. The hackathon entry is intentionally unsubmitted at the user's request.
+
+## Reliability upgrade implementation
+
+The full staged engineering prompt is in [UPGRADE_IMPLEMENTATION_PROMPT.md](UPGRADE_IMPLEMENTATION_PROMPT.md); actual stage results are tracked in [UPGRADE_PROGRESS.md](UPGRADE_PROGRESS.md).
+
+- Chat checks numerical tokens, Hindi digits and date months against the answer/claim/condition's own quotations. Grouped amounts are normalized; ambiguous comma decimals are not silently changed.
+- Answers separate the direct response, conditions, unknowns and atomic claims. Conditions have their own source quotations.
+- Optional **Extra source check** uses one additional bounded call to the same free model. Unsupported, uncertain or failed verification yields needs-review rather than a confident unchecked response. This is model review, not a correctness guarantee; it uses additional shared free quota.
+- Explicit AND/OR/exception groups use the same component in requirements, checklist, simple view and print. Bounds and nonautomatic approval remain visible; no eligibility engine is run.
+- Source review labels all substantive passages as linked action, linked warning, background or needs review. Reader labels survive navigation within the session and reset with source changes. A quotation link is not proof of completeness.
+- Scope cards show detected scholarship, labelled academic cycle, issue date and role. Known mismatches block merging; uncertain multi-document scope requires explicit review. Comparison cannot silently override differing or unknown scope.
+- OCR retains the engine score and suspect low-confidence words/numbers. Flagged pages require original-page review before AI processing; editing invalidates that review. The thresholds (page below 75, words below 60, numeric tokens below 85) are review heuristics, not calibrated probabilities.
+
+Independent student/Hindi review remains pending; use [USER_VALIDATION_TASK_PACK.md](USER_VALIDATION_TASK_PACK.md). No participant outcomes are fabricated.
 
 ## Try it
 
@@ -82,8 +96,8 @@ Original files → local extraction/OCR → user text review → Worker → Gemi
 API routes:
 
 - `GET /api/health`: reports whether a key is configured, not a guarantee that model quota is available.
-- `POST /api/analyse`: `{ documents }` → grounded analysis.
-- `POST /api/ask`: `{ documents, question }` → answered / not-stated / ambiguous.
+- `POST /api/analyse`: `{ documents, scopeAcknowledged? }` → grounded analysis.
+- `POST /api/ask`: `{ documents, question, verify? }` → answered / not-stated / ambiguous.
 - `POST /api/compare`: `{ previous, documents }` → applicability and evidenced changes.
 
 An exact quote match establishes that a passage exists, not that the model interpreted it correctly. Numeric claims in summaries, actions, conditions and warnings, plus calendar dates, have additional checks; interpretation still needs user review. Conditional logic is not executed as an eligibility decision. Four narrow literal rules supplement AI warnings for explicitly stated cost exclusions, late-submission restrictions, non-guaranteed approval and overlapping tuition awards. They quote the source and do not assess general policy fairness. These literal rules currently recognise English source wording; AI interpretation remains bilingual. When a revised document is included, literal supplementation is disabled so it cannot revive superseded rules; scoped AI interpretation and source review remain authoritative.

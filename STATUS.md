@@ -2,7 +2,7 @@
 
 ## Current state — 12 December 2026 IST
 
-Refined build: 877f5b73-03db-41bf-b18b-c64d7b0b7034. Added simple reading, browser read-aloud, source review, broader numeric validation and explicit source-rule warnings. Full technical compliance review: HACKATHON_REVIEW.md. Entry remains unsubmitted.
+Current reliability build: 2826b2a8-7194-4b29-8e16-490d634969d6. Added chat/conditional numerical checks, separately cited structured answers, optional bounded model review, explicit logical groups, classified source review, conservative scope checks and OCR review gates. Implementation prompt: UPGRADE_IMPLEMENTATION_PROMPT.md. Full technical compliance review: HACKATHON_REVIEW.md. Entry remains unsubmitted.
 
 App: https://scholarship-keep.visheshg990.workers.dev
 
@@ -10,13 +10,13 @@ Repository: https://github.com/visheshgupta0404/scholarship-keep
 
 M0–M6 implemented and locally verified; public actual-AI browser flow passes. M7 materials prepared, including a local narrated live-app demo. Video uploaded to Drive and public viewing verified; entry is intentionally unsubmitted at the user's request. No paid plans activated. API key remains ignored locally and a server secret remotely.
 
-Checks after refinement: production build; 19 unit checks; 8 local browser tests; two additional actual-AI public browser flows (three questions and image OCR included). OCR succeeds on a synthetic printed page and rejects a blank image. Public 20-page/37,767-character payload returned HTTP 200.
+Latest checks: production build and formatting; 48 unit checks; 11 local browser tests; production PDF/three-question/comparison flow (33.8s), photo/OCR/AI flow (10.6s), and an actual public optional source review (HTTP 200, reviewed). OCR succeeds on a synthetic printed page and rejects a blank image. Public 20-page/37,767-character payload returned HTTP 200.
 
 Known observed limitation: some unfamiliar model quotations fail strict source matching even after one bounded repair; results are withheld. EVALUATION.md records failures and a successful separate diagnostic, rather than claiming perfect accuracy. No real-user study, general accuracy or production CPU profile is claimed.
 
 Final source-preview fix: replaced the native PDF iframe (blank in headless recording) with PDF.js canvas rendering. Rebuilt, reran 15 unit checks and 7 local browser tests, deployed, and reran the actual-AI public flow including the canvas (passed, 14.5 seconds). Deployment at that checkpoint: `ee92bd2f-8d30-4b30-8435-941b21867f17`.
 
-AI Studio account view confirms the supplied key's project is Free tier (billing not set up). Local narrated demo refreshed, 2:25.55, video/audio streams and representative frames inspected. Video subsequently uploaded privately during judge audit; hackathon submission was subsequently put on hold by the user. Repository handover commit includes implementation, reproducible fixtures, scoped live evidence, evaluation limitations and submission/demo text.
+AI Studio account view confirms the supplied key's project is Free tier (billing not set up). Local narrated demo refreshed, 2:30.45, video/audio streams and representative frames inspected. Video subsequently uploaded privately during judge audit; hackathon submission was subsequently put on hold by the user. Repository handover commit includes implementation, reproducible fixtures, scoped live evidence, evaluation limitations and submission/demo text.
 
 Judge audit fixes: comparison persistence, explicit revised-plan rebuild, both original/update file previews, printed warning sources and multiple-date rejection. New fictional policy and rebuilt deadline tested with real AI. Public app/repository/PDF links work anonymously; video is public (anyone-reader metadata and anonymous HTTP 200). Available browser asks for Edvinci login.
 
@@ -55,3 +55,5 @@ No live AI result, public deployment, public repository, real-user evaluation or
 - Existing GitHub credentials are available; public repository publication planned after scan/checks. No existing repository will be overwritten.
 
 Final judge-audit deployment: ad6c7039-b957-4ce7-8a57-13c539fbc831. Public demo: https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
+
+Reliability corpus: initial full run 11/15 frozen regex checks; second full run 14/15; the remaining exception was then fixed with condition-specific evidence and passed a targeted live generation + optional review. Initial artifacts remain. This is not a single perfect benchmark run or general accuracy claim. Independent human student/Hindi review is pending; task pack prepared.

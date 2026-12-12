@@ -1,33 +1,34 @@
 {
-  "checkedAt": "2026-12-11T20:59:23.178Z",
-  "duration": "00:02:25.55",
+  "checkedAt": "2026-12-12T10:28:13.299Z",
+  "duration": "00:02:30.45",
+  "seconds": 150.45,
   "decodedWithoutError": true,
   "recording": {
     "base": "https://scholarship-keep.visheshg990.workers.dev",
-    "recordedAt": "2026-12-11T20:59:01.164Z",
+    "recordedAt": "2026-12-12T10:27:54.260Z",
     "narration": "Stock Microsoft David synthetic voice",
     "offsets": [
-      1.326,
-      18.412,
-      39.696,
-      57.082,
-      73.549,
-      93.228,
-      113.07,
-      126.521
+      1.036,
+      17.704,
+      42.56,
+      60.295,
+      76.795,
+      96.012,
+      115.406,
+      131.419
     ],
     "segmentDurations": [
       14.691292517006802,
-      14.837097505668934,
-      15.91827664399093,
+      17.393378684807256,
+      16.276780045351472,
       15.858231292517006,
       15.918185941043085,
       16.878185941043085,
-      12.837233560090702,
+      15.348526077097505,
       19.030975056689343
     ],
     "output": "Scholarship-Keep-Demo.mp4",
-    "recordingWallSeconds": 188,
+    "recordingWallSeconds": 172,
     "note": "Real deployed UI and real AI calls using fictional documents; no result mock."
   }
 }

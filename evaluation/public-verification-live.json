@@ -1,0 +1,53 @@
+{
+  "base": "https://scholarship-keep.visheshg990.workers.dev",
+  "runAt": "2026-12-12T10:24:24.173Z",
+  "status": 200,
+  "result": {
+    "data": {
+      "status": "answered",
+      "text": {
+        "en": "No, the medical attendance exception is not automatic.",
+        "hi": "नहीं, चिकित्सा उपस्थिति अपवाद स्वचालित नहीं है।"
+      },
+      "citations": [
+        {
+          "passageId": "udaya-p1",
+          "quote": "The exception is not automatic."
+        }
+      ],
+      "conditions": {
+        "en": "Students with attendance from 70 percent to below 75 percent may request a medical exception by submitting a medical certificate and written approval from the scholarship office.",
+        "hi": "70 प्रतिशत से 75 प्रतिशत से कम उपस्थिति वाले छात्र चिकित्सा प्रमाण पत्र और छात्रवृत्ति कार्यालय से लिखित अनुमोदन जमा करके चिकित्सा अपवाद का अनुरोध कर सकते हैं।"
+      },
+      "conditionCitations": [
+        {
+          "passageId": "udaya-p1",
+          "quote": "Students with attendance from 70 percent to below 75 percent may request a medical exception by submitting a medical certificate and written approval from the scholarship office."
+        }
+      ],
+      "unknowns": [],
+      "claims": [
+        {
+          "text": {
+            "en": "The medical attendance exception is not automatic.",
+            "hi": "चिकित्सा उपस्थिति अपवाद स्वचालित नहीं है।"
+          },
+          "citations": [
+            {
+              "passageId": "udaya-p1",
+              "quote": "The exception is not automatic."
+            }
+          ]
+        }
+      ],
+      "verification": "reviewed"
+    },
+    "provenance": {
+      "mode": "live",
+      "model": "gemini-3.1-flash-lite",
+      "analysedAt": "2026-12-12T10:24:26.911Z",
+      "repairAttempt": 0
+    }
+  },
+  "note": "Real public generation plus one requested extra source-review call; model review is not proof of correctness."
+}

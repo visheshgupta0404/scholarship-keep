@@ -179,11 +179,13 @@ export function validateAnswer(answer: Answer, docs: SourceDocument[]) {
     throw new Error("An answer without source evidence was rejected.");
   checkCitations(answer.citations, docs);
   checkNumbers(`${answer.text.en} ${answer.text.hi}`, answer.citations);
-  if (answer.conditions)
-    checkNumbers(
-      `${answer.conditions.en} ${answer.conditions.hi}`,
-      answer.citations,
-    );
+  if (answer.conditions) {
+    const evidence = answer.conditionCitations ?? answer.citations;
+    checkCitations(evidence, docs);
+    checkNumbers(`${answer.conditions.en} ${answer.conditions.hi}`, evidence);
+    if (!evidence.length)
+      throw new Error("Conditions require their own source evidence.");
+  }
   for (const item of answer.unknowns ?? [])
     checkNumbers(`${item.en} ${item.hi}`, answer.citations);
   for (const claim of answer.claims ?? []) {

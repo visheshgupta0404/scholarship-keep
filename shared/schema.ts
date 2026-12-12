@@ -102,6 +102,7 @@ export const answerSchema = z.object({
   text: bilingual,
   citations: z.array(citationSchema).max(10),
   conditions: bilingual.nullable().optional(),
+  conditionCitations: z.array(citationSchema).max(8).optional(),
   unknowns: z.array(bilingual).max(6).optional(),
   claims: z
     .array(z.object({ text: bilingual, citations }))
