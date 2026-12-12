@@ -63,3 +63,7 @@ All six engineering upgrades are implemented. See UPGRADE_IMPLEMENTATION_PROMPT.
 Final automated evidence: 48 unit checks, 11 local browser checks, successful deployed PDF/three-question/comparison and photo/OCR/AI tests, and a real public optional source review. Fifteen unfamiliar fictional cases and two full paced runs are preserved, including errors and the later targeted exception fix. Exact quotations, numeric agreement and another model review still do not prove semantic completeness.
 
 The strongest remaining external evidence is unchanged: actual students completing the tasks and an independent bilingual reviewer. USER_VALIDATION_TASK_PACK.md is a protocol, not a completed study. The entry remains unsubmitted.
+
+## Latest judge audit
+
+See JUDGE_AUDIT.md for ten grouped correctness/lifecycle/export findings, reproduced regressions, fixes and limits. Current checks: 59 unit tests, 15 non-live browser checks, both real deployed PDF/photo flows, actual optional source review and a successful 20-page synthetic payload. Quotes are now visible inline. The latest user instruction defers all further demo production; final captions and narration are pending, and the entry remains unsubmitted.

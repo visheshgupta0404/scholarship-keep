@@ -32,6 +32,38 @@ const request = () =>
       verify: true,
     }),
   });
+it("rejects colliding comparison versions before model transport", async () => {
+  const fetcher = vi.fn();
+  vi.stubGlobal("fetch", fetcher);
+  const response = await worker.fetch(
+    new Request("https://fixture.test/api/compare", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        documents: sampleDocuments,
+        previous: sampleDocuments,
+      }),
+    }),
+    env,
+  );
+  expect(response.status).toBe(400);
+  expect(fetcher).not.toHaveBeenCalled();
+});
+it("rejects whitespace-only model evidence after bounded repair", async () => {
+  const fake = {
+    status: "answered",
+    text: pair("Renewal is guaranteed.", "नवीनीकरण की गारंटी है।"),
+    citations: [{ passageId: "udaya-p1", quote: "          " }],
+    conditions: null,
+    unknowns: [],
+    claims: [],
+  };
+  const fetcher = vi.fn().mockImplementation(async () => payload(fake));
+  vi.stubGlobal("fetch", fetcher);
+  const response = await worker.fetch(request(), env);
+  expect(response.status).toBe(422);
+  expect(fetcher).toHaveBeenCalledTimes(2);
+});
 it.each(["supported", "unsupported", "uncertain", "malformed", "quota"])(
   "bounds actual Worker verification transport for %s",
   async (mode) => {

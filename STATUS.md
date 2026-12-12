@@ -2,7 +2,7 @@
 
 ## Current state — 12 December 2026 IST
 
-Current reliability build: 2826b2a8-7194-4b29-8e16-490d634969d6. Added chat/conditional numerical checks, separately cited structured answers, optional bounded model review, explicit logical groups, classified source review, conservative scope checks and OCR review gates. Implementation prompt: UPGRADE_IMPLEMENTATION_PROMPT.md. Full technical compliance review: HACKATHON_REVIEW.md. Entry remains unsubmitted.
+Current judge-audit build: 0bd84ec6-412e-4a55-a2a7-222804f8ee15. Added chat/conditional numerical checks, separately cited structured answers, optional bounded model review, explicit logical groups, classified source review, conservative scope checks and OCR review gates. Implementation prompt: UPGRADE_IMPLEMENTATION_PROMPT.md. Full technical compliance review: HACKATHON_REVIEW.md. Entry remains unsubmitted. Demo production is deferred; final narration must include synchronized captions.
 
 App: https://scholarship-keep.visheshg990.workers.dev
 
@@ -10,7 +10,7 @@ Repository: https://github.com/visheshgupta0404/scholarship-keep
 
 M0–M6 implemented and locally verified; public actual-AI browser flow passes. M7 materials prepared, including a local narrated live-app demo. Video uploaded to Drive and public viewing verified; entry is intentionally unsubmitted at the user's request. No paid plans activated. API key remains ignored locally and a server secret remotely.
 
-Latest checks: production build and formatting; 48 unit checks; 11 local browser tests; production PDF/three-question/comparison flow (33.8s), photo/OCR/AI flow (10.6s), and an actual public optional source review (HTTP 200, reviewed). OCR succeeds on a synthetic printed page and rejects a blank image. Public 20-page/37,767-character payload returned HTTP 200.
+Latest checks: production build and formatting; 59 unit checks; 15 local browser tests; real public PDF/three-question/comparison (33.3s) and photo/OCR/AI (16.9s) flows; 20-page/37,767-character payload HTTP 200. See JUDGE_AUDIT.md for reproduced defects, fixes and remaining limits. OCR succeeds on a synthetic printed page and rejects a blank image. Public 20-page/37,767-character payload returned HTTP 200.
 
 Known observed limitation: some unfamiliar model quotations fail strict source matching even after one bounded repair; results are withheld. EVALUATION.md records failures and a successful separate diagnostic, rather than claiming perfect accuracy. No real-user study, general accuracy or production CPU profile is claimed.
 

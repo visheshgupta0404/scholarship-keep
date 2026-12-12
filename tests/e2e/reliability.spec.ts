@@ -75,10 +75,33 @@ test("structured answer and verification option cross the API boundary", async (
     .fill("What does it cover?");
   await page.getByRole("button", { name: "Ask", exact: true }).click();
   await expect(page.locator(".answer-item")).toContainText("Tuition only");
+  await expect(
+    page.locator(".answer-item > .quoted-evidence blockquote").first(),
+  ).toContainText("tuition fees only");
   await expect(page.locator(".answer-item")).toContainText(
     "Extra model source review completed",
   );
   expect(verification).toBe(true);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(
+    page.locator(".answer-item > .quoted-evidence blockquote").first(),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    ),
+  ).toBeLessThanOrEqual(1);
+  await page.evaluate(() => {
+    const label = document.createElement("div");
+    label.textContent = "Automated UI test — simulated API response";
+    label.style.cssText =
+      "padding:8px;background:#fff0bf;font:12px Arial;text-align:center";
+    document.body.prepend(label);
+  });
+  await page.screenshot({
+    path: "evaluation/screenshots/judge-inline-evidence-mobile.png",
+    fullPage: true,
+  });
 });
 
 test("flagged OCR needs page review and edits invalidate its confirmation", async ({

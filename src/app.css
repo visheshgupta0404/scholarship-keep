@@ -1609,3 +1609,16 @@ summary .pill {
   margin: 8px;
   display: block;
 }
+
+.quoted-evidence {
+  margin: 14px 0;
+}
+.quoted-evidence blockquote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid #a8c8bc;
+  background: #f6faf7;
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

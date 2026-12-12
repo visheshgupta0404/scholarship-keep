@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-12-12T11:00:31.264Z",
+  "results": [
+    {
+      "url": "https://scholarship-keep.visheshg990.workers.dev/",
+      "status": 200,
+      "type": "text/html"
+    },
+    {
+      "url": "https://scholarship-keep.visheshg990.workers.dev/samples/udaya-renewal-policy.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "https://scholarship-keep.visheshg990.workers.dev/samples/udaya-revised-notice.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "https://scholarship-keep.visheshg990.workers.dev/samples/printed-notice.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://github.com/visheshgupta0404/scholarship-keep",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    }
+  ]
+}

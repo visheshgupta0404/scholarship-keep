@@ -14,9 +14,15 @@ Public app: https://scholarship-keep.visheshg990.workers.dev
 
 Public repository: https://github.com/visheshgupta0404/scholarship-keep
 
-Public demo (2:30.45): https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
+Draft demo (2:30.45; final production deferred, captions + narration required): https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
 
 Verified using real Gemini calls and fictional documents. Video viewing is public without sign-in. Project build and public deliverables are complete. The hackathon entry is intentionally unsubmitted at the user's request.
+
+## Judge audit and current status
+
+See [JUDGE_AUDIT.md](JUDGE_AUDIT.md) for reproduced evidence-validation, stale-request, cancellation and calendar defects and their fixes. Current checks: 59 unit tests, 15 non-live browser tests, separately enabled real public PDF/photo flows and a successful 20-page synthetic payload. Chat shows original quotations inline. Editing source text resets review and cancels outdated requests; clearing is available while processing. Numeric dates cannot borrow a different day/month/year from another cited clause. Calendar exports use distinct source-based event IDs and escape all line endings.
+
+Demo production is intentionally deferred until the user resumes it. The final video will include synchronized captions with audio. No hackathon submission is authorized at present.
 
 ## Reliability upgrade implementation
 

@@ -60,7 +60,8 @@ export function ExportPanel({
       </div>
       <p className="small muted">
         Calendar events use full-day dates. No cutoff time or automatic reminder
-        is inferred.
+        is inferred. Importing a revised plan may not remove older events;
+        remove obsolete dates in your calendar.
       </p>
       {draft ? (
         <div className="clarification-draft">

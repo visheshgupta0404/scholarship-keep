@@ -1,3 +1,4 @@
+import { QuotedEvidence } from "./components/QuotedEvidence";
 import { ScopePanel } from "./components/ScopePanel";
 import { OCRReview } from "./components/OCRReview";
 import { checkScopeForAnalysis } from "../shared/scope";
@@ -132,6 +133,7 @@ export default function App() {
   >([]);
   const cache = useRef(new Map<string, Answer>());
   const controller = useRef<AbortController | null>(null);
+  const workVersion = useRef(0);
   const uploadRef = useRef<HTMLInputElement>(null);
   const previewRef = useRef(previews);
   previewRef.current = previews;
@@ -140,6 +142,8 @@ export default function App() {
   useEffect(() => {
     setSourceLabels({});
     setScopeAcknowledged(false);
+    setConsent(false);
+    setSource(null);
   }, [docs]);
   const completed =
     a?.requirements.filter((r) => state.statuses[r.id] === "done").length ?? 0;
@@ -163,6 +167,7 @@ export default function App() {
       .catch(() => {});
     return () => {
       active = false;
+      workVersion.current++;
       controller.current?.abort();
       previewRef.current.forEach((p) => URL.revokeObjectURL(p.url));
     };
@@ -174,11 +179,18 @@ export default function App() {
     if (remember && docs.length)
       saveLocal(state).catch((e) => setError(e.message));
   }, [remember, state]);
+  function invalidateWork() {
+    workVersion.current++;
+    controller.current?.abort();
+    controller.current = null;
+    setBusy("");
+  }
   const resetPreviews = () => {
     previews.forEach((p) => URL.revokeObjectURL(p.url));
     setPreviews([]);
   };
   function sample() {
+    invalidateWork();
     resetPreviews();
     patch({
       documents: structuredClone(sampleDocuments),
@@ -199,11 +211,25 @@ export default function App() {
     );
   }
   async function upload(files: File[]) {
+    invalidateWork();
+    const version = workVersion.current;
+    const request = new AbortController();
+    controller.current = request;
     setError("");
     setNotice("");
     setBusy("Reading documents…");
     try {
-      const r = await readFiles(files, setBusy);
+      const r = await readFiles(
+        files,
+        (message) => {
+          if (version === workVersion.current) setBusy(message);
+        },
+        request.signal,
+      );
+      if (version !== workVersion.current) {
+        r.previews.forEach((p) => URL.revokeObjectURL(p.url));
+        return;
+      }
       resetPreviews();
       setPreviews(r.previews);
       patch({
@@ -218,16 +244,21 @@ export default function App() {
       setConsent(false);
       setTab("documents");
     } catch (e) {
-      setError(
-        e instanceof Error ? e.message : "Could not read the documents.",
-      );
+      if (version === workVersion.current)
+        setError(
+          e instanceof Error ? e.message : "Could not read the documents.",
+        );
     } finally {
-      setBusy("");
-      if (uploadRef.current) uploadRef.current.value = "";
+      if (version === workVersion.current) {
+        setBusy("");
+        if (uploadRef.current) uploadRef.current.value = "";
+      }
     }
   }
   async function build() {
-    if (!consent) return;
+    if (!consent || busy) return;
+    invalidateWork();
+    const version = workVersion.current;
     setError("");
     setBusy("Reading conditions and checking source evidence…");
     controller.current = new AbortController();
@@ -240,6 +271,7 @@ export default function App() {
         controller.current.signal,
         scopeAcknowledged,
       );
+      if (version !== workVersion.current) return;
       patch({
         analysis: r.data,
         statuses: {},
@@ -251,9 +283,10 @@ export default function App() {
       cache.current.clear();
       setHealth(true);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Analysis failed.");
+      if (version === workVersion.current)
+        setError(e instanceof Error ? e.message : "Analysis failed.");
     } finally {
-      setBusy("");
+      if (version === workVersion.current) setBusy("");
     }
   }
   async function ask(value: string) {
@@ -267,6 +300,8 @@ export default function App() {
       setQuestion("");
       return;
     }
+    invalidateWork();
+    const version = workVersion.current;
     setBusy("Checking your question against the source…");
     controller.current = new AbortController();
     try {
@@ -277,19 +312,23 @@ export default function App() {
         verifyAnswer,
         scopeAcknowledged,
       );
+      if (version !== workVersion.current) return;
       cache.current.set(key, answer);
       setAnswers((v) => [...v, { question: q, answer }]);
       setQuestion("");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not answer.");
+      if (version === workVersion.current)
+        setError(e instanceof Error ? e.message : "Could not answer.");
     } finally {
-      setBusy("");
+      if (version === workVersion.current) setBusy("");
     }
   }
   async function restore() {
+    invalidateWork();
+    const version = workVersion.current;
     try {
       const saved = (await restoreLocal()) as Workspace | null;
-      if (!saved) return;
+      if (!saved || version !== workVersion.current) return;
       const documents = saved.documents.map((d) => documentSchema.parse(d));
       checkDocuments(documents);
       const analysis = saved.analysis
@@ -312,9 +351,10 @@ export default function App() {
         "Text and plan restored. Original file previews are not saved.",
       );
     } catch {
-      setError(
-        "Saved workspace is invalid. Please upload your documents again.",
-      );
+      if (version === workVersion.current)
+        setError(
+          "Saved workspace is invalid. Please upload your documents again.",
+        );
     }
   }
   async function clear() {
@@ -324,8 +364,10 @@ export default function App() {
       )
     )
       return;
+    invalidateWork();
+    const version = workVersion.current;
     try {
-      await clearLocal();
+      setRemember(false);
       resetPreviews();
       dispatch({ type: "clear" });
       setAnswers([]);
@@ -336,14 +378,18 @@ export default function App() {
       setConsent(false);
       setTab("overview");
       setError("");
-      setNotice(
-        "Workspace cleared. This does not delete AI-provider processing records.",
-      );
+      await clearLocal();
+      if (version === workVersion.current)
+        setNotice(
+          "Workspace cleared. This does not delete AI-provider processing records.",
+        );
     } catch {
-      setError("Unable to clear saved local data.");
+      if (version === workVersion.current)
+        setError("Unable to clear saved local data.");
     }
   }
   function editDoc(di: number, pi: number, value: string) {
+    invalidateWork();
     const documents = structuredClone(docs);
     documents[di].pages[pi].text = value;
     if (documents[di].pages[pi].ocrQuality)
@@ -626,11 +672,7 @@ export default function App() {
               <p className="small muted">
                 Off by default. Original files are not saved.
               </p>
-              <button
-                className="clear-button"
-                disabled={!!busy}
-                onClick={() => void clear()}
-              >
+              <button className="clear-button" onClick={() => void clear()}>
                 <Trash2 size={15} />
                 Clear workspace
               </button>
@@ -704,6 +746,7 @@ export default function App() {
                         <select
                           value={d.role}
                           onChange={(e) => {
+                            invalidateWork();
                             const documents = structuredClone(docs);
                             documents[di].role = e.target
                               .value as SourceDocument["role"];
@@ -737,6 +780,7 @@ export default function App() {
                           page={p}
                           onSource={setSource}
                           onReview={(value) => {
+                            invalidateWork();
                             const documents = structuredClone(docs);
                             if (documents[di].pages[pi].ocrQuality)
                               documents[di].pages[pi].ocrQuality!.reviewed =
@@ -918,7 +962,12 @@ export default function App() {
                           <div className="concern" key={c.id}>
                             <h3>{c.title[lang]}</h3>
                             <p>{c.explanation[lang]}</p>
-                            {refs(c.citations)}
+                            <QuotedEvidence
+                              citations={c.citations}
+                              documents={docs}
+                              lang={lang}
+                              onOpen={setSource}
+                            />
                           </div>
                         ))}
                         <button
@@ -1194,7 +1243,12 @@ export default function App() {
                         {item.answer.claims.map((c, j) => (
                           <div key={j}>
                             <p>{c.text[lang]}</p>
-                            {refs(c.citations)}
+                            <QuotedEvidence
+                              citations={c.citations}
+                              documents={docs}
+                              lang={lang}
+                              onOpen={setSource}
+                            />
                           </div>
                         ))}
                       </details>
@@ -1207,7 +1261,12 @@ export default function App() {
                           : "Extra source check needs review"}
                       </span>
                     ) : null}
-                    {refs(item.answer.citations)}
+                    <QuotedEvidence
+                      citations={item.answer.citations}
+                      documents={docs}
+                      lang={lang}
+                      onOpen={setSource}
+                    />
                   </article>
                 ))}
                 <form
@@ -1262,6 +1321,7 @@ export default function App() {
                     try {
                       const documents = [...docs, ...updates];
                       checkDocuments(documents);
+                      invalidateWork();
                       setPreviews((current) => [...current, ...files]);
                       patch({
                         documents,
@@ -1322,11 +1382,7 @@ export default function App() {
                 <Upload size={15} />
                 Replace documents
               </button>
-              <button
-                className="clear-button"
-                disabled={!!busy}
-                onClick={() => void clear()}
-              >
+              <button className="clear-button" onClick={() => void clear()}>
                 <Trash2 size={15} />
                 Clear workspace
               </button>

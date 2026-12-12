@@ -15,6 +15,7 @@ import {
 } from "../shared/schema";
 import {
   checkDocuments,
+  checkVersionSources,
   validateAnalysis,
   validateAnswer,
   validateComparison,
@@ -31,7 +32,7 @@ If a same-scope update explicitly replaces a clause, use the replacement for the
 Audit section coverage before returning. Keep requirements complete, summaries concise, and IDs unique. Mark missing information unknown. Never add a requirement absent from the source.`,
   ask: "Answer the question using only supplied pages. If the answer is absent, status not-stated and explain it is not stated; use empty citations. If contradictory or ambiguous, status ambiguous and cite the conflicting passages. Answered statements require exact quotations. Return conditions, conditionCitations, unknowns and atomic claims with their own citations. When conditions are present, conditionCitations must quote the entire relevant conditional rule, including all its numeric bounds. Citing only the short direct answer is not sufficient. If conditions are null, conditionCitations is empty. Include every direct-answer assertion in the claims. Do not repeat hypothetical numbers from the question unless the source supports them. Preserve exception bounds literally: never turn below 80 into 79 or calculate a missing value. Each atomic claim must quote a passage containing every number in that claim, in both languages. Preserve exact AND/OR and exceptions. Dates must retain the source month and year; do not calculate or infer values. Set verification to not-requested; only the server may set a reviewed state.",
   compare:
-    "Compare previous documents to new documents. First determine scholarship and cycle applicability. Never assume a newer upload supersedes older rules: require explicit evidence. Return specific changes with exact before/after citations. Changed/conflicting/unchanged entries need both. Added needs after, removed needs before. Ambiguity or contradictory rules requires clarification. Do not replace the original plan.",
+    "Compare previous documents to new documents. First determine scholarship and cycle applicability. Never assume a newer upload supersedes older rules: require explicit evidence. Return specific changes with exact before/after citations. Copy dates as stated; do not calculate an extension length or recombine days/months/years from different clauses. Every number in each change must appear in that change's own evidence. Changed/conflicting/unchanged entries need both. Added needs after, removed needs before. Ambiguity or contradictory rules requires clarification. Do not replace the original plan.",
 };
 function json(
   value: unknown,
@@ -143,6 +144,7 @@ export default {
           );
         checkDocuments(input.previous);
         checkOCRReviewed(input.previous);
+        checkVersionSources(input.previous, input.documents);
       }
       const schema =
         op === "analyse"

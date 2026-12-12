@@ -27,3 +27,5 @@ Release checks: 46 unit checks, formatting, build and 11 local browser tests pas
 All six engineering stages complete. Public build d55cc27a-cb71-4af6-b3b0-724e851add47. Final demo refreshed (2:30.45), complete media decode and representative frames checked, public file updated in place. Independent human validation remains pending as stated, not part of the completed automated work. Entry remains unsubmitted.
 
 Final boundary audit: scoped chat and original-document OCR in comparisons also fail before model transport. 48 unit tests pass. Final release 2826b2a8-7194-4b29-8e16-490d634969d6. Public guard requests return 400 as intended; health remains configured. Demo checksum matches the public Drive file, and anyone-reader permission remains enabled.
+
+Judge-audit follow-through: saved prompt executed under the no-demo/no-submission override. Baseline regressions reproduced evidence, date, identity and stale-work defects; fixes and test outcomes are in JUDGE_AUDIT.md. 59 unit checks and 15 browser checks pass, with both real public provider flows separately passing. Final audit build 0bd84ec6-412e-4a55-a2a7-222804f8ee15. No final demo/caption work started.

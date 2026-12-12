@@ -1,3 +1,4 @@
+import { abortable } from "./abortable";
 import { ocrQuality } from "../shared/ocr-quality";
 import { LIMITS, type SourceDocument } from "../shared/schema";
 import { checkDocuments } from "../shared/grounding";
@@ -7,7 +8,9 @@ export type LocalFile = { documentId: string; url: string; type: string };
 export async function readFiles(
   files: File[],
   onProgress: (value: string) => void,
+  signal?: AbortSignal,
 ): Promise<{ documents: SourceDocument[]; previews: LocalFile[] }> {
+  signal?.throwIfAborted();
   if (!files.length || files.length > LIMITS.documents)
     throw new Error("Choose one to three PDF, JPG or PNG files.");
   if (files.reduce((n, f) => n + f.size, 0) > LIMITS.bytes)
@@ -21,22 +24,47 @@ export async function readFiles(
     totalPages = 0;
   const documents: SourceDocument[] = [];
   const previews: LocalFile[] = [];
+  const stopOCR = async () => {
+    const worker = ocr;
+    ocr = undefined;
+    await worker?.terminate();
+  };
+  const abort = () => {
+    previews.forEach((p) => URL.revokeObjectURL(p.url));
+    void stopOCR().catch(() => {});
+  };
+  signal?.addEventListener("abort", abort, { once: true });
   async function recognise(image: string | HTMLCanvasElement) {
     scanned++;
     if (scanned > LIMITS.ocrPages)
       throw new Error("Maximum six scanned/photo pages. Choose fewer files.");
     onProgress(`Reading printed text · scanned page ${scanned}…`);
-    ocr ??= await (
-      await import("tesseract.js")
-    ).createWorker("eng+hin", 1, {
-      logger: (m) => {
-        if (m.status === "recognizing text")
-          onProgress(
-            `Reading scanned page ${scanned} · ${Math.round(m.progress * 100)}%`,
-          );
-      },
-    });
-    const result = await ocr.recognize(image, {}, { text: true, blocks: true });
+    if (!ocr) {
+      const creation = (await import("tesseract.js")).createWorker(
+        "eng+hin",
+        1,
+        {
+          logger: (m) => {
+            if (m.status === "recognizing text")
+              onProgress(
+                `Reading scanned page ${scanned} · ${Math.round(m.progress * 100)}%`,
+              );
+          },
+        },
+      );
+      void creation.then(
+        (worker) => {
+          if (signal?.aborted) void worker.terminate().catch(() => {});
+        },
+        () => {},
+      );
+      ocr = await abortable(creation, signal);
+    }
+    signal?.throwIfAborted();
+    const result = await abortable(
+      ocr.recognize(image, {}, { text: true, blocks: true }),
+      signal,
+    );
     const words = (result.data.blocks ?? []).flatMap((b) =>
       b.paragraphs.flatMap((p) => p.lines.flatMap((l) => l.words)),
     );
@@ -47,6 +75,7 @@ export async function readFiles(
   }
   try {
     for (const file of files) {
+      signal?.throwIfAborted();
       if (!["application/pdf", "image/jpeg", "image/png"].includes(file.type))
         throw new Error("Supported formats: PDF, JPG and PNG.");
       const id = crypto.randomUUID();
@@ -59,16 +88,17 @@ export async function readFiles(
         if (new TextDecoder().decode(data.slice(0, 5)) !== "%PDF-")
           throw new Error("This file is not a valid PDF.");
         const task = pdf.getDocument({ data, useSystemFonts: true });
-        const doc = await task.promise;
         try {
+          const doc = await abortable(task.promise, signal);
           totalPages += doc.numPages;
           if (totalPages > LIMITS.pages)
             throw new Error(
               "Maximum 20 pages combined. No pages were silently discarded.",
             );
           for (let number = 1; number <= doc.numPages; number++) {
-            const page = await doc.getPage(number);
-            const content = await page.getTextContent();
+            signal?.throwIfAborted();
+            const page = await abortable(doc.getPage(number), signal);
+            const content = await abortable(page.getTextContent(), signal);
             let text = content.items
               .map((item) =>
                 "str" in item
@@ -84,12 +114,18 @@ export async function readFiles(
               const canvas = document.createElement("canvas");
               canvas.width = viewport.width;
               canvas.height = viewport.height;
-              await page.render({ canvas, viewport }).promise;
-              const recognised = await recognise(canvas);
-              text = recognised.text;
-              quality = recognised.quality;
-              method = "ocr";
-              canvas.width = canvas.height = 0;
+              try {
+                await abortable(
+                  page.render({ canvas, viewport }).promise,
+                  signal,
+                );
+                const recognised = await recognise(canvas);
+                text = recognised.text;
+                quality = recognised.quality;
+                method = "ocr";
+              } finally {
+                canvas.width = canvas.height = 0;
+              }
             }
             pages.push({
               id: `${id}-p${number}`,
@@ -117,11 +153,13 @@ export async function readFiles(
       documents.push({ id, name: file.name, role: "policy", pages });
     }
     checkDocuments(documents);
+    signal?.throwIfAborted();
     return { documents, previews };
   } catch (error) {
     previews.forEach((p) => URL.revokeObjectURL(p.url));
     throw error;
   } finally {
-    await ocr?.terminate();
+    signal?.removeEventListener("abort", abort);
+    await stopOCR();
   }
 }

@@ -12,7 +12,7 @@ Public repository: https://github.com/visheshgupta0404/scholarship-keep
 
 Public app: https://scholarship-keep.visheshg990.workers.dev
 
-Video (maximum 3 minutes): uploaded to Google Drive, duration 2:30.45. https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
+Draft video (final production deferred; final captions + audio required): uploaded to Google Drive, duration 2:30.45. https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
 
 Public anyone-with-link Viewer permission confirmed through Google metadata; anonymous HTTP 200 video viewer confirmed.
 

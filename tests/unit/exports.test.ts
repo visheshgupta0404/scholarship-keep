@@ -2,6 +2,18 @@ import { describe, it, expect } from "vitest";
 import { calendarText } from "../../src/exports";
 import { sampleAnalysis, sampleDocuments } from "../../shared/sample";
 describe("calendar exports", () => {
+  it("namespaces event IDs by source set and escapes bare carriage returns", () => {
+    const second = structuredClone(sampleDocuments);
+    second[0].id = "another-scholarship";
+    const firstText = calendarText(sampleAnalysis, sampleDocuments, "en"),
+      secondText = calendarText(sampleAnalysis, second, "en");
+    expect(firstText.match(/UID:([^\r\n]+)/)?.[1]).not.toBe(
+      secondText.match(/UID:([^\r\n]+)/)?.[1],
+    );
+    const a = structuredClone(sampleAnalysis);
+    a.requirements[3].action.en = "Review\rInjected line";
+    expect(calendarText(a, sampleDocuments, "en")).not.toMatch(/\r(?!\n)/);
+  });
   it("exports only explicit grounded full dates as full-day events", () => {
     const value = calendarText(
       sampleAnalysis,

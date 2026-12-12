@@ -16,6 +16,15 @@ export function checkDocuments(documents: SourceDocument[]) {
   if (!documents.length || documents.length > LIMITS.documents)
     throw new Error("Use one to three documents.");
   const pages = documents.flatMap((d) => d.pages);
+  if (
+    documents.some((d) => !normalise(d.id) || !normalise(d.name)) ||
+    new Set(documents.map((d) => d.id)).size !== documents.length
+  )
+    throw new Error(
+      "Document identifiers and names must be nonempty and identifiers must be unique.",
+    );
+  if (pages.some((p) => !normalise(p.id)))
+    throw new Error("Page identifiers must be nonempty.");
   if (pages.length > LIMITS.pages)
     throw new Error(
       "Maximum 20 pages across all documents. No pages were discarded.",
@@ -39,7 +48,11 @@ export function checkCitations(refs: Citation[], documents: SourceDocument[]) {
   );
   for (const ref of refs) {
     const text = pages.get(ref.passageId);
-    if (!text || !normalise(text).includes(normalise(ref.quote)))
+    if (
+      !text ||
+      normalise(ref.quote).length < 8 ||
+      !normalise(text).includes(normalise(ref.quote))
+    )
       throw new Error(
         "An AI citation could not be matched to the source. Please retry; no unsupported result was accepted.",
       );
@@ -89,6 +102,12 @@ export function validateAnalysis(a: Analysis, documents: SourceDocument[]) {
   const ids = a.requirements.map((r) => r.id);
   if (new Set(ids).size !== ids.length)
     throw new Error("The AI returned duplicate requirements. Please retry.");
+  for (const [label, items] of [
+    ["facts", a.facts],
+    ["concerns", a.concerns],
+  ] as const)
+    if (new Set(items.map((item) => item.id)).size !== items.length)
+      throw new Error(`The AI returned duplicate ${label}. Please retry.`);
   for (const item of [
     ...a.summary,
     ...a.facts,
@@ -175,6 +194,7 @@ export function validateAnalysis(a: Analysis, documents: SourceDocument[]) {
   return addExplicitRiskWarnings(a, documents);
 }
 export function validateAnswer(answer: Answer, docs: SourceDocument[]) {
+  checkDocuments(docs);
   if (answer.status !== "not-stated" && !answer.citations.length)
     throw new Error("An answer without source evidence was rejected.");
   checkCitations(answer.citations, docs);
@@ -194,14 +214,42 @@ export function validateAnswer(answer: Answer, docs: SourceDocument[]) {
   }
   return answer;
 }
+export function checkVersionSources(
+  before: SourceDocument[],
+  after: SourceDocument[],
+) {
+  checkDocuments(before);
+  checkDocuments(after);
+  const docs = [...before, ...after],
+    pages = docs.flatMap((d) => d.pages);
+  if (
+    new Set(docs.map((d) => d.id)).size !== docs.length ||
+    new Set(pages.map((p) => p.id)).size !== pages.length
+  )
+    throw new Error(
+      "Version identifiers must be distinct so evidence cannot point to the wrong source.",
+    );
+}
 export function validateComparison(
   value: Comparison,
   before: SourceDocument[],
   after: SourceDocument[],
 ) {
+  checkVersionSources(before, after);
+  const pages = [...before, ...after].flatMap((d) => d.pages);
+  if (new Set(value.changes.map((c) => c.id)).size !== value.changes.length)
+    throw new Error("Duplicate change identifiers were rejected.");
+  checkNumbers(
+    `${value.explanation.en} ${value.explanation.hi}`,
+    pages.map((p) => ({ passageId: p.id, quote: p.text })),
+  );
   for (const c of value.changes) {
     checkCitations(c.before, before);
     checkCitations(c.after, after);
+    checkNumbers(
+      `${c.title.en} ${c.title.hi} ${c.explanation.en} ${c.explanation.hi}`,
+      [...c.before, ...c.after],
+    );
     if (
       (c.type === "changed" ||
         c.type === "conflicting" ||

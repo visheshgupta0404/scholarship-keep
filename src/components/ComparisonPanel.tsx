@@ -50,18 +50,48 @@ export function ComparisonPanel({
   const [source, setSource] = useState<Citation | null>(null);
   const [prewritten, setPrewritten] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const version = useRef(0);
+  const controller = useRef<AbortController | null>(null);
+  function invalidate() {
+    version.current++;
+    controller.current?.abort();
+    setBusy("");
+    setConsent(false);
+    setResult(null);
+    setSource(null);
+    setPrewritten(false);
+  }
+
   const previewRef = useRef(previews);
   previewRef.current = previews;
   useEffect(
-    () => () => previewRef.current.forEach((p) => URL.revokeObjectURL(p.url)),
+    () => () => {
+      version.current++;
+      controller.current?.abort();
+      previewRef.current.forEach((p) => URL.revokeObjectURL(p.url));
+    },
     [],
   );
   const all = [...original, ...documents];
   async function upload(files: File[]) {
+    invalidate();
+    const current = version.current;
+    const request = new AbortController();
+    controller.current = request;
     setBusy("Reading revised documents…");
     onError("");
     try {
-      const r = await readFiles(files, setBusy);
+      const r = await readFiles(
+        files,
+        (message) => {
+          if (current === version.current) setBusy(message);
+        },
+        request.signal,
+      );
+      if (current !== version.current) {
+        r.previews.forEach((p) => URL.revokeObjectURL(p.url));
+        return;
+      }
       previews.forEach((p) => URL.revokeObjectURL(p.url));
       setPreviews(r.previews);
       setDocuments(r.documents.map((d) => ({ ...d, role: "update" })));
@@ -69,13 +99,17 @@ export function ComparisonPanel({
       setConsent(false);
       setPrewritten(false);
     } catch (e) {
-      onError(e instanceof Error ? e.message : "Could not read the update.");
+      if (current === version.current)
+        onError(e instanceof Error ? e.message : "Could not read the update.");
     } finally {
-      setBusy("");
-      if (input.current) input.current.value = "";
+      if (current === version.current) {
+        setBusy("");
+        if (input.current) input.current.value = "";
+      }
     }
   }
   function demonstration() {
+    invalidate();
     previews.forEach((p) => URL.revokeObjectURL(p.url));
     setPreviews([]);
     setDocuments([structuredClone(updateDocument)]);
@@ -108,16 +142,25 @@ export function ComparisonPanel({
     setPrewritten(true);
   }
   async function run() {
+    if (busy || !consent) return;
+    const current = ++version.current;
+    controller.current?.abort();
+    const request = new AbortController();
+    controller.current = request;
+    setResult(null);
     onError("");
     setBusy("Checking scope, changes and conflicting instructions…");
     try {
       checkOCRReviewed(documents);
-      setResult(await compare(original, documents));
+      const result = await compare(original, documents, request.signal);
+      if (current !== version.current) return;
+      setResult(result);
       setPrewritten(false);
     } catch (e) {
-      onError(e instanceof Error ? e.message : "Comparison failed.");
+      if (current === version.current)
+        onError(e instanceof Error ? e.message : "Comparison failed.");
     } finally {
-      setBusy("");
+      if (current === version.current) setBusy("");
     }
   }
   return (
@@ -193,6 +236,7 @@ export function ComparisonPanel({
                       page={p}
                       onSource={setSource}
                       onReview={(value) => {
+                        invalidate();
                         const copy = structuredClone(documents);
                         if (copy[di].pages[pi].ocrQuality)
                           copy[di].pages[pi].ocrQuality!.reviewed = value;
@@ -205,6 +249,7 @@ export function ComparisonPanel({
                       className="extracted-text"
                       value={p.text}
                       onChange={(e) => {
+                        invalidate();
                         const copy = structuredClone(documents);
                         copy[di].pages[pi].text = e.target.value;
                         if (copy[di].pages[pi].ocrQuality)

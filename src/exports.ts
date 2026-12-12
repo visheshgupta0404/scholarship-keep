@@ -3,7 +3,7 @@ import { parseExplicitDate } from "../shared/grounding";
 const escapeICS = (s: string) =>
   s
     .replace(/\\/g, "\\\\")
-    .replace(/\r?\n/g, "\\n")
+    .replace(/\r\n|\r|\n/g, "\\n")
     .replace(/;/g, "\\;")
     .replace(/,/g, "\\,");
 function fold(line: string) {
@@ -18,6 +18,14 @@ function fold(line: string) {
     part += ch;
   }
   return output + part;
+}
+// Stable workspace event identity, not a security token. Include source IDs so
+// two scholarships with the same generated task ID/date cannot overwrite each other.
+function eventID(value: string) {
+  let hash = 0xcbf29ce484222325n;
+  for (const byte of new TextEncoder().encode(value))
+    hash = BigInt.asUintN(64, (hash ^ BigInt(byte)) * 0x100000001b3n);
+  return hash.toString(16);
 }
 export function calendarText(
   a: Analysis,
@@ -54,7 +62,7 @@ export function calendarText(
       .join("\n");
     rows.push(
       "BEGIN:VEVENT",
-      `UID:${escapeICS(r.id)}-${date}@scholarshipkeep.local`,
+      `UID:${eventID(JSON.stringify([documents.map((d) => d.id), r.id, date]))}@scholarshipkeep.local`,
       `DTSTAMP:${stamp
         .toISOString()
         .replace(/[-:]/g, "")
@@ -62,7 +70,7 @@ export function calendarText(
       `DTSTART;VALUE=DATE:${date}`,
       `DTEND;VALUE=DATE:${end}`,
       `SUMMARY:${escapeICS(r.title[lang])}`,
-      `DESCRIPTION:${escapeICS(`${r.action[lang]}\nDeadline: ${r.deadlineText}. All-day reminder; no cutoff time is inferred.\n${sources}\nBased on the original plan; check any revised notice separately.`)}`,
+      `DESCRIPTION:${escapeICS(`${r.action[lang]}\nDeadline: ${r.deadlineText}. All-day reminder; no cutoff time is inferred.\n${sources}\nBased on the current analysed document set; separately compared notices apply only after a reviewed rebuild.`)}`,
       "END:VEVENT",
     );
   }

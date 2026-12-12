@@ -7,18 +7,18 @@ export const bilingual = z.object({
 export type Bilingual = z.infer<typeof bilingual>;
 export type Language = "en" | "hi";
 export const citationSchema = z.object({
-  passageId: z.string(),
-  quote: z.string().min(8).max(1800),
+  passageId: z.string().trim().min(1),
+  quote: z.string().trim().min(8).max(1800),
 });
 export const citations = z.array(citationSchema).min(1).max(8);
 export const documentSchema = z.object({
-  id: z.string().max(100),
-  name: z.string().max(200),
+  id: z.string().trim().min(1).max(100),
+  name: z.string().trim().min(1).max(200),
   role: z.enum(["policy", "award", "notice", "update"]),
   pages: z
     .array(
       z.object({
-        id: z.string().max(100),
+        id: z.string().trim().min(1).max(100),
         page: z.number().int().min(1),
         text: z.string().max(40000),
         method: z.enum(["text", "ocr", "sample"]),

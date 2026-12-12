@@ -82,3 +82,11 @@ Integrity note: the second paced run occurred during staged development; conditi
 Reliability demo: 2:30.45, refreshed against the actual deployed model/UI; complete video and audio decode succeed; scope/source/answer frames inspected. File updated at the existing public Drive URL. No paid service or hackathon submission was performed.
 
 Final boundary audit added two regressions: chat cannot bypass a detected scope mismatch, and comparisons cannot send unreviewed OCR via the original-document field. 48 unit checks and build pass; final release 2826b2a8-7194-4b29-8e16-490d634969d6. Actual public requests for both invalid cases return 400 before model use. The preceding real-model/browser flows exercise the unchanged accepted paths. Demo is public with matching local/Drive MD5 and anyone-reader permission.
+
+## Judge-style bug audit
+
+See JUDGE_AUDIT.md for the new baseline-failing regression tests, code-inspection findings and fixes. Final unit suite: 59 pass. Browser suite: 15 pass, two actual-provider tests skipped by default and separately enabled against production; both passed (33.3s PDF/three questions/comparison; 16.9s photo/OCR/AI). New tests cover stale results after edits/clear, reset consent, malformed PDFs, cancellable local reading, empty evidence, date recombination, comparison quantities, source/card identifier collisions, calendar UID collisions and bare CR escaping. Mobile inline-quotation fixture has zero document overflow and is labelled simulated response.
+
+Fresh 20-page/37,767-character public payload: HTTP 200, 18,724ms. This is not a CPU profile or general accuracy estimate. Latest build: 0bd84ec6-412e-4a55-a2a7-222804f8ee15. No demo production or hackathon submission was performed.
+
+Patched-build optional source review: HTTP 200/reviewed, recorded in evaluation/judge-public-verification.json. No model mock was used for that request.

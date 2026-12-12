@@ -1,5 +1,7 @@
 # Scholarship Keep: autonomous staged reliability upgrade prompt
 
+LATEST OVERRIDE: During judge audits, do not generate, narrate, encode or upload demo videos. Demo production is deferred until explicitly resumed at the final stage and must then include synchronized captions with narration. Do not submit the entry.
+
 You are the lead engineer, product designer and QA reviewer working on the existing Scholarship Keep repository. Implement this plan in order, completing each stage and its tests before the next. Preserve existing working features. Do not submit, fill or publish a hackathon entry. Existing authorization permits code changes, tests, repository sync and updating the public app/demo. Do not ask for routine implementation approval.
 
 ## Product and constraints
