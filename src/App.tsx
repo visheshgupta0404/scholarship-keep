@@ -11,7 +11,15 @@ import { checkScopeForAnalysis } from "../shared/scope";
 import { checkOCRReviewed } from "../shared/ocr-quality";
 import { reviewPassages, type ReviewCategory } from "../shared/source-review";
 import { ConditionLogic } from "./components/ConditionLogic";
-import { lazy, Suspense, useEffect, useReducer, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -148,6 +156,10 @@ export default function App() {
   previewRef.current = previews;
   const a = state.analysis;
   const docs = state.documents;
+  const sourcePassages = useMemo(
+    () => (a ? reviewPassages(a, docs) : []),
+    [a, docs],
+  );
   useEffect(() => {
     setSourceLabels({});
     setScopeAcknowledged(false);
@@ -898,7 +910,7 @@ export default function App() {
               </section>
             ) : null}
             {a &&
-            reviewPassages(a, docs).some(
+            sourcePassages.some(
               (p) =>
                 p.actionable &&
                 (sourceLabels[p.key] ?? p.category) === "review",

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type {
   Analysis,
   Citation,
@@ -31,7 +31,10 @@ export function SourceReview({
   onClassify: (key: string, value: ReviewCategory) => void;
 }) {
   const [onlyNeedsReview, setOnlyNeedsReview] = useState(false);
-  const passages = reviewPassages(analysis, documents);
+  const passages = useMemo(
+    () => reviewPassages(analysis, documents),
+    [analysis, documents],
+  );
   const category = (key: string, fallback: ReviewCategory) =>
     classifications[key] ?? fallback;
   const pending = passages.filter(
