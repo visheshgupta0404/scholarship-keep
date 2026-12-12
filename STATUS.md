@@ -69,3 +69,5 @@ Final judge-audit deployment: ad6c7039-b957-4ce7-8a57-13c539fbc831. Public demo:
 Reliability corpus: initial full run 11/15 frozen regex checks; second full run 14/15; the remaining exception was then fixed with condition-specific evidence and passed a targeted live generation + optional review. Initial artifacts remain. This is not a single perfect benchmark run or general accuracy claim. Independent human student/Hindi review is pending; task pack prepared.
 
 Final public release verification: both real provider flows passed on aef6d15d-a298-40fe-851b-14220b57b0c7: PDF/three questions/comparison 21.4 seconds; photo/OCR/analysis 19.9 seconds. Nine targeted public checks passed. Summary artifact: evaluation/refinement-final-verification.json. No demo work or submission; human reviews remain pending.
+
+Latest unfamiliar-document audit: see UNFAMILIAR_JUDGE_AUDIT.md. Submission readiness is blocked by safe 422 rejections on two new fixtures. Information-only letter classification is fixed and live-verified. Do not interpret earlier passing fixture counts as general readiness. Demo/submission remain on hold.

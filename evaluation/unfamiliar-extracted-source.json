@@ -1,0 +1,40 @@
+{
+  "policy": {
+    "id": "policy",
+    "name": "policy.pdf",
+    "role": "policy",
+    "pages": [
+      {
+        "id": "e339d7ce-5812-4e5f-9929-2eaef41597b7-p1",
+        "page": 1,
+        "text": "KESAR ACCESS SCHOLARSHIP - FICTIONAL JUDGE TEST\nAcademic year 2026-27 | Issued 2 December 2026\n1. Award\nAnnual assistance is INR 36,500 for tuition only. Hostel and transport costs are not covered.\n2. Renewal conditions\nRenewal requires CGPA at least 7.2 AND attendance at least 81 percent. Both conditions are required.\nStudents with attendance from 78 percent to below 81 percent may request an exception with a medical\ncertificate AND written approval from the scholarship office. Approval is not automatic. No academic\nexception is stated.\n3. Documents\nSubmit an enrolment letter OR a bonafide certificate. Either one is enough. A progress report is\nrecommended but is not mandatory.",
+        "method": "text"
+      },
+      {
+        "id": "e339d7ce-5812-4e5f-9929-2eaef41597b7-p2",
+        "page": 2,
+        "text": "KESAR ACCESS SCHOLARSHIP - FICTIONAL JUDGE TEST\nAcademic year 2026-27\n4. Deadline\nSubmit the renewal form by 18 February 2027. Late applications require a written extension; there is no\nautomatic grace period.\n5. Withdrawal and other awards\nIf a student withdraws before 30 June 2027, the student must repay INR 12,000 within 21 days of\nwritten notice. This relative repayment period has no fixed calendar date in this policy.\nDeclare any overlapping tuition scholarship for the same academic year.\n6. Decision\nA complete submission does not guarantee renewal. The policy does not specify the payment date or\nappeal deadline.\nAll text is fictional and nonpersonal. Contact the scholarship office for clarification.",
+        "method": "text"
+      }
+    ]
+  },
+  "information": {
+    "id": "information",
+    "name": "information.pdf",
+    "role": "policy",
+    "pages": [
+      {
+        "id": "569e489f-2a1a-4ae6-bf33-89d0da844681-p1",
+        "page": 1,
+        "text": "DEVIKA INFORMATION SCHOLARSHIP - FICTIONAL INFORMATION ONLY\nAcademic year 2026-27\nThe scholarship office has already received all renewal records. No application is required. No\ndocuments are required. No fee is payable. This notice asks the reader to do nothing.",
+        "method": "text"
+      },
+      {
+        "id": "569e489f-2a1a-4ae6-bf33-89d0da844681-p2",
+        "page": 2,
+        "text": "DEVIKA INFORMATION SCHOLARSHIP - FICTIONAL INFORMATION ONLY\nAcademic year 2026-27\nThis letter provides background information only. It announces that the review is ongoing and gives no\ndecision or payment date. There are no action deadlines in this letter.\nFictional nonpersonal testing material.",
+        "method": "text"
+      }
+    ]
+  }
+}

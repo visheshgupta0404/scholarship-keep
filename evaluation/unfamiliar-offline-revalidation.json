@@ -1,0 +1,19 @@
+[
+  {
+    "case": "policy",
+    "valid": true,
+    "missing": [
+      "If a student withdraws before 30 June 2027, the student must repay INR 12,000 within 21 days of written notice."
+    ]
+  },
+  {
+    "case": "policy",
+    "valid": true,
+    "missing": []
+  },
+  {
+    "case": "information",
+    "valid": true,
+    "missing": []
+  }
+]

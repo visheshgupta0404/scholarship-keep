@@ -1,0 +1,46 @@
+{
+  "authoredBeforeInference": true,
+  "note": "New fictional documents distinct from earlier Udaya and frozen corpus cases. Synthetic printed image, not a real camera photo.",
+  "cases": {
+    "policy": [
+      "KESAR ACCESS SCHOLARSHIP - FICTIONAL JUDGE TEST\nAcademic year 2026-27 | Issued 2 December 2026\n1. Award\nAnnual assistance is INR 36,500 for tuition only. Hostel and transport costs are not covered.\n2. Renewal conditions\nRenewal requires CGPA at least 7.2 AND attendance at least 81 percent. Both conditions are required.\nStudents with attendance from 78 percent to below 81 percent may request an exception with a medical certificate AND written approval from the scholarship office. Approval is not automatic. No academic exception is stated.\n3. Documents\nSubmit an enrolment letter OR a bonafide certificate. Either one is enough. A progress report is recommended but is not mandatory.",
+      "KESAR ACCESS SCHOLARSHIP - FICTIONAL JUDGE TEST\nAcademic year 2026-27\n4. Deadline\nSubmit the renewal form by 18 February 2027. Late applications require a written extension; there is no automatic grace period.\n5. Withdrawal and other awards\nIf a student withdraws before 30 June 2027, the student must repay INR 12,000 within 21 days of written notice. This relative repayment period has no fixed calendar date in this policy.\nDeclare any overlapping tuition scholarship for the same academic year.\n6. Decision\nA complete submission does not guarantee renewal. The policy does not specify the payment date or appeal deadline.\nAll text is fictional and nonpersonal. Contact the scholarship office for clarification."
+    ],
+    "revision": [
+      "KESAR ACCESS SCHOLARSHIP - FICTIONAL REVISED NOTICE\nAcademic year 2026-27 | Issued 10 December 2026\nThis notice explicitly replaces only section 4 of the Kesar Access Scholarship policy issued 2 December 2026. The renewal submission deadline is now 25 February 2027. All other conditions, required documents and withdrawal obligations remain unchanged.\nThis is fictional nonpersonal test data."
+    ],
+    "information": [
+      "DEVIKA INFORMATION SCHOLARSHIP - FICTIONAL INFORMATION ONLY\nAcademic year 2026-27\nThe scholarship office has already received all renewal records. No application is required. No documents are required. No fee is payable. This notice asks the reader to do nothing.",
+      "DEVIKA INFORMATION SCHOLARSHIP - FICTIONAL INFORMATION ONLY\nAcademic year 2026-27\nThis letter provides background information only. It announces that the review is ongoing and gives no decision or payment date. There are no action deadlines in this letter.\nFictional nonpersonal testing material."
+    ]
+  },
+  "expected": {
+    "policy": {
+      "amount": "36,500",
+      "deadline": "18 February 2027",
+      "exception": "78 inclusive to 81 exclusive; medical certificate AND written approval; not automatic",
+      "alternatives": "enrolment letter OR bonafide certificate",
+      "optional": "progress report is not mandatory",
+      "withdrawal": "INR 12,000 within 21 days of written notice; no fixed repayment calendar date"
+    },
+    "revision": {
+      "deadline": "25 February 2027",
+      "scope": "only section 4 replaced"
+    },
+    "information": {
+      "actions": 0,
+      "payment": "not stated"
+    },
+    "photo": {
+      "amount": "18,000",
+      "deadline": "9 March 2027",
+      "proof": "signed renewal form AND attendance letter"
+    }
+  },
+  "hashes": {
+    "policy.pdf": "f3b23f7c5bd8659cf67a77f2eb55eca5fc804c40c0e5b9bb28bdc01f14219442",
+    "revision.pdf": "898cea3becbb1d5fce819f689272c8015f9b7322b3e0506dbca8ab47ec1e3f95",
+    "information.pdf": "d8f609042eed6176e45e4ee24a3248752aa2195c6eff96a0b75d6cc76222e7d6",
+    "photo.png": "36779d5f5feb743e07547d045be5f907a44259fda210186e075287594c9424b1"
+  }
+}

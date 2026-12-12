@@ -1,0 +1,33 @@
+{
+  "base": "https://scholarship-keep.visheshg990.workers.dev",
+  "runAt": "2026-12-12T14:58:23.941Z",
+  "note": "Actual public browser actions and real free-model calls. Newly authored fictional documents. Failures retained; no authored answer substituted. Synthetic photo, not a real camera image.",
+  "records": [
+    {
+      "id": "kesar-analysis",
+      "status": 422,
+      "durationMs": 14562,
+      "result": {
+        "error": "The AI result could not be verified against the source after one repair attempt. Your workspace is preserved. Please retry or ask the scholarship office; no unsupported result was accepted."
+      }
+    },
+    {
+      "id": "information-no-action",
+      "status": 422,
+      "durationMs": 4766,
+      "result": {
+        "error": "The AI result could not be verified against the source after one repair attempt. Your workspace is preserved. Please retry or ask the scholarship office; no unsupported result was accepted."
+      }
+    },
+    {
+      "id": "aster-photo",
+      "status": 422,
+      "durationMs": 6289,
+      "result": {
+        "error": "The AI result could not be verified against the source after one repair attempt. Your workspace is preserved. Please retry or ask the scholarship office; no unsupported result was accepted."
+      },
+      "ocrText": "ASTER COMPLETION SCHOLARSHIP\n\nAcademic year 2026-27. Fictional nonpersonal test.\n\nThe tuition award is INR 18,000. Hostel costs are not covered.\n\nSubmit a signed renewal form AND an attendance letter by 9 March 2027.\nLate applications are rejected. Renewal is not automatic.\n\nThe payment date is not stated. Ask the scholarship office.\n"
+    }
+  ],
+  "pageErrors": []
+}
