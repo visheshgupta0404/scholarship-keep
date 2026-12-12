@@ -1,3 +1,5 @@
+import { splitExactCitations } from "../shared/citation-resolution";
+import { addSourceReviewTasks } from "../shared/review-tasks";
 import { missingActionClauses } from "../shared/source-review";
 import { checkScopeForAnalysis, inspectScopes } from "../shared/scope";
 import { checkOCRReviewed } from "../shared/ocr-quality";
@@ -10,6 +12,7 @@ import {
 import { providerSchema } from "../shared/provider-schema";
 import {
   analysisSchema,
+  requirementSchema,
   answerSchema,
   comparisonSchema,
   requestSchema,
@@ -149,7 +152,11 @@ export default {
       }
       const schema =
         op === "analyse"
-          ? analysisSchema
+          ? analysisSchema.extend({
+              requirements: z
+                .array(requirementSchema.omit({ origin: true }))
+                .max(30),
+            })
           : op === "ask"
             ? answerSchema
                 .required({
@@ -241,10 +248,24 @@ export default {
             502,
           );
         try {
-          const raw = JSON.parse(
+          const generated = JSON.parse(
             candidate.content?.parts?.map((p) => p.text || "").join("") || "{}",
           );
-          const value =
+          const raw = splitExactCitations(generated, [
+            ...input.documents,
+            ...(input.previous ?? []),
+          ]);
+          if (
+            op === "analyse" &&
+            raw &&
+            typeof raw === "object" &&
+            "requirements" in raw &&
+            Array.isArray(raw.requirements)
+          )
+            raw.requirements.forEach((r) => {
+              if (r && typeof r === "object") delete r.origin;
+            });
+          let value =
             op === "analyse"
               ? validateAnalysis(analysisSchema.parse(raw), input.documents)
               : op === "ask"
@@ -261,7 +282,12 @@ export default {
             )
               .slice(0, 8)
               .map((p) => p.citation);
-            if (missingClauses.length)
+            if (missingClauses.length && attempt === 1)
+              value = addSourceReviewTasks(
+                analysisSchema.parse(value),
+                input.documents,
+              );
+            if (missingClauses.length && attempt === 0)
               throw new Error(
                 "Source obligations need their own checklist actions, including conditional and recommended steps.",
               );

@@ -64,7 +64,7 @@ it("uses the existing repair budget to recover a source obligation omitted from 
   );
   expect(repair.repairSourceClauses[0].quote).toContain("must repay");
 });
-it("does not silently accept still-omitted obligations or add unbounded repair calls", async () => {
+it("preserves still-unresolved clauses as labeled review tasks without extra model calls", async () => {
   const docs = structuredClone(sampleDocuments);
   docs[0].pages[0].text +=
     "\nA signed report is recommended but is not mandatory.";
@@ -73,7 +73,12 @@ it("does not silently accept still-omitted obligations or add unbounded repair c
     .mockImplementation(async () => payload(sampleAnalysis));
   vi.stubGlobal("fetch", fetcher);
   const response = await worker.fetch(request(docs), env);
-  expect(response.status).toBe(422);
+  expect(response.status).toBe(200);
   expect(fetcher).toHaveBeenCalledTimes(2);
-  expect(await response.json()).not.toHaveProperty("data");
+  const result = (await response.json()) as any;
+  expect(
+    result.data.requirements.some(
+      (r: any) => r.origin === "source-review" && r.needsClarification,
+    ),
+  ).toBe(true);
 });

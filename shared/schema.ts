@@ -43,6 +43,7 @@ export const documentSchema = z.object({
 });
 export type SourceDocument = z.infer<typeof documentSchema>;
 export const requirementSchema = z.object({
+  origin: z.literal("source-review").optional(),
   id: z.string(),
   title: bilingual,
   explanation: bilingual,

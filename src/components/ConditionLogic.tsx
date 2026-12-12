@@ -16,6 +16,19 @@ export function ConditionLogic({
   documents: SourceDocument[];
   onOpen?: (c: Citation) => void;
 }) {
+  if (requirement.origin === "source-review")
+    return (
+      <aside className="clarification-note">
+        <strong>
+          {lang === "en"
+            ? "Unresolved — source review task, not an interpreted obligation"
+            : "अनसुलझा — स्रोत समीक्षा का काम, व्याख्यायित शर्त नहीं"}
+        </strong>
+        {requirement.citations.map((c, i) => (
+          <blockquote key={i}>{c.quote}</blockquote>
+        ))}
+      </aside>
+    );
   if (!requirement.logic?.length) return null;
   return (
     <div className="condition-logic">

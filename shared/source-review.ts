@@ -66,10 +66,12 @@ export function reviewPassages(
   analysis: Analysis,
   documents: SourceDocument[],
 ) {
-  const actions = analysis.requirements.flatMap((r) => [
-    ...r.citations,
-    ...(r.logic ?? []).flatMap((g) => g.citations),
-  ]);
+  const actions = analysis.requirements
+    .filter((r) => r.origin !== "source-review")
+    .flatMap((r) => [
+      ...r.citations,
+      ...(r.logic ?? []).flatMap((g) => g.citations),
+    ]);
   const warnings = analysis.concerns.flatMap((c) => c.citations);
   const background = [...analysis.summary, ...analysis.facts].flatMap(
     (c) => c.citations,
@@ -98,7 +100,11 @@ export function reviewPassages(
               ? "Possible obligation without a full-clause action quotation."
               : "Source classification suggestion; not a completeness guarantee.",
           linkedOutputIds: analysis.requirements
-            .filter((r) => intersects(text, p.id, r.citations, true))
+            .filter(
+              (r) =>
+                r.origin !== "source-review" &&
+                intersects(text, p.id, r.citations, true),
+            )
             .map((r) => r.id),
           name: d.name,
           page: p.page,

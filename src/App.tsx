@@ -1126,14 +1126,14 @@ export default function App() {
                         <div className="condition-box">
                           <strong>Condition / exception</strong>
                           <p>{r.condition[lang]}</p>
-                          <ConditionLogic
-                            requirement={r}
-                            lang={lang}
-                            documents={docs}
-                            onOpen={setSource}
-                          />
                         </div>
                       ) : null}
+                      <ConditionLogic
+                        requirement={r}
+                        lang={lang}
+                        documents={docs}
+                        onOpen={setSource}
+                      />
                       <div className="requirement-details">
                         {[
                           ["Next action", r.action[lang]],
