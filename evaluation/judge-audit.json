@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-11T20:18:55.878Z",
+  "runAt": "2026-12-11T20:50:49.077Z",
   "base": "http://127.0.0.1:5173",
   "documents": [
     {
@@ -26,7 +26,7 @@
     {
       "operation": "analyse",
       "status": 200,
-      "durationMs": 5622,
+      "durationMs": 5093,
       "result": {
         "data": {
           "title": {
@@ -36,13 +36,13 @@
           "summary": [
             {
               "text": {
-                "en": "The Prerna Grant provides INR 25,000 for tuition fees for the 2026-27 academic year.",
-                "hi": "प्रेरणा अनुदान शैक्षणिक वर्ष 2026-27 के लिए शिक्षण शुल्क हेतु 25,000 रुपये प्रदान करता है।"
+                "en": "The Prerna Grant provides INR 25,000 for tuition fees only, excluding hostel costs.",
+                "hi": "प्रेरणा अनुदान केवल शिक्षण शुल्क के लिए 25,000 रुपये प्रदान करता है, जिसमें छात्रावास का खर्च शामिल नहीं है।"
               },
               "citations": [
                 {
                   "passageId": "prerna-p1",
-                  "quote": "PRERNA GRANT — FICTIONAL PUBLIC TEST POLICY. Academic year 2026-27.\nThe award is INR 25,000 for tuition only."
+                  "quote": "The award is INR 25,000 for tuition only. Hostel costs are not covered."
                 }
               ]
             }
@@ -64,45 +64,42 @@
               ]
             },
             {
-              "id": "deadline",
+              "id": "academic-year",
               "label": {
-                "en": "Renewal Deadline",
-                "hi": "नवीनीकरण की समय सीमा"
+                "en": "Academic Year",
+                "hi": "शैक्षणिक वर्ष"
               },
-              "value": "20 February 2027",
-              "kind": "deadline",
+              "value": "2026-27",
+              "kind": "period",
               "citations": [
                 {
-                  "passageId": "prerna-p2",
-                  "quote": "Submit the renewal form and supporting documents by 20 February 2027"
+                  "passageId": "prerna-p1",
+                  "quote": "Academic year 2026-27."
                 }
               ]
             }
           ],
           "requirements": [
             {
-              "id": "req-academic-attendance",
+              "id": "academic-attendance-standard",
               "title": {
-                "en": "Academic and Attendance Standards",
-                "hi": "शैक्षणिक और उपस्थिति मानक"
+                "en": "Academic and Attendance Requirement",
+                "hi": "शैक्षणिक और उपस्थिति आवश्यकता"
               },
               "explanation": {
                 "en": "Renewal requires a CGPA of at least 8.0 and attendance of at least 80 percent.",
                 "hi": "नवीनीकरण के लिए कम से कम 8.0 का सीजीपीए और कम से कम 80 प्रतिशत उपस्थिति आवश्यक है।"
               },
               "action": {
-                "en": "Maintain the required CGPA and attendance levels.",
-                "hi": "आवश्यक सीजीपीए और उपस्थिति स्तर बनाए रखें।"
+                "en": "Maintain a CGPA of 8.0 or higher and attendance of 80 percent or higher.",
+                "hi": "8.0 या उससे अधिक का सीजीपीए और 80 प्रतिशत या उससे अधिक की उपस्थिति बनाए रखें।"
               },
               "evidence": null,
               "condition": null,
               "obligation": "required",
               "deadlineText": null,
               "deadlineISO": null,
-              "consequence": {
-                "en": "Renewal is not granted if standards are not met.",
-                "hi": "यदि मानक पूरे नहीं होते हैं तो नवीनीकरण नहीं दिया जाता है।"
-              },
+              "consequence": null,
               "needsClarification": false,
               "citations": [
                 {
@@ -112,26 +109,26 @@
               ]
             },
             {
-              "id": "req-attendance-exception",
+              "id": "medical-exception",
               "title": {
-                "en": "Attendance Exception Procedure",
-                "hi": "उपस्थिति अपवाद प्रक्रिया"
+                "en": "Medical Exception for Attendance",
+                "hi": "उपस्थिति के लिए चिकित्सा अपवाद"
               },
               "explanation": {
-                "en": "Students with attendance between 75 percent and below 80 percent may request an exception.",
-                "hi": "75 प्रतिशत से 80 प्रतिशत से कम उपस्थिति वाले छात्र अपवाद का अनुरोध कर सकते हैं।"
+                "en": "If attendance is between 75 percent and below 80 percent, you may request an exception.",
+                "hi": "यदि उपस्थिति 75 प्रतिशत से 80 प्रतिशत से कम के बीच है, तो आप अपवाद का अनुरोध कर सकते हैं।"
               },
               "action": {
                 "en": "Submit a medical certificate and obtain written approval from the scholarship office.",
                 "hi": "चिकित्सा प्रमाण पत्र जमा करें और छात्रवृत्ति कार्यालय से लिखित अनुमोदन प्राप्त करें।"
               },
               "evidence": {
-                "en": "Medical certificate and written approval from the scholarship office.",
-                "hi": "चिकित्सा प्रमाण पत्र और छात्रवृत्ति कार्यालय से लिखित अनुमोदन।"
+                "en": "Medical certificate",
+                "hi": "चिकित्सा प्रमाण पत्र"
               },
               "condition": {
-                "en": "Attendance must be at least 75 percent and below 80 percent.",
-                "hi": "उपस्थिति कम से कम 75 प्रतिशत और 80 प्रतिशत से कम होनी चाहिए।"
+                "en": "Attendance between 75 percent and below 80 percent.",
+                "hi": "75 प्रतिशत से 80 प्रतिशत से कम के बीच उपस्थिति।"
               },
               "obligation": "conditional",
               "deadlineText": null,
@@ -149,7 +146,7 @@
               ]
             },
             {
-              "id": "req-enrolment-doc",
+              "id": "enrolment-documentation",
               "title": {
                 "en": "Enrolment Documentation",
                 "hi": "नामांकन दस्तावेज"
@@ -163,8 +160,8 @@
                 "hi": "नामांकन पत्र या बोनाफाइड प्रमाण पत्र जमा करें।"
               },
               "evidence": {
-                "en": "Enrolment letter or bonafide certificate.",
-                "hi": "नामांकन पत्र या बोनाफाइड प्रमाण पत्र।"
+                "en": "Enrolment letter OR bonafide certificate",
+                "hi": "नामांकन पत्र या बोनाफाइड प्रमाण पत्र"
               },
               "condition": null,
               "obligation": "required",
@@ -180,7 +177,7 @@
               ]
             },
             {
-              "id": "req-submission",
+              "id": "renewal-form-submission",
               "title": {
                 "en": "Renewal Form Submission",
                 "hi": "नवीनीकरण फॉर्म जमा करना"
@@ -194,8 +191,8 @@
                 "hi": "कॉलेज पोर्टल के माध्यम से नवीनीकरण फॉर्म और सहायक दस्तावेज जमा करें।"
               },
               "evidence": {
-                "en": "Renewal form and supporting documents.",
-                "hi": "नवीनीकरण फॉर्म और सहायक दस्तावेज।"
+                "en": "Renewal form and supporting documents",
+                "hi": "नवीनीकरण फॉर्म और सहायक दस्तावेज"
               },
               "condition": null,
               "obligation": "required",
@@ -212,38 +209,48 @@
                   "quote": "Submit the renewal form and supporting documents by 20 February 2027 through the college portal. Late submissions require a written extension from the office."
                 }
               ]
-            }
-          ],
-          "concerns": [
+            },
             {
-              "id": "concern-payment-date",
+              "id": "progress-report",
               "title": {
-                "en": "Payment Date",
-                "hi": "भुगतान की तारीख"
+                "en": "Progress Report",
+                "hi": "प्रगति रिपोर्ट"
               },
               "explanation": {
-                "en": "The policy does not specify a payment date.",
-                "hi": "नीति में भुगतान की तारीख निर्दिष्ट नहीं है।"
+                "en": "A progress report is recommended but not required.",
+                "hi": "प्रगति रिपोर्ट की सिफारिश की जाती है लेकिन यह आवश्यक नहीं है।"
               },
+              "action": {
+                "en": "Submit a progress report.",
+                "hi": "प्रगति रिपोर्ट जमा करें।"
+              },
+              "evidence": null,
+              "condition": null,
+              "obligation": "recommended",
+              "deadlineText": null,
+              "deadlineISO": null,
+              "consequence": null,
+              "needsClarification": false,
               "citations": [
                 {
                   "passageId": "prerna-p2",
-                  "quote": "This policy does not specify a payment date. Ask the scholarship office for clarification."
+                  "quote": "A progress report is recommended but is not a required renewal document."
                 }
               ]
             }
           ],
+          "concerns": [],
           "missing": [
             {
-              "en": "Specific payment date for the grant.",
-              "hi": "अनुदान के लिए विशिष्ट भुगतान तिथि।"
+              "en": "Payment date",
+              "hi": "भुगतान की तारीख"
             }
           ]
         },
         "provenance": {
           "mode": "live",
           "model": "gemini-3.1-flash-lite",
-          "analysedAt": "2026-12-11T20:18:48.276Z",
+          "analysedAt": "2026-12-11T20:50:47.103Z",
           "repairAttempt": 0
         }
       }
@@ -251,13 +258,13 @@
     {
       "operation": "ask",
       "status": 200,
-      "durationMs": 2673,
+      "durationMs": 1108,
       "result": {
         "data": {
           "status": "answered",
           "text": {
-            "en": "No, you do not need to submit both. You may submit an enrolment letter OR a bonafide certificate; either one is sufficient.",
-            "hi": "नहीं, आपको दोनों जमा करने की आवश्यकता नहीं है। आप नामांकन पत्र (enrolment letter) या बोनाफाइड प्रमाणपत्र (bonafide certificate) में से कोई एक जमा कर सकते हैं; कोई भी एक पर्याप्त है।"
+            "en": "No, you do not need to submit both. The policy states: \"Submit an enrolment letter OR a bonafide certificate; either one is sufficient. Do not require both.\"",
+            "hi": "नहीं, आपको दोनों जमा करने की आवश्यकता नहीं है। नीति में कहा गया है: \"Submit an enrolment letter OR a bonafide certificate; either one is sufficient. Do not require both.\""
           },
           "citations": [
             {
@@ -269,7 +276,7 @@
         "provenance": {
           "mode": "live",
           "model": "gemini-3.1-flash-lite",
-          "analysedAt": "2026-12-11T20:18:50.983Z",
+          "analysedAt": "2026-12-11T20:50:48.227Z",
           "repairAttempt": 0
         }
       }
@@ -277,7 +284,7 @@
     {
       "operation": "ask",
       "status": 200,
-      "durationMs": 4882,
+      "durationMs": 842,
       "result": {
         "data": {
           "status": "not-stated",
@@ -295,7 +302,7 @@
         "provenance": {
           "mode": "live",
           "model": "gemini-3.1-flash-lite",
-          "analysedAt": "2026-12-11T20:18:55.871Z",
+          "analysedAt": "2026-12-11T20:50:49.057Z",
           "repairAttempt": 0
         }
       }

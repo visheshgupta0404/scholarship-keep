@@ -31,8 +31,8 @@ export function ExportPanel({
       <span className="eyebrow">TAKE YOUR PLAN WITH YOU</span>
       <h2>Ready for your next step.</h2>
       <p className="muted">
-        Exports reflect the original plan. A separately compared revised notice
-        is not automatically applied.
+        Exports reflect the current analysed plan. A separately compared revised
+        notice is not automatically applied.
       </p>
       <div className="comparison-actions">
         <button className="button secondary" onClick={() => window.print()}>

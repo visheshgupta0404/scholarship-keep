@@ -1540,3 +1540,34 @@ summary .pill {
     transition: none !important;
   }
 }
+/* Accessible reading and source review use the existing light design system. */
+.reading-tools {
+  margin-bottom: 20px;
+}
+.simple-step {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+.simple-step h3 {
+  font-size: 1.35rem;
+}
+.simple-step .comparison-actions {
+  margin-top: 18px;
+}
+.source-review {
+  margin-top: 20px;
+}
+.source-review summary {
+  cursor: pointer;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.source-review-item {
+  border-top: 1px solid #dbe6e2;
+  padding: 16px 0;
+  overflow-wrap: anywhere;
+}
+.source-review-item p {
+  white-space: pre-line;
+}

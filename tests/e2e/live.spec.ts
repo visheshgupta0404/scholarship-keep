@@ -57,6 +57,27 @@ test("public live flow: PDF → grounded plan → unknown answer → update comp
   await page
     .getByRole("button", { name: "Ask a question", exact: true })
     .click();
+  for (const [question, expected] of [
+    ["Which costs does this award cover?", /tuition/i],
+    [
+      "Is the medical attendance exception automatic?",
+      /not automatic|not automatically/i,
+    ],
+  ] as const) {
+    await page.getByLabel("Ask a question about your documents").fill(question);
+    const answerEvent = page.waitForResponse(
+      (r) => r.url().endsWith("/api/ask"),
+      { timeout: 85000 },
+    );
+    await page.getByRole("button", { name: "Ask", exact: true }).click();
+    const response = await answerEvent;
+    const answer = await response.json();
+    expect(response.status(), JSON.stringify(answer)).toBe(200);
+    expect(answer.data.status).toBe("answered");
+    expect(answer.data.text.en).toMatch(expected);
+    expect(answer.data.citations.length).toBeGreaterThan(0);
+    await expect(page.locator(".answer-item").last()).toContainText(expected);
+  }
   await page
     .getByLabel("Ask a question about your documents")
     .fill("What exact date will the scholarship be paid?");
@@ -95,6 +116,11 @@ test("public live flow: PDF → grounded plan → unknown answer → update comp
         checkedAt: new Date().toISOString(),
         analysisProvenance: result.provenance,
         requirementCount: result.data.requirements.length,
+        followUpQuestions: [
+          "tuition coverage: answered with quotes",
+          "medical exception: not automatic, with quotes",
+          "payment date: not-stated",
+        ],
         unknownAnswer: "not-stated",
         comparison: "Live result displays 22 January 2027",
         pageErrors: errors,
@@ -104,4 +130,58 @@ test("public live flow: PDF → grounded plan → unknown answer → update comp
       2,
     ),
   );
+});
+
+test("printed-page photo → OCR review → real AI with deadline and warnings", async ({
+  page,
+}) => {
+  test.skip(
+    process.env.RUN_LIVE_AI !== "1",
+    "Uses actual free provider quota.",
+  );
+  test.setTimeout(240000);
+  await page.goto("/");
+  await page
+    .getByLabel("Upload scholarship documents")
+    .setInputFiles("public/samples/printed-notice.png");
+  await expect(page.getByLabel("Extracted text for page 1")).toContainText(
+    "15 January 2027",
+    { timeout: 150000 },
+  );
+  await page.getByRole("checkbox", { name: /I reviewed the text/ }).check();
+  const event = page.waitForResponse((r) => r.url().endsWith("/api/analyse"), {
+    timeout: 85000,
+  });
+  await page.getByRole("button", { name: "Build my renewal plan" }).click();
+  const response = await event;
+  const value = await response.json();
+  await fs.writeFile(
+    "evaluation/photo-live.json",
+    JSON.stringify(
+      {
+        checkedAt: new Date().toISOString(),
+        url: process.env.APP_URL,
+        status: response.status(),
+        result: value,
+        note: "Synthetic printed-page photograph, not a real user camera capture.",
+      },
+      null,
+      2,
+    ),
+  );
+  expect(response.status(), JSON.stringify(value)).toBe(200);
+  expect(
+    value.data.requirements.some(
+      (r: { deadlineISO: string }) => r.deadlineISO === "2027-01-15",
+    ),
+  ).toBe(true);
+  expect(value.data.concerns.length).toBeGreaterThan(0);
+  expect(
+    value.data.summary.every(
+      (s: { text: { en: string; hi: string } }) => s.text.en && s.text.hi,
+    ),
+  ).toBe(true);
+  await expect(
+    page.getByText("Live AI analysis", { exact: true }),
+  ).toBeVisible();
 });

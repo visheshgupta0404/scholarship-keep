@@ -6,6 +6,7 @@ import type {
   SourceDocument,
 } from "./schema";
 import { LIMITS } from "./schema";
+import { addExplicitRiskWarnings } from "./risk-review";
 
 export function normalise(text: string) {
   return text.normalize("NFKC").replace(/\s+/g, " ").trim();
@@ -94,12 +95,41 @@ export function validateAnalysis(a: Analysis, documents: SourceDocument[]) {
     ...a.concerns,
   ])
     checkCitations(item.citations, documents);
-  for (const f of a.facts) {
-    const digits = f.value.match(/\d+(?:[,.]\d+)*/g) ?? [];
-    const quotes = f.citations.map((c) => c.quote.replace(/,/g, "")).join(" ");
-    if (digits.some((n) => !quotes.includes(n.replace(/,/g, ""))))
+  const numberedClaims = [
+    ...a.facts.map((f) => ({ text: f.value, citations: f.citations })),
+    ...a.summary.map((s) => ({
+      text: `${s.text.en} ${s.text.hi}`,
+      citations: s.citations,
+    })),
+    ...a.requirements.map((r) => ({
+      text: [
+        r.title,
+        r.explanation,
+        r.action,
+        r.evidence,
+        r.condition,
+        r.consequence,
+      ]
+        .filter(Boolean)
+        .map((v) => `${v!.en} ${v!.hi}`)
+        .join(" "),
+      citations: r.citations,
+    })),
+    ...a.concerns.map((c) => ({
+      text: `${c.title.en} ${c.title.hi} ${c.explanation.en} ${c.explanation.hi}`,
+      citations: c.citations,
+    })),
+  ];
+  for (const claim of numberedClaims) {
+    const digits = claim.text.match(/\d+(?:[,.]\d+)*/g) ?? [];
+    const sourceNumbers = new Set(
+      claim.citations
+        .flatMap((c) => c.quote.match(/\d+(?:[,.]\d+)*/g) ?? [])
+        .map((n) => n.replace(/,/g, "")),
+    );
+    if (digits.some((n) => !sourceNumbers.has(n.replace(/,/g, ""))))
       throw new Error(
-        "A numerical fact was not supported by its quoted evidence. Please retry.",
+        "A numerical claim was not supported by its quoted evidence. Please retry.",
       );
   }
   for (const r of a.requirements) {
@@ -125,7 +155,7 @@ export function validateAnalysis(a: Analysis, documents: SourceDocument[]) {
       r.needsClarification = true;
     }
   }
-  return a;
+  return addExplicitRiskWarnings(a, documents);
 }
 export function validateAnswer(answer: Answer, docs: SourceDocument[]) {
   if (answer.status !== "not-stated" && !answer.citations.length)

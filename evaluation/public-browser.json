@@ -1,13 +1,18 @@
 {
   "url": "https://scholarship-keep.visheshg990.workers.dev",
-  "checkedAt": "2026-12-11T20:20:38.559Z",
+  "checkedAt": "2026-12-11T20:55:28.187Z",
   "analysisProvenance": {
     "mode": "live",
     "model": "gemini-3.1-flash-lite",
-    "analysedAt": "2026-12-11T20:20:37.307Z",
+    "analysedAt": "2026-12-11T20:55:21.057Z",
     "repairAttempt": 0
   },
   "requirementCount": 4,
+  "followUpQuestions": [
+    "tuition coverage: answered with quotes",
+    "medical exception: not automatic, with quotes",
+    "payment date: not-stated"
+  ],
   "unknownAnswer": "not-stated",
   "comparison": "Live result displays 22 January 2027",
   "pageErrors": [],

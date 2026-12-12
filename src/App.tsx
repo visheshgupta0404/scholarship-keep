@@ -43,6 +43,8 @@ import { SourceDrawer } from "./components/SourceDrawer";
 import { ComparisonPanel } from "./components/ComparisonPanel";
 import { ExportPanel } from "./components/ExportPanel";
 import { PrintPlan } from "./components/PrintPlan";
+import { ReadingTools } from "./components/ReadingTools";
+import { SourceReview } from "./components/SourceReview";
 import "./app.css";
 
 type Tab =
@@ -103,6 +105,7 @@ export default function App() {
   const [state, dispatch] = useReducer(reducer, empty);
   const [lang, setLang] = useState<Language>("en");
   const [tab, setTab] = useState<Tab>("overview");
+  const [simple, setSimple] = useState(false);
   const [previews, setPreviews] = useState<LocalFile[]>([]);
   const [source, setSource] = useState<Citation | null>(null);
   const [busy, setBusy] = useState("");
@@ -753,136 +756,153 @@ export default function App() {
             ) : null}
             {tab === "overview" && a ? (
               <>
-                <div className="fact-grid">
-                  {a.facts.slice(0, 4).map((f) => (
-                    <article className="fact-card" key={f.id}>
-                      <span className="eyebrow">{f.label[lang]}</span>
-                      <strong>{f.value}</strong>
-                      {refs(f.citations)}
-                    </article>
-                  ))}
-                </div>
-                <div className="workspace-columns">
-                  <div>
-                    <section className="panel">
-                      <div className="section-heading">
-                        <div>
-                          <span className="eyebrow">THE IMPORTANT PART</span>
-                          <h2>
-                            {lang === "en"
-                              ? "What this means for you"
-                              : "आपके लिए इसका मतलब"}
-                          </h2>
-                        </div>
-                        <BookOpen className="teal" size={22} />
-                      </div>
-                      {a.summary.map((s, i) => (
-                        <div className="summary-item" key={i}>
-                          <p>{s.text[lang]}</p>
-                          {refs(s.citations)}
-                        </div>
-                      ))}
-                      <button
-                        className="text-button"
-                        onClick={() => setTab("requirements")}
-                      >
-                        Explore every requirement
-                        <ArrowRight size={15} />
-                      </button>
-                    </section>
-                    <section className="panel">
-                      <div className="section-heading">
-                        <h2>
-                          {lang === "en" ? "Your next steps" : "आपके अगले कदम"}
-                        </h2>
-                        <button
-                          className="text-button"
-                          onClick={() => setTab("checklist")}
-                        >
-                          View checklist
-                          <ArrowUpRight size={14} />
-                        </button>
-                      </div>
-                      {a.requirements.slice(0, 3).map((r, i) => (
-                        <button
-                          className="action-preview"
-                          key={r.id}
-                          onClick={() => setTab("checklist")}
-                        >
-                          <span
-                            className={`action-number ${state.statuses[r.id] === "done" ? "done" : ""}`}
-                          >
-                            {state.statuses[r.id] === "done" ? (
-                              <Check size={16} />
-                            ) : (
-                              String(i + 1).padStart(2, "0")
-                            )}
-                          </span>
-                          <span>
-                            <strong>{r.title[lang]}</strong>
-                            <small>
-                              {r.evidence?.[lang] ?? r.action[lang]}
-                            </small>
-                          </span>
-                          <ChevronRight size={16} />
-                        </button>
-                      ))}
-                    </section>
+                <ReadingTools
+                  analysis={a}
+                  documents={docs}
+                  lang={lang}
+                  simple={simple}
+                  onSimple={setSimple}
+                  onSource={setSource}
+                />
+                <div hidden={simple}>
+                  <div className="fact-grid">
+                    {a.facts.slice(0, 4).map((f) => (
+                      <article className="fact-card" key={f.id}>
+                        <span className="eyebrow">{f.label[lang]}</span>
+                        <strong>{f.value}</strong>
+                        {refs(f.citations)}
+                      </article>
+                    ))}
                   </div>
-                  <aside className="right-column">
-                    <section className="progress-card">
-                      <span className="eyebrow">YOUR PROGRESS</span>
-                      <div className="progress-number">
-                        {completed}
-                        <span> / {total}</span>
-                      </div>
-                      <p>actions marked complete</p>
-                      <div className="progress-track">
-                        <span
-                          style={{
-                            width: `${total ? (completed / total) * 100 : 0}%`,
-                          }}
-                        />
-                      </div>
-                      <p className="small">
-                        This tracks your actions. It is not a renewal decision.
-                      </p>
-                    </section>
-                    <section className="attention-card">
-                      <span className="eyebrow">
-                        <AlertTriangle size={15} />
-                        WORTH CHECKING
-                      </span>
-                      {a.concerns.slice(0, 2).map((c) => (
-                        <div className="concern" key={c.id}>
-                          <h3>{c.title[lang]}</h3>
-                          <p>{c.explanation[lang]}</p>
-                          {refs(c.citations)}
+                  <div className="workspace-columns">
+                    <div>
+                      <section className="panel">
+                        <div className="section-heading">
+                          <div>
+                            <span className="eyebrow">THE IMPORTANT PART</span>
+                            <h2>
+                              {lang === "en"
+                                ? "What this means for you"
+                                : "आपके लिए इसका मतलब"}
+                            </h2>
+                          </div>
+                          <BookOpen className="teal" size={22} />
                         </div>
-                      ))}
-                      <button
-                        className="text-button"
-                        onClick={() => setTab("requirements")}
-                      >
-                        See all concerns
-                        <ArrowRight size={14} />
-                      </button>
-                    </section>
-                    {a.missing.length ? (
-                      <section className="panel compact">
-                        <h3>Still unclear?</h3>
-                        <p className="small muted">{a.missing[0][lang]}</p>
+                        {a.summary.map((s, i) => (
+                          <div className="summary-item" key={i}>
+                            <p>{s.text[lang]}</p>
+                            {refs(s.citations)}
+                          </div>
+                        ))}
                         <button
                           className="text-button"
-                          onClick={() => setTab("questions")}
+                          onClick={() => setTab("requirements")}
                         >
-                          Ask about the document
+                          Explore every requirement
+                          <ArrowRight size={15} />
+                        </button>
+                      </section>
+                      <section className="panel">
+                        <div className="section-heading">
+                          <h2>
+                            {lang === "en" ? "Your next steps" : "आपके अगले कदम"}
+                          </h2>
+                          <button
+                            className="text-button"
+                            onClick={() => setTab("checklist")}
+                          >
+                            View checklist
+                            <ArrowUpRight size={14} />
+                          </button>
+                        </div>
+                        {a.requirements.slice(0, 3).map((r, i) => (
+                          <button
+                            className="action-preview"
+                            key={r.id}
+                            onClick={() => setTab("checklist")}
+                          >
+                            <span
+                              className={`action-number ${state.statuses[r.id] === "done" ? "done" : ""}`}
+                            >
+                              {state.statuses[r.id] === "done" ? (
+                                <Check size={16} />
+                              ) : (
+                                String(i + 1).padStart(2, "0")
+                              )}
+                            </span>
+                            <span>
+                              <strong>{r.title[lang]}</strong>
+                              <small>
+                                {r.evidence?.[lang] ?? r.action[lang]}
+                              </small>
+                            </span>
+                            <ChevronRight size={16} />
+                          </button>
+                        ))}
+                      </section>
+                    </div>
+                    <aside className="right-column">
+                      <section className="progress-card">
+                        <span className="eyebrow">YOUR PROGRESS</span>
+                        <div className="progress-number">
+                          {completed}
+                          <span> / {total}</span>
+                        </div>
+                        <p>actions marked complete</p>
+                        <div className="progress-track">
+                          <span
+                            style={{
+                              width: `${total ? (completed / total) * 100 : 0}%`,
+                            }}
+                          />
+                        </div>
+                        <p className="small">
+                          This tracks your actions. It is not a renewal
+                          decision.
+                        </p>
+                      </section>
+                      <section className="attention-card">
+                        <span className="eyebrow">
+                          <AlertTriangle size={15} />
+                          WORTH CHECKING
+                        </span>
+                        {a.concerns.slice(0, 2).map((c) => (
+                          <div className="concern" key={c.id}>
+                            <h3>{c.title[lang]}</h3>
+                            <p>{c.explanation[lang]}</p>
+                            {refs(c.citations)}
+                          </div>
+                        ))}
+                        <button
+                          className="text-button"
+                          onClick={() => setTab("requirements")}
+                        >
+                          See all concerns
                           <ArrowRight size={14} />
                         </button>
                       </section>
-                    ) : null}
-                  </aside>
+                      {a.missing.length ? (
+                        <section className="panel compact">
+                          <h3>Still unclear?</h3>
+                          <p className="small muted">{a.missing[0][lang]}</p>
+                          <button
+                            className="text-button"
+                            onClick={() => setTab("questions")}
+                          >
+                            Ask about the document
+                            <ArrowRight size={14} />
+                          </button>
+                        </section>
+                      ) : null}
+                    </aside>
+                  </div>
                 </div>
+                <SourceReview
+                  analysis={a}
+                  documents={docs}
+                  lang={lang}
+                  onSource={setSource}
+                />
               </>
             ) : null}
             {tab === "requirements" && a ? (

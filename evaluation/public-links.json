@@ -1,47 +1,41 @@
 {
-  "checkedAt": "2026-12-11T20:24:41.614Z",
+  "checkedAt": "2026-12-11T21:00:23.728Z",
   "results": [
     {
       "url": "https://scholarship-keep.visheshg990.workers.dev/",
       "status": 200,
       "type": "text/html",
-      "finalURL": "https://scholarship-keep.visheshg990.workers.dev/",
-      "loginRequired": false
-    },
-    {
-      "url": "https://scholarship-keep.visheshg990.workers.dev/api/health",
-      "status": 200,
-      "type": "application/json",
-      "finalURL": "https://scholarship-keep.visheshg990.workers.dev/api/health",
-      "loginRequired": false
+      "finalURL": "https://scholarship-keep.visheshg990.workers.dev/"
     },
     {
       "url": "https://scholarship-keep.visheshg990.workers.dev/samples/udaya-renewal-policy.pdf",
       "status": 200,
       "type": "application/pdf",
-      "finalURL": "https://scholarship-keep.visheshg990.workers.dev/samples/udaya-renewal-policy.pdf",
-      "loginRequired": false
+      "finalURL": "https://scholarship-keep.visheshg990.workers.dev/samples/udaya-renewal-policy.pdf"
     },
     {
       "url": "https://scholarship-keep.visheshg990.workers.dev/samples/udaya-revised-notice.pdf",
       "status": 200,
       "type": "application/pdf",
-      "finalURL": "https://scholarship-keep.visheshg990.workers.dev/samples/udaya-revised-notice.pdf",
-      "loginRequired": false
+      "finalURL": "https://scholarship-keep.visheshg990.workers.dev/samples/udaya-revised-notice.pdf"
+    },
+    {
+      "url": "https://scholarship-keep.visheshg990.workers.dev/samples/printed-notice.png",
+      "status": 200,
+      "type": "image/png",
+      "finalURL": "https://scholarship-keep.visheshg990.workers.dev/samples/printed-notice.png"
     },
     {
       "url": "https://github.com/visheshgupta0404/scholarship-keep",
       "status": 200,
       "type": "text/html; charset=utf-8",
-      "finalURL": "https://github.com/visheshgupta0404/scholarship-keep",
-      "loginRequired": false
+      "finalURL": "https://github.com/visheshgupta0404/scholarship-keep"
     },
     {
       "url": "https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view",
       "status": 200,
       "type": "text/html; charset=utf-8",
-      "finalURL": "https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view",
-      "loginRequired": false
+      "finalURL": "https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view"
     }
   ]
 }

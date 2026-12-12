@@ -14,7 +14,7 @@ Public app: https://scholarship-keep.visheshg990.workers.dev
 
 Public repository: https://github.com/visheshgupta0404/scholarship-keep
 
-Public demo (2:22.75): https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
+Public demo (2:25.55): https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
 
 Verified using real Gemini calls and fictional documents. Video viewing is public without sign-in. Project build and public deliverables are complete. The hackathon entry is intentionally unsubmitted at the user's request.
 
@@ -35,6 +35,9 @@ Verified using real Gemini calls and fictional documents. Video viewing is publi
 - Bilingual explanations, source viewer, facts, requirements, checklist and uncertainty.
 - Explicit conditional rules and exceptions represented as text with evidence.
 - Revised-notice comparison and editable clarification draft.
+- Simple view: one action at a time, preserving conditions, evidence, deadlines and warnings.
+- Read-aloud with a matching browser/device voice when available; explicit unavailable state otherwise.
+- Source-review ledger shows source passages without a linked plan quote, without claiming semantic completeness.
 - Print stylesheet and .ics export with UTF-8 line folding.
 - IndexedDB opt-in, restore and clearing; original binary files are not persisted.
 - Responsive light interface, native modal source viewer, keyboard focus and labelled inputs.
@@ -83,7 +86,7 @@ API routes:
 - `POST /api/ask`: `{ documents, question }` → answered / not-stated / ambiguous.
 - `POST /api/compare`: `{ previous, documents }` → applicability and evidenced changes.
 
-An exact quote match establishes that a passage exists, not that the model interpreted it correctly. Numeric facts and calendar dates have additional checks; interpretation still needs user review. Conditional logic is not executed as an eligibility decision.
+An exact quote match establishes that a passage exists, not that the model interpreted it correctly. Numeric claims in summaries, actions, conditions and warnings, plus calendar dates, have additional checks; interpretation still needs user review. Conditional logic is not executed as an eligibility decision. Four narrow literal rules supplement AI warnings for explicitly stated cost exclusions, late-submission restrictions, non-guaranteed approval and overlapping tuition awards. They quote the source and do not assess general policy fairness. These literal rules currently recognise English source wording; AI interpretation remains bilingual. When a revised document is included, literal supplementation is disabled so it cannot revive superseded rules; scoped AI interpretation and source review remain authoritative.
 
 ## Privacy and free operation
 
@@ -105,7 +108,11 @@ Runtime compatibility target: 2026-12-08, matching the installed runtime in both
 
 ## Samples and evaluation
 
-All fixtures in `public/samples` are fictional and carry explicit demonstration labels. No real scholarship recipient data is used. See EVALUATION.md for test scope and limitations, and `tests/` for reviewed expectations.
+Judge-ready samples: [two-page renewal PDF](public/samples/udaya-renewal-policy.pdf), [printed-page image](public/samples/printed-notice.png), [revised notice](public/samples/udaya-revised-notice.pdf).
+
+Suggested judge questions: “Which costs does this award cover?”, “Is the medical attendance exception automatic?”, and “What exact date will the scholarship be paid?” The first two should quote the source; the last should remain unknown.
+
+All fixtures in `public/samples` are fictional and carry explicit demonstration labels. No real scholarship recipient data is used. See HACKATHON_REVIEW.md for the official requirement matrix and candid competitive assessment. See EVALUATION.md for test scope and limitations, and `tests/` for reviewed expectations.
 
 ## AI assistance and dependencies
 
@@ -123,6 +130,8 @@ Runtime AI: Gemini via its REST API. Open-source dependencies: React, React DOM,
 - Comparison results are not automatically applied to the original checklist or calendar.
 - No automatic background reminders; .ics is a user-initiated export.
 - Device-local saving stores reviewed text/plan, not original file previews or comparison history.
+- Read-aloud depends on installed/available voices; this does not bundle a Hindi voice. Speech controls/lifecycle are browser-tested with a simulated speech API, not a claim of audible output on every device.
+- Source review is a quotation linkage aid, not proof that every obligation was understood.
 - Keep the public app and repository available through results on 20 December 2026.
 
 Official rules and all seven PS-03 requirements remain the authority. Submission is prepared separately and is never automatic.

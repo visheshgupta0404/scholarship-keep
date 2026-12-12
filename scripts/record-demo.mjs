@@ -72,12 +72,19 @@ try {
     .waitFor({ state: "hidden" });
   await narrate(3);
   await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Overview", exact: true }).click();
+  const readingNarration = narrate(4);
   await page.getByRole("button", { name: "हिन्दी", exact: true }).click();
   await page.waitForTimeout(3000);
   await page.getByRole("button", { name: "English", exact: true }).click();
+  await page.getByRole("button", { name: "Simple view", exact: true }).click();
+  await page.waitForTimeout(3500);
+  await page
+    .getByRole("button", { name: "Show full view", exact: true })
+    .click();
   await page.getByRole("button", { name: "My checklist" }).click();
   await page.locator(".task-check input").first().check();
-  await narrate(4);
+  await readingNarration;
   await page
     .getByRole("button", { name: "Compare update", exact: true })
     .click();

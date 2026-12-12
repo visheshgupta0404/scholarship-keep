@@ -1,0 +1,134 @@
+{
+  "checkedAt": "2026-12-11T20:53:09.451Z",
+  "url": "https://scholarship-keep.visheshg990.workers.dev",
+  "status": 200,
+  "result": {
+    "data": {
+      "title": {
+        "en": "Fictional Scholarship Renewal Notice",
+        "hi": "काल्पनिक छात्रवृत्ति नवीनीकरण सूचना"
+      },
+      "summary": [
+        {
+          "text": {
+            "en": "This notice outlines the renewal requirements and award details for the fictional scholarship.",
+            "hi": "यह सूचना काल्पनिक छात्रवृत्ति के लिए नवीनीकरण आवश्यकताओं और पुरस्कार विवरणों को रेखांकित करती है।"
+          },
+          "citations": [
+            {
+              "passageId": "9af3ac81-e5d5-4c76-acdb-508cc1476afc-p1",
+              "quote": "FICTIONAL SCHOLARSHIP NOTICE"
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "id": "award-amount",
+          "label": {
+            "en": "Annual tuition award",
+            "hi": "वार्षिक शिक्षण शुल्क पुरस्कार"
+          },
+          "value": "INR 40,000",
+          "kind": "amount",
+          "citations": [
+            {
+              "passageId": "9af3ac81-e5d5-4c76-acdb-508cc1476afc-p1",
+              "quote": "The annual tuition award is INR 40,000."
+            }
+          ]
+        },
+        {
+          "id": "coverage-limit",
+          "label": {
+            "en": "Living expenses coverage",
+            "hi": "रहने के खर्च का कवरेज"
+          },
+          "value": "Not covered",
+          "kind": "other",
+          "citations": [
+            {
+              "passageId": "9af3ac81-e5d5-4c76-acdb-508cc1476afc-p1",
+              "quote": "Living expenses are not covered."
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "id": "renewal-submission",
+          "title": {
+            "en": "Submit renewal form",
+            "hi": "नवीनीकरण फॉर्म जमा करें"
+          },
+          "explanation": {
+            "en": "You must submit the renewal form by the specified deadline.",
+            "hi": "आपको निर्दिष्ट समय सीमा तक नवीनीकरण फॉर्म जमा करना होगा।"
+          },
+          "action": {
+            "en": "Submit the renewal form.",
+            "hi": "नवीनीकरण फॉर्म जमा करें।"
+          },
+          "evidence": null,
+          "condition": null,
+          "obligation": "required",
+          "deadlineText": "15 January 2027",
+          "deadlineISO": "2027-01-15",
+          "consequence": null,
+          "needsClarification": false,
+          "citations": [
+            {
+              "passageId": "9af3ac81-e5d5-4c76-acdb-508cc1476afc-p1",
+              "quote": "Submit the renewal form by 15 January 2027."
+            }
+          ]
+        },
+        {
+          "id": "renewal-documents",
+          "title": {
+            "en": "Provide renewal documents",
+            "hi": "नवीनीकरण दस्तावेज प्रदान करें"
+          },
+          "explanation": {
+            "en": "Renewal requires a signed attendance certificate and the preceding year transcript.",
+            "hi": "नवीनीकरण के लिए एक हस्ताक्षरित उपस्थिति प्रमाण पत्र और पिछले वर्ष की मार्कशीट की आवश्यकता होती है।"
+          },
+          "action": {
+            "en": "Submit a signed attendance certificate and the preceding year transcript.",
+            "hi": "एक हस्ताक्षरित उपस्थिति प्रमाण पत्र और पिछले वर्ष की मार्कशीट जमा करें।"
+          },
+          "evidence": {
+            "en": "Signed attendance certificate and preceding year transcript.",
+            "hi": "हस्ताक्षरित उपस्थिति प्रमाण पत्र और पिछले वर्ष की मार्कशीट।"
+          },
+          "condition": null,
+          "obligation": "required",
+          "deadlineText": null,
+          "deadlineISO": null,
+          "consequence": null,
+          "needsClarification": false,
+          "citations": [
+            {
+              "passageId": "9af3ac81-e5d5-4c76-acdb-508cc1476afc-p1",
+              "quote": "Renewal requires a signed attendance certificate and the preceding year transcript."
+            }
+          ]
+        }
+      ],
+      "concerns": [],
+      "missing": [
+        {
+          "en": "Consequences for late submission of the renewal form.",
+          "hi": "नवीनीकरण फॉर्म देर से जमा करने के परिणाम।"
+        }
+      ]
+    },
+    "provenance": {
+      "mode": "live",
+      "model": "gemini-3.1-flash-lite",
+      "analysedAt": "2026-12-11T20:53:12.197Z",
+      "repairAttempt": 0
+    }
+  },
+  "note": "Synthetic printed-page photograph, not a real user camera capture."
+}

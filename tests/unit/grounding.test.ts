@@ -52,6 +52,11 @@ describe("source-grounded analysis", () => {
     a.facts[0].value = "INR 90,000";
     expect(() => validateAnalysis(a, sampleDocuments)).toThrow("numerical");
   });
+  it("rejects an invented threshold in an action despite a valid citation", () => {
+    const a = structuredClone(sampleAnalysis);
+    a.requirements[0].action.en = "Maintain a CGPA of 9.9.";
+    expect(() => validateAnalysis(a, sampleDocuments)).toThrow("numerical");
+  });
   it("disables invented calendar dates", () => {
     const a = structuredClone(sampleAnalysis);
     a.requirements[3].deadlineISO = "2027-01-22";
