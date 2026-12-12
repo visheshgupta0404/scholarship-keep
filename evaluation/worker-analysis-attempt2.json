@@ -1,0 +1,14 @@
+{
+  "version": "b04fb2bb-563f-46ed-8932-68c1697ab9ef",
+  "captureStarted": "2026-12-12T11:32:16.172Z",
+  "captureDurationRequestedMs": 30000,
+  "captureExitCode": 1,
+  "captureBytes": 0,
+  "captureError": "\n┌ APIError\n│ [10393] No recent executions were found for this Worker.\n│ 404 Not Found · HTTP /accounts/e75d6213fde0d010c5c000a0f40a426d/workers/workers/scholarship-keep/versions/latest-deployed/profile\n└\n",
+  "requestStarted": "2026-12-12T11:32:20.214Z",
+  "requestFinished": "2026-12-12T11:32:32.773Z",
+  "requestWallMs": 12559,
+  "status": 200,
+  "analysisRequirements": 4,
+  "note": "One fictional real analysis request during capture, no extra provider or plan. Capture targets one recently loaded isolate, so overlap does not alone prove it sampled this request. Request CPU total cannot be inferred from elapsed time."
+}

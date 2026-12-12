@@ -350,13 +350,13 @@ export default {
             )
               ? validationError.message
               : "Check the required JSON structure and exact source references.";
-          if (attempt === 1) throw validationError;
+          if (attempt === 1) break;
         }
       }
       return json(
         {
           error:
-            "The AI result could not be validated after one repair attempt.",
+            "The AI result could not be verified against the source after one repair attempt. Your workspace is preserved. Please retry or ask the scholarship office; no unsupported result was accepted.",
         },
         422,
       );

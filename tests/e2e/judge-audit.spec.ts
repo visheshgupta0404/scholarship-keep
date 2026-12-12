@@ -8,6 +8,9 @@ test("invalid PDF replacement keeps the previous workspace and clear can cancel 
   await page
     .getByRole("button", { name: "Explore the fictional sample" })
     .click();
+  await expect(
+    page.getByText("Fictional example · prewritten", { exact: true }),
+  ).toBeVisible();
   await page.getByLabel("Upload scholarship documents").setInputFiles({
     name: "invalid.pdf",
     mimeType: "application/pdf",
@@ -162,4 +165,39 @@ test("editing a revised notice cancels comparison and resets its consent", async
     page.getByRole("checkbox", { name: /I reviewed the new text/ }),
   ).not.toBeChecked();
   await expect(page.locator(".comparison-result")).toHaveCount(0);
+});
+
+test("rejected model output preserves the current plan and allows retry", async ({
+  page,
+}) => {
+  await page.route("**/api/analyse", (route) =>
+    route.fulfill({
+      status: 422,
+      json: {
+        error:
+          "The AI result could not be verified against the source after one repair attempt. Your workspace is preserved. Please retry or ask the scholarship office; no unsupported result was accepted.",
+      },
+    }),
+  );
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Explore the fictional sample" })
+    .click();
+  await page.getByRole("button", { name: "Documents", exact: true }).click();
+  await page.getByRole("checkbox", { name: /I reviewed the text/ }).check();
+  await page.getByRole("button", { name: "Build my renewal plan" }).click();
+  await expect(page.getByRole("alert")).toContainText("workspace is preserved");
+  await expect(page.getByLabel("Extracted text for page 1")).toHaveValue(
+    sampleDocuments[0].pages[0].text,
+  );
+  await expect(
+    page.getByRole("button", { name: "Build my renewal plan" }),
+  ).toBeEnabled();
+  await page.getByRole("button", { name: "Overview", exact: true }).click();
+  await expect(
+    page.getByText("Fictional example · prewritten", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("Live AI analysis", { exact: true })).toHaveCount(
+    0,
+  );
 });

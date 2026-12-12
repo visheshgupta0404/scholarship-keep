@@ -1,0 +1,14 @@
+{
+  "version": "b04fb2bb-563f-46ed-8932-68c1697ab9ef",
+  "captureStarted": "2026-12-12T11:32:56.388Z",
+  "captureDurationRequestedMs": 30000,
+  "captureExitCode": 0,
+  "captureBytes": 215,
+  "captureError": "",
+  "requestStarted": "2026-12-12T11:32:54.837Z",
+  "requestFinished": "2026-12-12T11:33:05.890Z",
+  "requestWallMs": 11051,
+  "status": 400,
+  "error": "AND conditions need explicit evidence and both items.",
+  "note": "One fictional real analysis request starts BEFORE capture, no extra provider or plan. Capture targets one recently loaded isolate, so overlap does not alone prove it sampled this request. CPU total cannot be inferred from wall time."
+}

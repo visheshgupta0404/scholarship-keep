@@ -1,0 +1,51 @@
+{
+  "sampleTypes": [
+    {
+      "type": "cpu",
+      "unit": "nanoseconds"
+    }
+  ],
+  "valueUnit": "nanoseconds",
+  "durationNs": 29999672000,
+  "samplePeriod": 1000000,
+  "sampleRecords": 8,
+  "totals": {
+    "all": 8000000,
+    "idle": 1000000,
+    "nonIdle": 7000000
+  },
+  "flatTop": [
+    {
+      "function": "(garbage collector)",
+      "file": "",
+      "line": 0,
+      "value": 7000000
+    },
+    {
+      "function": "(idle)",
+      "file": "",
+      "line": 0,
+      "value": 1000000
+    }
+  ],
+  "inclusiveTop": [
+    {
+      "function": "(root)",
+      "file": "",
+      "line": 0,
+      "value": 8000000
+    },
+    {
+      "function": "(garbage collector)",
+      "file": "",
+      "line": 0,
+      "value": 7000000
+    },
+    {
+      "function": "(idle)",
+      "file": "",
+      "line": 0,
+      "value": 1000000
+    }
+  ]
+}

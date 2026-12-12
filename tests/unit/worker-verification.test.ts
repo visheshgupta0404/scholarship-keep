@@ -1,6 +1,11 @@
 import { it, expect, vi, afterEach } from "vitest";
 import worker from "../../worker/index";
-import { sampleDocuments, pair, ref } from "../../shared/sample";
+import {
+  sampleDocuments,
+  sampleAnalysis,
+  pair,
+  ref,
+} from "../../shared/sample";
 afterEach(() => vi.unstubAllGlobals());
 const env: CloudflareBindings = {
   GEMINI_API_KEY: "test-only-not-a-real-key",
@@ -176,3 +181,36 @@ it.each(["ask-scope", "compare-original-ocr"])(
     expect(fetcher).not.toHaveBeenCalled();
   },
 );
+
+it("reports model evidence rejection as a recoverable result failure after two attempts", async () => {
+  const invalid = structuredClone(sampleAnalysis);
+  invalid.requirements[0].logic = [
+    {
+      operator: "all",
+      items: [pair("Form", "फॉर्म"), pair("Transcript", "अंकतालिका")],
+      approval: "not-stated",
+      citations: [
+        {
+          passageId: "udaya-p1",
+          quote: "The annual award is INR 40,000 for tuition fees only.",
+        },
+      ],
+    },
+  ];
+  const fetcher = vi.fn().mockImplementation(async () => payload(invalid));
+  vi.stubGlobal("fetch", fetcher);
+  const response = await worker.fetch(
+    new Request("https://fixture.test/api/analyse", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ documents: sampleDocuments }),
+    }),
+    env,
+  );
+  expect(response.status).toBe(422);
+  expect(fetcher).toHaveBeenCalledTimes(2);
+  const body = (await response.json()) as { error: string; data?: unknown };
+  expect(body.error).toContain("workspace is preserved");
+  expect(body.error).not.toContain("AND conditions");
+  expect(body.data).toBeUndefined();
+});

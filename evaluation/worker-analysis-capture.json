@@ -1,0 +1,14 @@
+{
+  "version": "24576bff-630b-4fea-bc84-65d7ca33b8bf",
+  "captureStarted": "2026-12-12T11:36:54.573Z",
+  "captureDurationRequestedMs": 30000,
+  "captureExitCode": 1,
+  "captureBytes": 0,
+  "captureError": "\n┌ APIError\n│ [10393] No recent executions were found for this Worker.\n│ 404 Not Found · HTTP /accounts/e75d6213fde0d010c5c000a0f40a426d/workers/workers/scholarship-keep/versions/latest-deployed/profile\n└\n",
+  "requestStarted": "2026-12-12T11:36:49.533Z",
+  "requestFinished": "2026-12-12T11:37:02.489Z",
+  "requestWallMs": 12955,
+  "status": 422,
+  "error": "The AI result could not be verified against the source after one repair attempt. Your workspace is preserved. Please retry or ask the scholarship office; no unsupported result was accepted.",
+  "note": "One fictional real analysis request starts BEFORE capture, no extra provider or plan. Capture targets one recently loaded isolate, so overlap does not alone prove it sampled this request. CPU total cannot be inferred from wall time."
+}

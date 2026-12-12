@@ -33,3 +33,7 @@ Judge-audit follow-through: saved prompt executed under the no-demo/no-submissio
 ## Performance pass — 12 December 2026
 
 Targeted loading optimizations are deployed. Main JS reduced from 408.98 KB to 298.91 KB; median mobile lab LCP reduced from 2,648 ms to 2,032 ms (three runs per version). All 59 unit tests, 15 non-live browser checks and both explicit public live tests pass. Photo OCR now avoids PDF.js downloads. See PERFORMANCE.md for raw evidence, OCR working-set measurements and CPU-profile limitations. Independent student/Hindi review remains pending. Demo production and submission remain on hold.
+
+## Profiling and reviewer handoff follow-up
+
+Real workload profiling attempted; results and limitations are recorded in WORKER_PROFILE_REVIEW.md. Fixed a reproduced model-validation error response (400 technical message -> 422 recoverable message), preserving strict validation and bounded retries. Build, 60 unit checks and five targeted public browser checks pass. Student and Hindi checklists plus empty CSV result sheets are prepared. User opted to arrange reviewers later. No independent-review claim, demo production or submission.

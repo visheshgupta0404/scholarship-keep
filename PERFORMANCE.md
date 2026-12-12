@@ -67,3 +67,7 @@ No claim is made that AI-request CPU or heap has been fully profiled. Inference 
 - Real student usability and independent Hindi review remain pending in `USER_VALIDATION_TASK_PACK.md`.
 - App state still lives in the central component; the comparison module now loads separately. A broad state/component rewrite is deferred because this pass found a concrete dependency-loading issue, and a larger rewrite has no measured performance benefit yet.
 - Demo recording/narration/caption production remains deferred until the final stage. No hackathon submission was made.
+
+## Follow-up profiling and reviewer preparation
+
+See WORKER_PROFILE_REVIEW.md for the subsequent real-workload captures, Cloudflare capture failures and decoded evidence. The available active-window profile had only 7 ms of garbage-collector samples plus 1 ms idle; it did not expose an application hotspot or establish per-request CPU. The existing evidence checks rejected two of five diagnostic generations, so model output remains variable. A discovered model-rejection HTTP status/message issue was fixed and deployed as version 24576bff-630b-4fea-bc84-65d7ca33b8bf. All 60 unit checks and five targeted public browser checks pass. Student/Hindi review checklists and blank result sheets are ready; reviewers remain pending by user choice.
