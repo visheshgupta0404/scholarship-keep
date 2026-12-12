@@ -1,5 +1,10 @@
 # Three-minute demo script
 
+## Current direction
+
+Demo production is deferred until the final stage, after product work is finished. Do not record, regenerate narration, encode or upload another demo now. Existing recordings are drafts. When the user resumes final demo work, include synchronized captions alongside the audio narration, check caption timing/readability and keep the final video within three minutes. The hackathon entry remains unsubmitted.
+
+
 Target 2:50; show the working product, not only slides. Use only fictional sample documents.
 
 - 0:00–0:20: “A scholarship renewal can require several independent conditions. A summary can hide the next action. Scholarship Keep connects each clause to a requirement, evidence, deadline and checklist.”

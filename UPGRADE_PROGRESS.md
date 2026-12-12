@@ -2,6 +2,8 @@
 
 Entry must remain unsubmitted. Existing free-tier accounts and stack only.
 
+Latest direction: defer all further demo production until the final stage. The final demo must include synchronized captions alongside the narration. Existing videos are drafts.
+
 - [x] Stage 0: inspected baseline and saved UPGRADE_IMPLEMENTATION_PROMPT.md before code edits.
 - [x] Stage 1: chat numerical grounding.
 - [x] Stage 2: structured answers and optional bounded verification.
