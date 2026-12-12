@@ -1,0 +1,67 @@
+{
+  "note": "4x CPU, mobile viewport, sample then tab clicks; raw Event Timing durations >=16ms. Not field INP. Sample readiness includes click automation and async imports.",
+  "sampleReadyMs": 1638,
+  "events": [
+    {
+      "name": "pointerdown",
+      "duration": 40
+    },
+    {
+      "name": "pointerup",
+      "duration": 40
+    },
+    {
+      "name": "click",
+      "duration": 40
+    },
+    {
+      "name": "pointerdown",
+      "duration": 176
+    },
+    {
+      "name": "pointerup",
+      "duration": 176
+    },
+    {
+      "name": "click",
+      "duration": 176
+    },
+    {
+      "name": "pointerdown",
+      "duration": 72
+    },
+    {
+      "name": "pointerup",
+      "duration": 72
+    },
+    {
+      "name": "click",
+      "duration": 72
+    },
+    {
+      "name": "pointerdown",
+      "duration": 112
+    },
+    {
+      "name": "pointerup",
+      "duration": 112
+    },
+    {
+      "name": "click",
+      "duration": 112
+    },
+    {
+      "name": "pointerdown",
+      "duration": 72
+    },
+    {
+      "name": "pointerup",
+      "duration": 72
+    },
+    {
+      "name": "click",
+      "duration": 72
+    }
+  ],
+  "maxRecordedEventMs": 176
+}

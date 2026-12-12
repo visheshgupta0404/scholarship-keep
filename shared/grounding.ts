@@ -5,7 +5,7 @@ import type {
   Comparison,
   SourceDocument,
 } from "./schema";
-import { LIMITS } from "./schema";
+import { LIMITS } from "./limits";
 import { addExplicitRiskWarnings } from "./risk-review";
 import { checkNumbers } from "./evidence";
 

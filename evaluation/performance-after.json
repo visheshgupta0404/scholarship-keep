@@ -1,0 +1,29 @@
+{
+  "conditions": "Chromium, 390x844, cold contexts, 150ms latency, 1.6Mbps download, 4x CPU slowdown; 3 runs; laboratory data",
+  "results": [
+    {
+      "lcp": 1992,
+      "cls": 0,
+      "longTasks": 235,
+      "fcp": 1992,
+      "jsBytes": 95809,
+      "overflow": false
+    },
+    {
+      "lcp": 2032,
+      "cls": 0,
+      "longTasks": 236,
+      "fcp": 2032,
+      "jsBytes": 95759,
+      "overflow": false
+    },
+    {
+      "lcp": 2196,
+      "cls": 0,
+      "longTasks": 274,
+      "fcp": 2196,
+      "jsBytes": 95823,
+      "overflow": false
+    }
+  ]
+}

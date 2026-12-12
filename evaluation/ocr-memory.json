@@ -1,0 +1,32 @@
+{
+  "note": "Synthetic printed notice, two OCR/clear cycles. Sum of launched Chromium process working sets may count shared memory more than once; page JS heap excludes OCR worker/WASM. Forced GC only for repeatable retention check. No AI call.",
+  "baseline": {
+    "browserWorkingSetBytes": 220594176,
+    "pageUsedHeapBytes": 2293872
+  },
+  "cycles": [
+    {
+      "peakWorkingSetBytes": 342339584,
+      "afterOCR": {
+        "browserWorkingSetBytes": 279117824,
+        "pageUsedHeapBytes": 2976704
+      },
+      "afterClear": {
+        "browserWorkingSetBytes": 283873280,
+        "pageUsedHeapBytes": 3113360
+      }
+    },
+    {
+      "peakWorkingSetBytes": 338583552,
+      "afterOCR": {
+        "browserWorkingSetBytes": 287412224,
+        "pageUsedHeapBytes": 3270176
+      },
+      "afterClear": {
+        "browserWorkingSetBytes": 288169984,
+        "pageUsedHeapBytes": 3232080
+      }
+    }
+  ],
+  "pdfRequests": 0
+}

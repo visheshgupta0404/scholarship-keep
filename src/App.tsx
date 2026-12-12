@@ -5,7 +5,7 @@ import { checkScopeForAnalysis } from "../shared/scope";
 import { checkOCRReviewed } from "../shared/ocr-quality";
 import type { ReviewCategory } from "../shared/source-review";
 import { ConditionLogic } from "./components/ConditionLogic";
-import { useEffect, useReducer, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useReducer, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -31,8 +31,6 @@ import {
   X,
 } from "lucide-react";
 import {
-  analysisSchema,
-  documentSchema,
   type Analysis,
   type Answer,
   type Citation,
@@ -41,13 +39,15 @@ import {
   type TaskStatus,
 } from "../shared/schema";
 import { checkDocuments, validateAnalysis } from "../shared/grounding";
-import { sampleAnalysis, sampleDocuments } from "../shared/sample";
-import { readFiles, type LocalFile } from "./documents";
-import * as api from "./api";
+import type { LocalFile } from "./documents";
 import { saveLocal, restoreLocal, clearLocal } from "./persistence";
 import { Evidence } from "./components/Evidence";
 import { SourceDrawer } from "./components/SourceDrawer";
-import { ComparisonPanel } from "./components/ComparisonPanel";
+const ComparisonPanel = lazy(() =>
+  import("./components/ComparisonPanel").then((m) => ({
+    default: m.ComparisonPanel,
+  })),
+);
 import { ExportPanel } from "./components/ExportPanel";
 import { PrintPlan } from "./components/PrintPlan";
 import { ReadingTools } from "./components/ReadingTools";
@@ -189,26 +189,35 @@ export default function App() {
     previews.forEach((p) => URL.revokeObjectURL(p.url));
     setPreviews([]);
   };
-  function sample() {
+  async function sample() {
     invalidateWork();
-    resetPreviews();
-    patch({
-      documents: structuredClone(sampleDocuments),
-      analysis: validateAnalysis(
-        structuredClone(sampleAnalysis),
-        sampleDocuments,
-      ),
-      statuses: {},
-      mode: "example",
-      model: "Author-written example",
-    });
-    setTab("overview");
-    setAnswers([]);
-    cache.current.clear();
-    setError("");
-    setNotice(
-      "Fictional example loaded. This plan is prewritten, not live AI output.",
-    );
+    const version = workVersion.current;
+    try {
+      const { sampleAnalysis, sampleDocuments } =
+        await import("../shared/sample");
+      if (version !== workVersion.current) return;
+      resetPreviews();
+      patch({
+        documents: structuredClone(sampleDocuments),
+        analysis: validateAnalysis(
+          structuredClone(sampleAnalysis),
+          sampleDocuments,
+        ),
+        statuses: {},
+        mode: "example",
+        model: "Author-written example",
+      });
+      setTab("overview");
+      setAnswers([]);
+      cache.current.clear();
+      setError("");
+      setNotice(
+        "Fictional example loaded. This plan is prewritten, not live AI output.",
+      );
+    } catch {
+      if (version === workVersion.current)
+        setError("Could not load the example. Please try again.");
+    }
   }
   async function upload(files: File[]) {
     invalidateWork();
@@ -219,6 +228,8 @@ export default function App() {
     setNotice("");
     setBusy("Reading documents…");
     try {
+      const { readFiles } = await import("./documents");
+      request.signal.throwIfAborted();
       const r = await readFiles(
         files,
         (message) => {
@@ -266,6 +277,8 @@ export default function App() {
       checkDocuments(docs);
       checkOCRReviewed(docs);
       checkScopeForAnalysis(docs, scopeAcknowledged);
+      const api = await import("./api");
+      if (version !== workVersion.current) return;
       const r = await api.analyse(
         docs,
         controller.current.signal,
@@ -305,6 +318,8 @@ export default function App() {
     setBusy("Checking your question against the source…");
     controller.current = new AbortController();
     try {
+      const api = await import("./api");
+      if (version !== workVersion.current) return;
       const answer = await api.ask(
         q,
         docs,
@@ -329,6 +344,9 @@ export default function App() {
     try {
       const saved = (await restoreLocal()) as Workspace | null;
       if (!saved || version !== workVersion.current) return;
+      const { documentSchema, analysisSchema } =
+        await import("../shared/schema");
+      if (version !== workVersion.current) return;
       const documents = saved.documents.map((d) => documentSchema.parse(d));
       checkDocuments(documents);
       const analysis = saved.analysis
@@ -1310,45 +1328,47 @@ export default function App() {
             ) : null}
             {a ? (
               <div hidden={tab !== "compare"}>
-                <ComparisonPanel
-                  key={docs.map((d) => d.id).join("|")}
-                  original={docs}
-                  originalPreviews={previews}
-                  lang={lang}
-                  example={state.mode === "example"}
-                  onError={setError}
-                  onRebuild={(updates, files) => {
-                    try {
-                      const documents = [...docs, ...updates];
-                      checkDocuments(documents);
-                      invalidateWork();
-                      setPreviews((current) => [...current, ...files]);
-                      patch({
-                        documents,
-                        analysis: null,
-                        statuses: {},
-                        mode: null,
-                        model: "",
-                      });
-                      setAnswers([]);
-                      cache.current.clear();
-                      setConsent(false);
-                      setTab("documents");
-                      setError("");
-                      setNotice(
-                        "Original and revised documents are ready for review. Confirm the text, then build a new plan. Previous checklist progress was cleared.",
-                      );
-                      return true;
-                    } catch (e) {
-                      setError(
-                        e instanceof Error
-                          ? e.message
-                          : "Could not prepare the revised plan.",
-                      );
-                      return false;
-                    }
-                  }}
-                />
+                <Suspense fallback={<p role="status">Loading comparison…</p>}>
+                  <ComparisonPanel
+                    key={docs.map((d) => d.id).join("|")}
+                    original={docs}
+                    originalPreviews={previews}
+                    lang={lang}
+                    example={state.mode === "example"}
+                    onError={setError}
+                    onRebuild={(updates, files) => {
+                      try {
+                        const documents = [...docs, ...updates];
+                        checkDocuments(documents);
+                        invalidateWork();
+                        setPreviews((current) => [...current, ...files]);
+                        patch({
+                          documents,
+                          analysis: null,
+                          statuses: {},
+                          mode: null,
+                          model: "",
+                        });
+                        setAnswers([]);
+                        cache.current.clear();
+                        setConsent(false);
+                        setTab("documents");
+                        setError("");
+                        setNotice(
+                          "Original and revised documents are ready for review. Confirm the text, then build a new plan. Previous checklist progress was cleared.",
+                        );
+                        return true;
+                      } catch (e) {
+                        setError(
+                          e instanceof Error
+                            ? e.message
+                            : "Could not prepare the revised plan.",
+                        );
+                        return false;
+                      }
+                    }}
+                  />
+                </Suspense>
               </div>
             ) : null}
             {tab === "checklist" && a ? (

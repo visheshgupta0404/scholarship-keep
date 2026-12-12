@@ -29,3 +29,7 @@ All six engineering stages complete. Public build d55cc27a-cb71-4af6-b3b0-724e85
 Final boundary audit: scoped chat and original-document OCR in comparisons also fail before model transport. 48 unit tests pass. Final release 2826b2a8-7194-4b29-8e16-490d634969d6. Public guard requests return 400 as intended; health remains configured. Demo checksum matches the public Drive file, and anyone-reader permission remains enabled.
 
 Judge-audit follow-through: saved prompt executed under the no-demo/no-submission override. Baseline regressions reproduced evidence, date, identity and stale-work defects; fixes and test outcomes are in JUDGE_AUDIT.md. 59 unit checks and 15 browser checks pass, with both real public provider flows separately passing. Final audit build 0bd84ec6-412e-4a55-a2a7-222804f8ee15. No final demo/caption work started.
+
+## Performance pass — 12 December 2026
+
+Targeted loading optimizations are deployed. Main JS reduced from 408.98 KB to 298.91 KB; median mobile lab LCP reduced from 2,648 ms to 2,032 ms (three runs per version). All 59 unit tests, 15 non-live browser checks and both explicit public live tests pass. Photo OCR now avoids PDF.js downloads. See PERFORMANCE.md for raw evidence, OCR working-set measurements and CPU-profile limitations. Independent student/Hindi review remains pending. Demo production and submission remain on hold.

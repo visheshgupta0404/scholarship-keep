@@ -1,6 +1,7 @@
 import { abortable } from "./abortable";
 import { ocrQuality } from "../shared/ocr-quality";
-import { LIMITS, type SourceDocument } from "../shared/schema";
+import type { SourceDocument } from "../shared/schema";
+import { LIMITS } from "../shared/limits";
 import { checkDocuments } from "../shared/grounding";
 import pdfWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 
@@ -15,8 +16,6 @@ export async function readFiles(
     throw new Error("Choose one to three PDF, JPG or PNG files.");
   if (files.reduce((n, f) => n + f.size, 0) > LIMITS.bytes)
     throw new Error("Files exceed the 10 MB combined limit.");
-  const pdf = await import("pdfjs-dist");
-  pdf.GlobalWorkerOptions.workerSrc = pdfWorker;
   let ocr:
     | Awaited<ReturnType<(typeof import("tesseract.js"))["createWorker"]>>
     | undefined;
@@ -84,6 +83,8 @@ export async function readFiles(
       const pages: SourceDocument["pages"] = [];
       onProgress(`Opening ${file.name}…`);
       if (file.type === "application/pdf") {
+        const pdf = await import("pdfjs-dist");
+        pdf.GlobalWorkerOptions.workerSrc = pdfWorker;
         const data = new Uint8Array(await file.arrayBuffer());
         if (new TextDecoder().decode(data.slice(0, 5)) !== "%PDF-")
           throw new Error("This file is not a valid PDF.");

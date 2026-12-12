@@ -96,7 +96,7 @@ test("structured answer and verification option cross the API boundary", async (
     label.textContent = "Automated UI test — simulated API response";
     label.style.cssText =
       "padding:8px;background:#fff0bf;font:12px Arial;text-align:center";
-    document.body.prepend(label);
+    document.body.insertBefore(label, document.body.firstChild);
   });
   await page.screenshot({
     path: "evaluation/screenshots/judge-inline-evidence-mobile.png",
