@@ -80,7 +80,7 @@ export function SourceReview({
                     ? "संभावित शर्त के लिए पूरे खंड से जुड़ा कदम नहीं मिला।"
                     : "यह स्रोत के आधार पर सुझाव है, पूर्णता का प्रमाण नहीं।"}{" "}
               {p.linkedOutputIds.length
-                ? `Linked actions: ${p.linkedOutputIds.join(", ")}`
+                ? `${t("Linked actions:", "जुड़े कदम:")} ${p.linkedOutputIds.join(", ")}`
                 : ""}
             </p>
             <span className="pill neutral">
@@ -92,7 +92,7 @@ export function SourceReview({
             <label>
               {t("Review classification", "समीक्षा चिह्न")}
               <select
-                aria-label={`Review classification: ${p.key}`}
+                aria-label={`${t("Review classification:", "समीक्षा चिह्न:")} ${p.key}`}
                 value={category(p.key, p.category)}
                 onChange={(e) =>
                   onClassify(p.key, e.target.value as ReviewCategory)

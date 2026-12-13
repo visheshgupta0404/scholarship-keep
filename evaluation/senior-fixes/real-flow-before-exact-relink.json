@@ -1,0 +1,516 @@
+{
+  "url": "https://scholarship-keep.visheshg990.workers.dev",
+  "checkedAt": "2026-12-12T21:10:03.457Z",
+  "initial": {
+    "status": 200,
+    "result": {
+      "data": {
+        "title": {
+          "en": "UDAYA Student Scholarship Renewal Policy 2026-27",
+          "hi": "UDAYA छात्रवृत्ति नवीनीकरण नीति 2026-27"
+        },
+        "summary": [
+          {
+            "text": {
+              "en": "The UDAYA scholarship provides INR 40,000 for tuition fees for the 2026-27 academic year.",
+              "hi": "UDAYA छात्रवृत्ति 2026-27 शैक्षणिक वर्ष के लिए शिक्षण शुल्क हेतु 40,000 रुपये प्रदान करती है।"
+            },
+            "citations": [
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+                "quote": "The annual award is INR 40,000 for tuition fees only."
+              },
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+                "quote": "Academic year 2026-27"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "award-amount",
+            "label": {
+              "en": "Annual award amount",
+              "hi": "वार्षिक पुरस्कार राशि"
+            },
+            "value": "INR 40,000",
+            "kind": "amount",
+            "citations": [
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+                "quote": "The annual award is INR 40,000 for tuition fees only."
+              }
+            ]
+          },
+          {
+            "id": "academic-cycle",
+            "label": {
+              "en": "Academic cycle",
+              "hi": "शैक्षणिक चक्र"
+            },
+            "value": "2026-27",
+            "kind": "period",
+            "citations": [
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+                "quote": "Academic year 2026-27"
+              }
+            ]
+          }
+        ],
+        "requirements": [
+          {
+            "id": "academic-attendance-renewal",
+            "title": {
+              "en": "Academic and attendance renewal conditions",
+              "hi": "शैक्षणिक और उपस्थिति नवीनीकरण शर्तें"
+            },
+            "explanation": {
+              "en": "Renewal requires a CGPA of at least 7.5 and attendance of at least 75 percent.",
+              "hi": "नवीनीकरण के लिए कम से कम 7.5 का सीजीपीए (CGPA) और कम से कम 75 प्रतिशत उपस्थिति आवश्यक है।"
+            },
+            "action": {
+              "en": "Maintain a CGPA of at least 7.5 and attendance of at least 75 percent.",
+              "hi": "कम से कम 7.5 का सीजीपीए (CGPA) और कम से कम 75 प्रतिशत उपस्थिति बनाए रखें।"
+            },
+            "evidence": {
+              "en": "Preceding year's transcript and an attendance certificate signed by the department.",
+              "hi": "पिछले वर्ष की ट्रांसक्रिप्ट और विभाग द्वारा हस्ताक्षरित उपस्थिति प्रमाण पत्र।"
+            },
+            "condition": null,
+            "obligation": "required",
+            "deadlineText": null,
+            "deadlineISO": null,
+            "consequence": null,
+            "needsClarification": false,
+            "citations": [
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+                "quote": "Renewal requires a CGPA of at least 7.5 AND attendance of at least 75 percent in the preceding academic year."
+              },
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+                "quote": "Attach the preceding year's transcript AND an attendance certificate signed by the department."
+              }
+            ],
+            "logic": [
+              {
+                "operator": "all",
+                "items": [
+                  {
+                    "en": "CGPA of at least 7.5",
+                    "hi": "कम से कम 7.5 का सीजीपीए (CGPA)",
+                    "citations": [
+                      {
+                        "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+                        "quote": "CGPA of at least 7.5"
+                      }
+                    ]
+                  },
+                  {
+                    "en": "Attendance of at least 75 percent",
+                    "hi": "कम से कम 75 प्रतिशत उपस्थिति",
+                    "citations": [
+                      {
+                        "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+                        "quote": "attendance of at least 75 percent"
+                      }
+                    ]
+                  }
+                ],
+                "approval": "not-stated",
+                "citations": [
+                  {
+                    "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+                    "quote": "Renewal requires a CGPA of at least 7.5 AND attendance of at least 75 percent in the preceding academic year."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "medical-exception-request",
+            "title": {
+              "en": "Medical exception request",
+              "hi": "चिकित्सा अपवाद अनुरोध"
+            },
+            "explanation": {
+              "en": "Students with 70 to below 75 percent attendance may request a medical exception.",
+              "hi": "70 से 75 प्रतिशत से कम उपस्थिति वाले छात्र चिकित्सा अपवाद का अनुरोध कर सकते हैं।"
+            },
+            "action": {
+              "en": "Submit a medical certificate and written approval from the scholarship office.",
+              "hi": "चिकित्सा प्रमाण पत्र और छात्रवृत्ति कार्यालय से लिखित अनुमोदन जमा करें।"
+            },
+            "evidence": {
+              "en": "Medical certificate and written office approval.",
+              "hi": "चिकित्सा प्रमाण पत्र और कार्यालय से लिखित अनुमोदन।"
+            },
+            "condition": {
+              "en": "Attendance from 70 percent to below 75 percent.",
+              "hi": "70 प्रतिशत से 75 प्रतिशत से कम उपस्थिति।"
+            },
+            "obligation": "conditional",
+            "deadlineText": null,
+            "deadlineISO": null,
+            "consequence": null,
+            "needsClarification": false,
+            "citations": [
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+                "quote": "Students with attendance from 70 percent to below 75 percent may request a medical exception by submitting a medical certificate and written approval from the scholarship office."
+              }
+            ],
+            "logic": [
+              {
+                "operator": "all",
+                "items": [
+                  {
+                    "en": "Medical certificate",
+                    "hi": "चिकित्सा प्रमाण पत्र",
+                    "citations": [
+                      {
+                        "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+                        "quote": "submitting a medical certificate"
+                      }
+                    ]
+                  },
+                  {
+                    "en": "Written approval from the scholarship office",
+                    "hi": "छात्रवृत्ति कार्यालय से लिखित अनुमोदन",
+                    "citations": [
+                      {
+                        "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+                        "quote": "written approval from the scholarship office"
+                      }
+                    ]
+                  }
+                ],
+                "approval": "not-automatic",
+                "citations": [
+                  {
+                    "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+                    "quote": "The exception is not automatic."
+                  },
+                  {
+                    "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+                    "quote": "Students with attendance from 70 percent to below 75 percent may request a medical exception by submitting a medical certificate and written approval from the scholarship office."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "submission-deadline",
+            "title": {
+              "en": "Renewal submission",
+              "hi": "नवीनीकरण प्रस्तुति"
+            },
+            "explanation": {
+              "en": "Submit the renewal form and required documents through the portal.",
+              "hi": "पोर्टल के माध्यम से नवीनीकरण फॉर्म और आवश्यक दस्तावेज जमा करें।"
+            },
+            "action": {
+              "en": "Submit the renewal form and required documents through the institution's scholarship portal.",
+              "hi": "संस्थान के छात्रवृत्ति पोर्टल के माध्यम से नवीनीकरण फॉर्म और आवश्यक दस्तावेज जमा करें।"
+            },
+            "evidence": {
+              "en": "Renewal form and required documents.",
+              "hi": "नवीनीकरण फॉर्म और आवश्यक दस्तावेज।"
+            },
+            "condition": null,
+            "obligation": "required",
+            "deadlineText": "15 January 2027",
+            "deadlineISO": "2027-01-15",
+            "consequence": {
+              "en": "Late applications will not be considered unless the scholarship office grants a written extension.",
+              "hi": "देर से प्राप्त आवेदनों पर विचार नहीं किया जाएगा जब तक कि छात्रवृत्ति कार्यालय लिखित विस्तार प्रदान न करे।"
+            },
+            "needsClarification": false,
+            "citations": [
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p2",
+                "quote": "Submit the renewal form and required documents by 15 January 2027 through the institution's scholarship portal."
+              },
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p2",
+                "quote": "Late applications will not be considered unless the scholarship office grants a written extension."
+              }
+            ]
+          },
+          {
+            "id": "tuition-award-disclosure",
+            "title": {
+              "en": "Other tuition awards disclosure",
+              "hi": "अन्य शिक्षण पुरस्कारों का प्रकटीकरण"
+            },
+            "explanation": {
+              "en": "Declare any other tuition scholarship for the same academic year.",
+              "hi": "उसी शैक्षणिक वर्ष के लिए किसी अन्य शिक्षण छात्रवृत्ति की घोषणा करें।"
+            },
+            "action": {
+              "en": "Contact the office before accepting an overlapping award.",
+              "hi": "ओवरलैपिंग पुरस्कार स्वीकार करने से पहले कार्यालय से संपर्क करें।"
+            },
+            "evidence": null,
+            "condition": null,
+            "obligation": "required",
+            "deadlineText": null,
+            "deadlineISO": null,
+            "consequence": null,
+            "needsClarification": false,
+            "citations": [
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p2",
+                "quote": "Declare any other tuition scholarship for the same academic year."
+              },
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p2",
+                "quote": "contact the office before accepting an overlapping award."
+              }
+            ]
+          }
+        ],
+        "concerns": [
+          {
+            "id": "overlapping-award-risk",
+            "title": {
+              "en": "Overlapping award restriction",
+              "hi": "ओवरलैपिंग पुरस्कार प्रतिबंध"
+            },
+            "explanation": {
+              "en": "A student cannot receive this award and another tuition scholarship for the same period.",
+              "hi": "एक छात्र उसी अवधि के लिए यह पुरस्कार और कोई अन्य शिक्षण छात्रवृत्ति प्राप्त नहीं कर सकता है।"
+            },
+            "citations": [
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p2",
+                "quote": "A student cannot receive this award and another tuition scholarship for the same period"
+              }
+            ]
+          },
+          {
+            "id": "renewal-guarantee-risk",
+            "title": {
+              "en": "No guarantee of renewal",
+              "hi": "नवीनीकरण की कोई गारंटी नहीं"
+            },
+            "explanation": {
+              "en": "Submitting a complete application does not guarantee renewal.",
+              "hi": "पूर्ण आवेदन जमा करने से नवीनीकरण की गारंटी नहीं मिलती है।"
+            },
+            "citations": [
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p2",
+                "quote": "Submitting a complete application does not guarantee renewal."
+              }
+            ]
+          },
+          {
+            "id": "source-rule-excluded-costs",
+            "title": {
+              "en": "Check the award's coverage limits",
+              "hi": "छात्रवृत्ति की खर्च सीमा देखें"
+            },
+            "explanation": {
+              "en": "This clause limits which costs the award covers. Check the excluded expenses before budgeting.",
+              "hi": "यह खंड बताता है कि किन खर्चों की सहायता मिलती है। बजट बनाने से पहले बाहर रखे गए खर्च देखें।"
+            },
+            "citations": [
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+                "quote": "Award coverage\nThe annual award is INR 40,000 for tuition fees only."
+              }
+            ]
+          },
+          {
+            "id": "source-rule-late-submission",
+            "title": {
+              "en": "Check the late-submission rule",
+              "hi": "देर से जमा करने का नियम देखें"
+            },
+            "explanation": {
+              "en": "This clause restricts late submissions or requires an extension. Do not assume a grace period.",
+              "hi": "यह खंड देर से जमा करने को सीमित करता है या समय बढ़ाने की अनुमति माँगता है। अतिरिक्त समय अपने आप न मानें।"
+            },
+            "citations": [
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p2",
+                "quote": "Late applications will not be considered unless the scholarship office grants a\nwritten extension."
+              }
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "en": "Payment date",
+            "hi": "भुगतान की तारीख"
+          },
+          {
+            "en": "Appeal deadline",
+            "hi": "अपील की समय सीमा"
+          }
+        ]
+      },
+      "provenance": {
+        "mode": "live",
+        "model": "gemini-3.1-flash-lite",
+        "analysedAt": "2026-12-12T21:10:14.514Z",
+        "repairAttempt": 0
+      }
+    }
+  },
+  "documents": {
+    "status": 200,
+    "result": {
+      "data": {
+        "documentInstructions": [
+          {
+            "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+            "quote": "Attach the preceding year's transcript AND an attendance certificate signed by the department."
+          },
+          {
+            "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+            "quote": "A medical exception request also requires the medical certificate and written office approval."
+          },
+          {
+            "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p2",
+            "quote": "Submit the renewal form and required documents by 15 January 2027 through the institution's scholarship portal."
+          }
+        ],
+        "status": "ambiguous",
+        "text": {
+          "en": "The AI document list could not be verified. Read the original document instructions below, including forms and conditional proof, and confirm applicability with the scholarship office.",
+          "hi": "AI की दस्तावेज़ सूची सत्यापित नहीं हुई। नीचे फॉर्म और शर्त पर लागू प्रमाण सहित मूल निर्देश पढ़ें और कार्यालय से लागू होने की पुष्टि करें।"
+        },
+        "citations": [
+          {
+            "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+            "quote": "Attach the preceding year's transcript AND an attendance certificate signed by the department."
+          },
+          {
+            "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p1",
+            "quote": "A medical exception request also requires the medical certificate and written office approval."
+          },
+          {
+            "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p2",
+            "quote": "Submit the renewal form and required documents by 15 January 2027 through the institution's scholarship portal."
+          }
+        ],
+        "conditions": null,
+        "conditionCitations": [],
+        "unknowns": [],
+        "claims": [],
+        "verification": "needs-review"
+      },
+      "provenance": {
+        "mode": "live",
+        "model": "gemini-3.1-flash-lite",
+        "analysedAt": "2026-12-12T21:10:23.970Z",
+        "repairAttempt": 1,
+        "sourceInstructionsOnly": true
+      }
+    }
+  },
+  "unknownPayment": {
+    "status": 200,
+    "result": {
+      "data": {
+        "status": "not-stated",
+        "text": {
+          "en": "The policy does not specify a payment date for the scholarship.",
+          "hi": "नीति में छात्रवृत्ति के लिए भुगतान की तारीख निर्दिष्ट नहीं है।"
+        },
+        "citations": [
+          {
+            "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p2",
+            "quote": "This policy does not specify a payment date or an appeal deadline."
+          }
+        ],
+        "conditions": null,
+        "conditionCitations": [],
+        "unknowns": [
+          {
+            "en": "The exact date of scholarship payment is unknown.",
+            "hi": "छात्रवृत्ति भुगतान की सटीक तारीख अज्ञात है।"
+          }
+        ],
+        "claims": [
+          {
+            "text": {
+              "en": "The policy does not specify a payment date.",
+              "hi": "नीति भुगतान की तारीख निर्दिष्ट नहीं करती है।"
+            },
+            "citations": [
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p2",
+                "quote": "This policy does not specify a payment date or an appeal deadline."
+              }
+            ]
+          }
+        ],
+        "documentInstructions": [],
+        "verification": "not-requested"
+      },
+      "provenance": {
+        "mode": "live",
+        "model": "gemini-3.1-flash-lite",
+        "analysedAt": "2026-12-12T21:10:25.685Z",
+        "repairAttempt": 0
+      }
+    }
+  },
+  "comparison": {
+    "status": 200,
+    "result": {
+      "data": {
+        "applicability": "same-scope",
+        "explanation": {
+          "en": "The revised notice updates the submission deadline for the 2026-27 academic year scholarship renewal.",
+          "hi": "संशोधित सूचना शैक्षणिक वर्ष 2026-27 के छात्रवृत्ति नवीनीकरण के लिए जमा करने की समय सीमा को अपडेट करती है।"
+        },
+        "changes": [
+          {
+            "id": "submission-deadline",
+            "type": "changed",
+            "title": {
+              "en": "Submission deadline",
+              "hi": "जमा करने की समय सीमा"
+            },
+            "explanation": {
+              "en": "The submission deadline for the renewal application has been changed from 15 January 2027 to 22 January 2027.",
+              "hi": "नवीनीकरण आवेदन जमा करने की समय सीमा 15 जनवरी 2027 से बदलकर 22 जनवरी 2027 कर दी गई है।"
+            },
+            "before": [
+              {
+                "passageId": "04213da8-b640-4f47-a067-f712c7f988b5-p2",
+                "quote": "Submit the renewal form and required documents by 15 January 2027"
+              }
+            ],
+            "after": [
+              {
+                "passageId": "a6efca1b-2d6e-49df-9e30-e8f5a7ea8c07-p1",
+                "quote": "The revised submission deadline is 22 January 2027."
+              }
+            ],
+            "requiresClarification": false
+          }
+        ]
+      },
+      "provenance": {
+        "mode": "live",
+        "model": "gemini-3.1-flash-lite",
+        "analysedAt": "2026-12-12T21:10:29.617Z",
+        "repairAttempt": 0
+      }
+    }
+  },
+  "rebuild": {
+    "status": 422,
+    "result": {
+      "failureCategory": "citation",
+      "error": "The AI result could not be verified against the source after one repair attempt. Your workspace is preserved. Please retry or ask the scholarship office; no unsupported result was accepted."
+    }
+  }
+}

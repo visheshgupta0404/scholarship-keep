@@ -1,3 +1,4 @@
+import { useUI } from "../ui-language";
 import { useRetryCooldown } from "../useRetryCooldown";
 import { ScopePanel } from "./ScopePanel";
 import { PageRecovery } from "./PageRecovery";
@@ -50,6 +51,7 @@ export function ComparisonPanel({
   onError: (message: string) => void;
   onRebuild: (documents: SourceDocument[], previews: LocalFile[]) => boolean;
 }) {
+  const ui = useUI();
   const retrySeconds = useRetryCooldown();
   const [documents, setDocuments] = useState<SourceDocument[]>([]);
   const [previews, setPreviews] = useState<LocalFile[]>([]);
@@ -89,7 +91,7 @@ export function ComparisonPanel({
     const current = version.current;
     const request = new AbortController();
     controller.current = request;
-    setBusy("Reading revised documents…");
+    setBusy(ui("Reading revised documents…"));
     onError("");
     try {
       const r = await readFiles(
@@ -161,7 +163,7 @@ export function ComparisonPanel({
     setImpactReviewed(false);
     setResult(null);
     onError("");
-    setBusy("Checking scope, changes and conflicting instructions…");
+    setBusy(ui("Checking scope, changes and conflicting instructions…"));
     try {
       checkOCRReviewed(documents);
       const result = await compare(original, documents, request.signal);
@@ -179,18 +181,19 @@ export function ComparisonPanel({
     <section className="panel comparison-panel">
       <span className="eyebrow">
         <GitCompareArrows size={16} />
-        WHEN INSTRUCTIONS CHANGE
+        {ui("WHEN INSTRUCTIONS CHANGE")}
       </span>
-      <h2>What changed in the new notice?</h2>
+      <h2>{ui("What changed in the new notice?")}</h2>
       <p className="muted">
-        Compare against your original documents. A newer upload does not
-        automatically replace an earlier rule.
+        {ui(
+          "Compare against your original documents. A newer upload does not automatically replace an earlier rule.",
+        )}
       </p>
       <input
         ref={input}
         className="visually-hidden"
         type="file"
-        aria-label="Upload revised notice"
+        aria-label={ui("Upload revised notice")}
         accept="application/pdf,image/png,image/jpeg"
         multiple
         onChange={(e) => {
@@ -204,7 +207,7 @@ export function ComparisonPanel({
           onClick={() => input.current?.click()}
         >
           <Upload size={16} />
-          Upload revised notice
+          {ui("Upload revised notice")}
         </button>
         {example ? (
           <button
@@ -212,7 +215,7 @@ export function ComparisonPanel({
             disabled={!!busy}
             onClick={demonstration}
           >
-            Explore the prewritten update
+            {ui("Explore the prewritten update")}
             <ArrowRight size={15} />
           </button>
         ) : null}
@@ -221,13 +224,13 @@ export function ComparisonPanel({
           download
           className="text-button"
         >
-          Download fictional update
+          {ui("Download fictional update")}
         </a>
       </div>
       {busy ? <p role="status">{busy}</p> : null}
       {documents.length ? (
         <>
-          <ScopePanel documents={all} onSource={setSource} />
+          <ScopePanel lang={lang} documents={all} onSource={setSource} />
           <div className="review-document">
             {documents.map((d, di) => (
               <div key={d.id}>
@@ -236,12 +239,14 @@ export function ComparisonPanel({
                 </div>
                 {d.pages.map((p, pi) => (
                   <details key={p.id}>
-                    <summary>Review new notice · page {p.page}</summary>
+                    <summary>
+                      {ui("Review new notice · page")} {p.page}
+                    </summary>
                     <label
                       className="visually-hidden"
                       htmlFor={`update-${p.id}`}
                     >
-                      Revised notice text page {p.page}
+                      {ui("Revised notice text page")} {p.page}
                     </label>
                     <PageRecovery
                       page={p}
@@ -293,16 +298,16 @@ export function ComparisonPanel({
               checked={consent}
               onChange={(e) => setConsent(e.target.checked)}
             />
-            I reviewed the new text. It is public or fictional, with no personal
-            or confidential information. Reviewed text is sent to the same AI
-            provider.
+            {ui(
+              "I reviewed the new text. It is public or fictional, with no personal or confidential information. Reviewed text is sent to the same AI provider.",
+            )}
           </label>
           <button
             className="button primary"
             disabled={!consent || !!busy || retrySeconds > 0}
             onClick={() => void run()}
           >
-            Compare with live AI
+            {ui("Compare with live AI")}
             <ArrowRight size={16} />
           </button>
         </>
@@ -314,19 +319,19 @@ export function ComparisonPanel({
           >
             {prewritten
               ? "Author-written example · not live AI"
-              : `Live comparison · ${result.applicability}`}
+              : `${ui("Live comparison")} · ${ui(result.applicability)}`}
           </span>
           <p>{result.explanation[lang]}</p>
           {result.changes.map((c) => (
             <article className="change-card" key={c.id}>
               <div className="section-heading">
                 <h3>{c.title[lang]}</h3>
-                <span className="pill amber">{c.type}</span>
+                <span className="pill amber">{ui(c.type)}</span>
               </div>
               <p>{c.explanation[lang]}</p>
               <div className="before-after">
                 <div>
-                  <strong>Original evidence</strong>
+                  <strong>{ui("Original evidence")}</strong>
                   {c.before.map((r, i) => (
                     <blockquote key={i}>{r.quote}</blockquote>
                   ))}
@@ -337,7 +342,7 @@ export function ComparisonPanel({
                   />
                 </div>
                 <div>
-                  <strong>New evidence</strong>
+                  <strong>{ui("New evidence")}</strong>
                   {c.after.map((r, i) => (
                     <blockquote key={i}>{r.quote}</blockquote>
                   ))}
@@ -347,8 +352,9 @@ export function ComparisonPanel({
               {c.requiresClarification ? (
                 <p className="clarification-note">
                   <AlertTriangle size={15} />
-                  Confirm with the scholarship office before relying on this
-                  change.
+                  {ui(
+                    "Confirm with the scholarship office before relying on this change.",
+                  )}
                 </p>
               ) : null}
             </article>
@@ -360,28 +366,34 @@ export function ComparisonPanel({
                 : "मेरी कार्यसूची में क्या बदला?"}
             </h3>
             <p className="small muted">
-              Matches use quoted source overlap, not task titles. No linked
-              change does not prove a task is unchanged. New clauses without an
-              old task still need review below.
+              {ui(
+                "Matches use quoted source overlap, not task titles. No linked change does not prove a task is unchanged. New clauses without an old task still need review below.",
+              )}
             </p>
             {checklistImpact(analysis, result, statuses).map((row) => (
               <article className="change-card" key={row.task.id}>
                 <strong>{row.task.title[lang]}</strong>
                 <p>
-                  Previous status: {row.previousStatus} ·{" "}
+                  {ui("Previous status:")} {ui(row.previousStatus)} ·{" "}
                   {row.reviewAgain
-                    ? "Review again"
-                    : "No linked change found — check source"}
-                  {row.uncertain ? " · applicability needs clarification" : ""}
+                    ? ui("Review again")
+                    : ui("No linked change found — check source")}
+                  {row.uncertain
+                    ? ui(" · applicability needs clarification")
+                    : ""}
                 </p>
                 {row.changes.map((change) => (
                   <div key={change.id}>
                     <p>{change.explanation[lang]}</p>
                     {change.before.map((c, i) => (
-                      <blockquote key={`b${i}`}>Before: {c.quote}</blockquote>
+                      <blockquote key={`b${i}`}>
+                        {ui("Before:")} {c.quote}
+                      </blockquote>
                     ))}
                     {change.after.map((c, i) => (
-                      <blockquote key={`a${i}`}>After: {c.quote}</blockquote>
+                      <blockquote key={`a${i}`}>
+                        {ui("After:")} {c.quote}
+                      </blockquote>
                     ))}
                   </div>
                 ))}
@@ -393,13 +405,15 @@ export function ComparisonPanel({
                 checked={impactReviewed}
                 onChange={(e) => setImpactReviewed(e.target.checked)}
               />
-              I reviewed checklist impact. Rebuilding resets completion; an
-              earlier checklist stays as session history only.
+              {ui(
+                "I reviewed checklist impact. A successful rebuild resets completion. Until then I can return to the earlier plan, whose instructions may be superseded.",
+              )}
             </label>
           </section>
           <p className="small muted">
-            The original plan and its calendar dates have not been overwritten.
-            Confirm applicability before using a revised deadline.
+            {ui(
+              "The original plan and its calendar dates have not been overwritten. Confirm applicability before using a revised deadline.",
+            )}
           </p>
           {result.applicability === "same-scope" &&
           !result.changes.some((c) => c.requiresClarification) ? (
@@ -410,12 +424,14 @@ export function ComparisonPanel({
                 if (onRebuild(documents, previews)) previewRef.current = [];
               }}
             >
-              Review documents and rebuild plan <ArrowRight size={16} />
+              {ui("Review documents and rebuild plan")}
+              <ArrowRight size={16} />
             </button>
           ) : (
             <p className="clarification-note">
-              Resolve applicability or conflicting instructions with the
-              scholarship office before rebuilding.
+              {ui(
+                "Resolve applicability or conflicting instructions with the scholarship office before rebuilding.",
+              )}
             </p>
           )}
         </div>

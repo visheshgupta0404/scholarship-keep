@@ -1,3 +1,4 @@
+import { useUI } from "../ui-language";
 import { useEffect, useRef } from "react";
 import { X, FileText, Check } from "lucide-react";
 import type { Citation, SourceDocument } from "../../shared/schema";
@@ -14,6 +15,7 @@ export function SourceDrawer({
   previews: LocalFile[];
   onClose: () => void;
 }) {
+  const ui = useUI();
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
@@ -38,11 +40,12 @@ export function SourceDrawer({
     >
       <div className="drawer-head">
         <span className="eyebrow">
-          <FileText size={15} /> SOURCE EVIDENCE
+          <FileText size={15} />
+          {ui("SOURCE EVIDENCE")}
         </span>
         <button
           className="icon-button"
-          aria-label="Close source"
+          aria-label={ui("Close source")}
           onClick={onClose}
         >
           <X size={20} />
@@ -50,18 +53,20 @@ export function SourceDrawer({
       </div>
       <h2 id="source-title">{doc?.name ?? "Source document"}</h2>
       <p className="muted">
-        Page {page?.page} ·{" "}
+        {ui("Page")} {page?.page} ·{" "}
         {page?.method === "ocr"
-          ? "OCR transcript — check the original image"
-          : "Text excerpt"}
+          ? ui("OCR transcript — check the original image")
+          : ui("Text excerpt")}
       </p>
       <div className="source-match">
-        <Check size={15} /> Quotation matched to supplied text
+        <Check size={15} />
+        {ui("Quotation matched to supplied text")}
       </div>
       <blockquote>{citation.quote}</blockquote>
       <p className="small muted">
-        A matching quotation does not guarantee the interpretation is correct.
-        Check the context below.
+        {ui(
+          "A matching quotation does not guarantee the interpretation is correct. Check the context below.",
+        )}
       </p>
       {preview ? (
         preview.type === "application/pdf" ? (
@@ -75,11 +80,11 @@ export function SourceDrawer({
         )
       ) : null}
       <details open={!preview}>
-        <summary>Read the full page text</summary>
+        <summary>{ui("Read the full page text")}</summary>
         <pre className="page-text">{page?.text}</pre>
       </details>
       <button className="button secondary full" onClick={onClose}>
-        Back to my plan
+        {ui("Back to my plan")}
       </button>
     </dialog>
   );

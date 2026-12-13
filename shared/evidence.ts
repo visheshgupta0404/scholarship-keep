@@ -80,9 +80,14 @@ export function checkNumbers(text: string, citations: Citation[]) {
     .map((c) => asciiDigits(c.quote).toLowerCase())
     .join(" ");
   const numbers = new Set(numericTokens(source));
-  if (numericTokens(text).some((n) => !numbers.has(n)))
+  const unsupported = [
+    ...new Set(numericTokens(text).filter((n) => !numbers.has(n))),
+  ];
+  if (unsupported.length)
     throw new Error(
-      "A numerical claim was not supported by its own quoted evidence. Please retry.",
+      "A numerical claim was not supported by its own quoted evidence. Unsupported numeric tokens: " +
+        unsupported.join(", ") +
+        ". Use the literal source value or remove the unsupported assertion.",
     );
   const claim = asciiDigits(text).toLowerCase();
   const dates = citations.flatMap((c) => dateMentions(c.quote));

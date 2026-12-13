@@ -46,8 +46,15 @@ test("simple reading keeps exceptions and warnings; speech stops on language cha
     "CGPA AND attendance are both required",
   );
   await expect(page.locator(".simple-step .attention-card")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Read this step aloud", exact: true })
+    .click();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-spoken-text",
+    /7\.5/,
+  );
   await page.getByRole("button", { name: "Next step", exact: true }).click();
-  await expect(page.locator(".simple-step")).toContainText("2 / 5");
+  await expect(page.locator(".simple-step")).toContainText("2 / 6");
   await page.getByRole("button", { name: "हिन्दी", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute(
     "data-speech-cancelled",

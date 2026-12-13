@@ -40,6 +40,7 @@ export async function reviewAnswer(
       en: "The extra source check could not support every part of the answer. Check the quoted source or ask the scholarship office before acting.",
       hi: "अतिरिक्त स्रोत जाँच उत्तर के हर भाग की पुष्टि नहीं कर सकी। निर्णय से पहले उद्धृत स्रोत देखें या छात्रवृत्ति कार्यालय से पूछें।",
     },
+    documentInstructions: answer.documentInstructions,
     citations: answer.citations,
     conditions: null,
     unknowns: [],

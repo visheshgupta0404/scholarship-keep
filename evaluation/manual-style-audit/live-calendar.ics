@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Scholarship Keep//Renewal Plan//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ca6e38964e8a7f94@scholarshipkeep.local
+DTSTAMP:20261212T202423Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Submit required documents
+DESCRIPTION:Upload the transcript and attendance certificate to the schol
+ arship portal.\nDeadline: 15 January 2027. All-day reminder\; no cutoff t
+ ime is inferred.\nudaya-renewal-policy.pdf\, page 1: Attach the preceding
+  year's transcript AND an attendance certificate signed by the department
+ .\nudaya-renewal-policy.pdf\, page 2: Submit the renewal form and require
+ d documents by 15 January 2027 through the institution's scholarship port
+ al.\nBased on the current analysed document set\; separately compared not
+ ices apply only after a reviewed rebuild.
+END:VEVENT
+END:VCALENDAR

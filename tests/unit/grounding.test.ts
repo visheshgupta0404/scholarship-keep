@@ -20,7 +20,7 @@ describe("source-grounded analysis", () => {
       analysisSchema.parse(sampleAnalysis),
       sampleDocuments,
     );
-    expect(a.requirements).toHaveLength(5);
+    expect(a.requirements).toHaveLength(6);
     expect(a.summary[0].text.hi.length).toBeGreaterThan(10);
   });
   it("rejects fabricated evidence", () =>
@@ -59,9 +59,11 @@ describe("source-grounded analysis", () => {
   });
   it("disables invented calendar dates", () => {
     const a = structuredClone(sampleAnalysis);
-    a.requirements[3].deadlineISO = "2027-01-22";
+    a.requirements.find((r) => r.id === "r-submit")!.deadlineISO = "2027-01-22";
     expect(
-      validateAnalysis(a, sampleDocuments).requirements[3].deadlineISO,
+      validateAnalysis(a, sampleDocuments).requirements.find(
+        (r) => r.id === "r-submit",
+      )!.deadlineISO,
     ).toBeNull();
   });
   it("keeps relative/ambiguous and impossible dates out of calendars", () => {
@@ -127,9 +129,13 @@ describe("source-grounded analysis", () => {
     ).toThrow());
   it("preserves AND and the explicit medical exception in the authored fixture", () => {
     expect(sampleAnalysis.requirements[0].condition?.en).toContain("AND");
-    expect(sampleAnalysis.requirements[1].condition?.en).toContain(
-      "not automatic",
-    );
-    expect(sampleAnalysis.requirements[3].consequence?.en).toContain("unless");
+    expect(
+      sampleAnalysis.requirements.find((r) => r.id === "r-medical")!.condition
+        ?.en,
+    ).toContain("not automatic");
+    expect(
+      sampleAnalysis.requirements.find((r) => r.id === "r-submit")!.consequence
+        ?.en,
+    ).toContain("unless");
   });
 });

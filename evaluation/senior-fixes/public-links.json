@@ -1,0 +1,106 @@
+{
+  "checkedAt": "2026-12-13T11:37:13.023Z",
+  "base": "https://scholarship-keep.visheshg990.workers.dev",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "type": "text/html",
+      "passed": true
+    },
+    {
+      "path": "/api/health",
+      "status": 200,
+      "type": "application/json",
+      "passed": true
+    },
+    {
+      "path": "/samples/udaya-renewal-policy.pdf",
+      "status": 200,
+      "type": "application/pdf",
+      "passed": true
+    },
+    {
+      "path": "/samples/udaya-revised-notice.pdf",
+      "status": 200,
+      "type": "application/pdf",
+      "passed": true
+    },
+    {
+      "path": "/samples/printed-notice.png",
+      "status": 200,
+      "type": "image/png",
+      "passed": true
+    },
+    {
+      "path": "/assets/api-BPjx3YOe.js",
+      "status": 200,
+      "type": "text/javascript",
+      "passed": true
+    },
+    {
+      "path": "/assets/ComparisonPanel-PUKuKg1L.js",
+      "status": 200,
+      "type": "text/javascript",
+      "passed": true
+    },
+    {
+      "path": "/assets/documents-CkE2cObU.js",
+      "status": 200,
+      "type": "text/javascript",
+      "passed": true
+    },
+    {
+      "path": "/assets/index-ednzZup3.css",
+      "status": 200,
+      "type": "text/css",
+      "passed": true
+    },
+    {
+      "path": "/assets/index-qnigebwI.js",
+      "status": 200,
+      "type": "text/javascript",
+      "passed": true
+    },
+    {
+      "path": "/assets/pdf-DipdKTYB.js",
+      "status": 200,
+      "type": "text/javascript",
+      "passed": true
+    },
+    {
+      "path": "/assets/pdf.worker.min-CIqJB0yW.mjs",
+      "status": 200,
+      "type": "text/javascript",
+      "passed": true
+    },
+    {
+      "path": "/assets/sample-3GliQ-jY.js",
+      "status": 200,
+      "type": "text/javascript",
+      "passed": true
+    },
+    {
+      "path": "/assets/schema-D22Vwtqy.js",
+      "status": 200,
+      "type": "text/javascript",
+      "passed": true
+    },
+    {
+      "path": "/assets/src-DLDz--pE.js",
+      "status": 200,
+      "type": "text/javascript",
+      "passed": true
+    },
+    {
+      "url": "https://github.com/visheshgupta0404/scholarship-keep",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "url": "https://aistudio.google.com/docs/terms#data-use-unpaid",
+      "status": 200,
+      "passed": true
+    }
+  ]
+}

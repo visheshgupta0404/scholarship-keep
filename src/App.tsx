@@ -1,3 +1,4 @@
+import { UILanguage, translateUI } from "./ui-language";
 import { useRetryCooldown } from "./useRetryCooldown";
 import { QuotedEvidence } from "./components/QuotedEvidence";
 import { ScopePanel } from "./components/ScopePanel";
@@ -124,10 +125,16 @@ const nav = [
 
 export default function App() {
   const retrySeconds = useRetryCooldown();
+  const t = (en: string, hi: string) => (lang === "en" ? en : hi);
+  const [rollback, setRollback] = useState<{
+    workspace: Workspace;
+    previews: LocalFile[];
+  } | null>(null);
   const [previousChecklist, setPreviousChecklist] =
     useState<PreviousChecklist | null>(null);
   const [state, dispatch] = useReducer(reducer, empty);
   const [lang, setLang] = useState<Language>("en");
+  const ui = (text: string) => translateUI(lang, text);
   const [tab, setTab] = useState<Tab>("overview");
   const [simple, setSimple] = useState(false);
   const [sourceLabels, setSourceLabels] = useState<
@@ -219,6 +226,7 @@ export default function App() {
       if (version !== workVersion.current) return;
       resetPreviews();
       setPreviousChecklist(null);
+      setRollback(null);
       patch({
         documents: structuredClone(sampleDocuments),
         analysis: validateAnalysis(
@@ -234,7 +242,9 @@ export default function App() {
       cache.current.clear();
       setError("");
       setNotice(
-        "Fictional example loaded. This plan is prewritten, not live AI output.",
+        ui(
+          "Fictional example loaded. This plan is prewritten, not live AI output.",
+        ),
       );
     } catch {
       if (version === workVersion.current)
@@ -248,7 +258,7 @@ export default function App() {
     controller.current = request;
     setError("");
     setNotice("");
-    setBusy("Reading documents…");
+    setBusy(ui("Reading documents…"));
     try {
       const { readFiles } = await import("./documents");
       request.signal.throwIfAborted();
@@ -276,6 +286,7 @@ export default function App() {
       cache.current.clear();
       setConsent(false);
       setPreviousChecklist(null);
+      setRollback(null);
       setTab("documents");
     } catch (e) {
       if (version === workVersion.current)
@@ -294,7 +305,7 @@ export default function App() {
     invalidateWork();
     const version = workVersion.current;
     setError("");
-    setBusy("Reading conditions and checking source evidence…");
+    setBusy(ui("Reading conditions and checking source evidence…"));
     controller.current = new AbortController();
     try {
       checkDocuments(docs);
@@ -317,6 +328,7 @@ export default function App() {
       setTab("overview");
       setAnswers([]);
       cache.current.clear();
+      setRollback(null);
       setHealth(true);
     } catch (e) {
       if (version === workVersion.current)
@@ -338,7 +350,7 @@ export default function App() {
     }
     invalidateWork();
     const version = workVersion.current;
-    setBusy("Checking your question against the source…");
+    setBusy(ui("Checking your question against the source…"));
     controller.current = new AbortController();
     try {
       const api = await import("./api");
@@ -377,6 +389,7 @@ export default function App() {
         : null;
       resetPreviews();
       setPreviousChecklist(null);
+      setRollback(null);
       patch({
         ...saved,
         documents,
@@ -390,7 +403,7 @@ export default function App() {
       setRemember(true);
       setTab(analysis ? "overview" : "documents");
       setNotice(
-        "Text and plan restored. Original file previews are not saved.",
+        ui("Text and plan restored. Original file previews are not saved."),
       );
     } catch {
       if (version === workVersion.current)
@@ -402,7 +415,7 @@ export default function App() {
   async function clear() {
     if (
       !window.confirm(
-        "Clear this workspace and all saved app data on this device?",
+        ui("Clear this workspace and all saved app data on this device?"),
       )
     )
       return;
@@ -412,6 +425,7 @@ export default function App() {
       setRemember(false);
       resetPreviews();
       setPreviousChecklist(null);
+      setRollback(null);
       dispatch({ type: "clear" });
       setAnswers([]);
       setSource(null);
@@ -424,7 +438,9 @@ export default function App() {
       await clearLocal();
       if (version === workVersion.current)
         setNotice(
-          "Workspace cleared. This does not delete AI-provider processing records.",
+          ui(
+            "Workspace cleared. This does not delete AI-provider processing records.",
+          ),
         );
     } catch {
       if (version === workVersion.current)
@@ -445,9 +461,9 @@ export default function App() {
     <Evidence refs={citations} documents={docs} onOpen={setSource} />
   );
   return (
-    <>
+    <UILanguage value={lang}>
       <a className="skip-link" href="#main">
-        Skip to workspace
+        {ui("Skip to workspace")}
       </a>
       <header className="topbar">
         <a className="brand" href="#main">
@@ -462,7 +478,7 @@ export default function App() {
         <div className="header-right">
           <span className="privacy-chip">
             <LockKeyhole size={13} />
-            No sign-up. Your workspace.
+            {ui("No sign-up. Your workspace.")}
           </span>
           <div className="language-control" aria-label="Explanation language">
             <Languages size={15} />
@@ -481,9 +497,9 @@ export default function App() {
       {error ? (
         <div className="alert error" role="alert">
           <AlertTriangle size={18} />
-          <span>{error}</span>
+          <span>{ui(error)}</span>
           <button
-            aria-label="Dismiss error"
+            aria-label={ui("Dismiss error")}
             className="icon-button"
             onClick={() => setError("")}
           >
@@ -494,9 +510,9 @@ export default function App() {
       {notice ? (
         <div className="alert notice" role="status">
           <CheckCircle2 size={17} />
-          <span>{notice}</span>
+          <span>{ui(notice)}</span>
           <button
-            aria-label="Dismiss notification"
+            aria-label={ui("Dismiss notification")}
             className="icon-button"
             onClick={() => setNotice("")}
           >
@@ -507,13 +523,13 @@ export default function App() {
       {busy ? (
         <div className="busy-banner" role="status">
           <LoaderCircle size={18} className="spin" />
-          {busy}
+          {ui(busy)}
         </div>
       ) : null}
       <input
         ref={uploadRef}
         className="visually-hidden"
-        aria-label="Upload scholarship documents"
+        aria-label={ui("Upload scholarship documents")}
         type="file"
         multiple
         accept="application/pdf,image/png,image/jpeg"
@@ -548,7 +564,7 @@ export default function App() {
                 onClick={() => uploadRef.current?.click()}
               >
                 <Upload size={18} />
-                Analyse documents
+                {ui("Analyse documents")}
                 <ArrowRight size={17} />
               </button>
               <button
@@ -556,7 +572,7 @@ export default function App() {
                 disabled={!!busy}
                 onClick={sample}
               >
-                Explore the fictional sample
+                {ui("Explore the fictional sample")}
                 <ArrowUpRight size={16} />
               </button>
             </div>
@@ -566,15 +582,16 @@ export default function App() {
             {canRestore ? (
               <button className="text-button" onClick={() => void restore()}>
                 <RotateCcw size={15} />
-                Restore saved workspace
+                {ui("Restore saved workspace")}
               </button>
             ) : null}
             <div className="privacy-note">
               <ShieldCheck size={21} />
               <p>
-                <strong>Public or fictional documents only.</strong> Review the
-                text before analysis. Do not include personal letters, IDs, bank
-                details or confidential information.
+                <strong>{ui("Public or fictional documents only.")}</strong>
+                {ui(
+                  "Review the text before analysis. Do not include personal letters, IDs, bank details or confidential information.",
+                )}
               </p>
             </div>
           </div>
@@ -613,7 +630,7 @@ export default function App() {
             </div>
             <div className="preview-footer">
               <span>समझें, अपनी भाषा में</span>
-              <span>Original files stay in your browser</span>
+              <span>{ui("Original files stay in your browser")}</span>
             </div>
           </div>
           <div className="start-bottom">
@@ -646,13 +663,14 @@ export default function App() {
         <div className="app-shell">
           <aside className="sidebar">
             <div className="workspace-label">
-              <span className="eyebrow">YOUR WORKSPACE</span>
-              <strong>Renewal, organised.</strong>
+              <span className="eyebrow">{ui("YOUR WORKSPACE")}</span>
+              <strong>{ui("Renewal, organised.")}</strong>
             </div>
-            <nav aria-label="Workspace navigation">
+            <nav aria-label={ui("Workspace navigation")}>
               {nav.map(({ id, icon: Icon }) => (
                 <button
                   key={id}
+                  aria-label={labels[lang][id]}
                   className={`nav-item ${tab === id ? "active" : ""}`}
                   aria-current={tab === id ? "page" : undefined}
                   onClick={() => setTab(id)}
@@ -668,7 +686,7 @@ export default function App() {
               ))}
             </nav>
             <div className="sidebar-docs">
-              <span className="eyebrow">SOURCE DOCUMENTS</span>
+              <span className="eyebrow">{ui("SOURCE DOCUMENTS")}</span>
               {docs.map((d) => (
                 <button
                   key={d.id}
@@ -690,10 +708,19 @@ export default function App() {
                 onClick={() => uploadRef.current?.click()}
               >
                 <Plus size={15} />
-                Replace document set
+                {ui("Replace document set")}
               </button>
             </div>
             <div className="sidebar-bottom">
+              <button className="clear-button" onClick={() => void clear()}>
+                <Trash2 size={15} />
+                {ui("Clear workspace")}
+              </button>
+            </div>
+          </aside>
+          <main id="main" className="workspace-main">
+            <details className="panel workspace-settings">
+              <summary>{t("Device settings", "इस उपकरण की सेटिंग")}</summary>
               <label className="remember-control">
                 <input
                   type="checkbox"
@@ -710,32 +737,30 @@ export default function App() {
                     }
                   }}
                 />
-                Save text and plan on this device
+                {ui("Save text and plan on this device")}
               </label>
               <p className="small muted">
-                Off by default. Original files are not saved.
+                {ui("Off by default. Original files are not saved.")}
               </p>
-              <button className="clear-button" onClick={() => void clear()}>
-                <Trash2 size={15} />
-                Clear workspace
-              </button>
-            </div>
-          </aside>
-          <main id="main" className="workspace-main">
+            </details>
             {retrySeconds > 0 ? (
               <p className="alert" role="status">
-                AI retry available in {retrySeconds}s. Your drafts, source text
-                and checklist remain available.
+                {t(
+                  `AI retry available in ${retrySeconds}s. Your drafts, source text and checklist remain available.`,
+                  `${retrySeconds} सेकंड बाद फिर AI अनुरोध कर सकते हैं। मसौदा, पाठ और कार्यसूची उपलब्ध हैं।`,
+                )}
               </p>
             ) : null}
             <div className="breadcrumb">
-              My workspace
+              {ui("My workspace")}
               <ChevronRight size={13} />
               {labels[lang][tab]}
             </div>
             <div className="page-heading">
               <div>
-                <span className="eyebrow">YOUR NEXT CHAPTER, MADE CLEAR</span>
+                <span className="eyebrow">
+                  {ui("YOUR NEXT CHAPTER, MADE CLEAR")}
+                </span>
                 <h1>
                   {tab === "overview"
                     ? lang === "en"
@@ -746,29 +771,30 @@ export default function App() {
                 <p className="muted">
                   {a
                     ? a.title[lang]
-                    : "Review your documents before building a plan."}
+                    : ui("Review your documents before building a plan.")}
                 </p>
               </div>
               <span
                 className={`pill ${state.mode === "example" ? "amber" : "neutral"}`}
               >
                 {state.mode === "example"
-                  ? "Fictional example · prewritten"
+                  ? ui("Fictional example · prewritten")
                   : state.mode === "live"
-                    ? "Live AI analysis"
-                    : "Awaiting analysis"}
+                    ? ui("Live AI analysis")
+                    : ui("Awaiting analysis")}
               </span>
             </div>
             {state.mode === "example" ? (
               <div className="example-banner">
                 <Sparkles size={17} />
                 <p>
-                  <strong>Author-written demonstration.</strong> Upload a
-                  document and run analysis to test live AI. This example is not
-                  a model result.
+                  <strong>{ui("Author-written demonstration.")}</strong>{" "}
+                  {ui(
+                    "Upload a document and run analysis to test live AI. This example is not a model result.",
+                  )}
                 </p>
                 <a href="/samples/udaya-renewal-policy.pdf" download>
-                  Download sample
+                  {ui("Download sample")}
                   <ArrowUpRight size={14} />
                 </a>
               </div>
@@ -776,14 +802,15 @@ export default function App() {
             {tab === "documents" ? (
               <section className="panel">
                 <div className="section-heading">
-                  <h2>Check what was read.</h2>
+                  <h2>{ui("Check what was read.")}</h2>
                   <span className="pill neutral">
                     {docs.reduce((n, d) => n + d.pages.length, 0)} pages
                   </span>
                 </div>
                 <p className="muted">
-                  Check numbers, dates and exceptions, especially on scanned
-                  pages. Editing the text invalidates the old plan.
+                  {ui(
+                    "Check numbers, dates and exceptions, especially on scanned pages. Editing the text invalidates the old plan.",
+                  )}
                 </p>
                 {docs.map((d, di) => (
                   <div className="review-document" key={d.id}>
@@ -791,7 +818,7 @@ export default function App() {
                       <FileText size={18} />
                       <strong>{d.name}</strong>
                       <label>
-                        Role
+                        {ui("Role")}
                         <select
                           value={d.role}
                           onChange={(e) => {
@@ -802,27 +829,33 @@ export default function App() {
                             patch({ documents, analysis: null, mode: null });
                           }}
                         >
-                          <option value="policy">Policy</option>
-                          <option value="award">Award conditions</option>
-                          <option value="notice">Renewal notice</option>
-                          <option value="update">Revised notice</option>
+                          <option value="policy">{ui("Policy")}</option>
+                          <option value="award">
+                            {ui("Award conditions")}
+                          </option>
+                          <option value="notice">{ui("Renewal notice")}</option>
+                          <option value="update">{ui("Revised notice")}</option>
                         </select>
                       </label>
                     </div>
                     {d.pages.map((p, pi) => (
                       <details key={p.id} open={di === 0 && pi === 0}>
                         <summary>
-                          Page {p.page}
+                          {t("Page", "पृष्ठ")} {p.page}
                           <span className="pill neutral">
                             {p.method === "ocr"
-                              ? "OCR · review required"
+                              ? ui("OCR · review required")
                               : p.method === "sample"
-                                ? "Fictional sample"
-                                : "Text PDF"}
+                                ? ui("Fictional sample")
+                                : ui("Text PDF")}
                           </span>
                         </summary>
                         <label className="visually-hidden" htmlFor={p.id}>
-                          Extracted text for page {p.page}
+                          {t(
+                            "Extracted text for page",
+                            "पृष्ठ का निकाला गया पाठ",
+                          )}{" "}
+                          {p.page}
                         </label>
                         <PageRecovery
                           page={p}
@@ -875,19 +908,20 @@ export default function App() {
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
                     />
-                    I reviewed the text. It is public or fictional and contains
-                    no personal, sensitive or confidential information.
+                    {ui(
+                      "I reviewed the text. It is public or fictional and contains no personal, sensitive or confidential information.",
+                    )}
                   </label>
                   <p className="small muted">
-                    Reviewed text is sent to Google’s unpaid Gemini API and may
-                    be used to improve products. Original files stay in this
-                    browser.{" "}
+                    {ui(
+                      "Reviewed text is sent to Google’s unpaid Gemini API and may be used to improve products. Original files stay in this browser.",
+                    )}{" "}
                     <a
                       href="https://aistudio.google.com/docs/terms#data-use-unpaid"
                       target="_blank"
                       rel="noreferrer"
                     >
-                      Provider terms
+                      {ui("Provider terms")}
                     </a>
                   </p>
                 </div>
@@ -898,12 +932,12 @@ export default function App() {
                     onClick={() => void build()}
                   >
                     <Sparkles size={17} />
-                    Build my renewal plan
+                    {ui("Build my renewal plan")}
                     <ArrowRight size={17} />
                   </button>
                   {health === false ? (
                     <span className="small muted">
-                      Live analysis is not configured yet.
+                      {ui("Live analysis is not configured yet.")}
                     </span>
                   ) : null}
                 </div>
@@ -935,7 +969,7 @@ export default function App() {
                     }, 0);
                   }}
                 >
-                  Review source clauses
+                  {ui("Review source clauses")}
                 </button>
               </aside>
             ) : null}
@@ -964,7 +998,9 @@ export default function App() {
                       <section className="panel">
                         <div className="section-heading">
                           <div>
-                            <span className="eyebrow">THE IMPORTANT PART</span>
+                            <span className="eyebrow">
+                              {ui("THE IMPORTANT PART")}
+                            </span>
                             <h2>
                               {lang === "en"
                                 ? "What this means for you"
@@ -983,7 +1019,7 @@ export default function App() {
                           className="text-button"
                           onClick={() => setTab("requirements")}
                         >
-                          Explore every requirement
+                          {ui("Explore every requirement")}
                           <ArrowRight size={15} />
                         </button>
                       </section>
@@ -996,7 +1032,7 @@ export default function App() {
                             className="text-button"
                             onClick={() => setTab("checklist")}
                           >
-                            View checklist
+                            {ui("View checklist")}
                             <ArrowUpRight size={14} />
                           </button>
                         </div>
@@ -1028,7 +1064,7 @@ export default function App() {
                     </div>
                     <aside className="right-column">
                       <section className="progress-card">
-                        <span className="eyebrow">YOUR PROGRESS</span>
+                        <span className="eyebrow">{ui("YOUR PROGRESS")}</span>
                         <div className="progress-number">
                           {completed}
                           <span> / {total}</span>
@@ -1042,14 +1078,15 @@ export default function App() {
                           />
                         </div>
                         <p className="small">
-                          This tracks your actions. It is not a renewal
-                          decision.
+                          {ui(
+                            "This tracks your actions. It is not a renewal decision.",
+                          )}
                         </p>
                       </section>
                       <section className="attention-card">
                         <span className="eyebrow">
                           <AlertTriangle size={15} />
-                          WORTH CHECKING
+                          {ui("WORTH CHECKING")}
                         </span>
                         {a.concerns.slice(0, 2).map((c) => (
                           <div className="concern" key={c.id}>
@@ -1067,19 +1104,19 @@ export default function App() {
                           className="text-button"
                           onClick={() => setTab("requirements")}
                         >
-                          See all concerns
+                          {ui("See all concerns")}
                           <ArrowRight size={14} />
                         </button>
                       </section>
                       {a.missing.length ? (
                         <section className="panel compact">
-                          <h3>Still unclear?</h3>
+                          <h3>{ui("Still unclear?")}</h3>
                           <p className="small muted">{a.missing[0][lang]}</p>
                           <button
                             className="text-button"
                             onClick={() => setTab("questions")}
                           >
-                            Ask about the document
+                            {ui("Ask about the document")}
                             <ArrowRight size={14} />
                           </button>
                         </section>
@@ -1102,29 +1139,31 @@ export default function App() {
             {tab === "requirements" && a ? (
               <>
                 <p className="muted">
-                  Conditions stay separate from your completion status. Check
-                  source wording before acting.
+                  {ui(
+                    "Conditions stay separate from your completion status. Check source wording before acting.",
+                  )}
                 </p>
                 <div className="requirement-list">
                   {a.requirements.map((r, i) => (
                     <article className="panel requirement-card" key={r.id}>
                       <div className="section-heading">
                         <span className="eyebrow">
-                          REQUIREMENT {String(i + 1).padStart(2, "0")}
+                          {t("REQUIREMENT", "शर्त")}{" "}
+                          {String(i + 1).padStart(2, "0")}
                         </span>
                         <span
                           className={`pill ${r.needsClarification ? "amber" : "neutral"}`}
                         >
                           {r.needsClarification
-                            ? "Needs clarification"
-                            : r.obligation}
+                            ? ui("Needs clarification")
+                            : ui(r.obligation)}
                         </span>
                       </div>
                       <h2>{r.title[lang]}</h2>
                       <p>{r.explanation[lang]}</p>
                       {r.condition ? (
                         <div className="condition-box">
-                          <strong>Condition / exception</strong>
+                          <strong>{ui("Condition / exception")}</strong>
                           <p>{r.condition[lang]}</p>
                         </div>
                       ) : null}
@@ -1142,7 +1181,7 @@ export default function App() {
                           ["Stated consequence", r.consequence?.[lang]],
                         ].map(([label, value]) => (
                           <div key={label}>
-                            <span>{label}</span>
+                            <span>{ui(label!)}</span>
                             <p>
                               {value ??
                                 (lang === "en"
@@ -1157,7 +1196,7 @@ export default function App() {
                   ))}
                 </div>
                 <section className="panel">
-                  <h2>Terms worth checking</h2>
+                  <h2>{ui("Terms worth checking")}</h2>
                   {a.concerns.length ? (
                     a.concerns.map((c) => (
                       <div className="concern" key={c.id}>
@@ -1171,11 +1210,12 @@ export default function App() {
                     ))
                   ) : (
                     <p>
-                      No concern was identified. This is not a guarantee that
-                      every risk was found.
+                      {ui(
+                        "No concern was identified. This is not a guarantee that every risk was found.",
+                      )}
                     </p>
                   )}
-                  <h3>Not answered by these documents</h3>
+                  <h3>{ui("Not answered by these documents")}</h3>
                   <ul>
                     {a.missing.map((m, i) => (
                       <li key={i}>{m[lang]}</li>
@@ -1188,13 +1228,15 @@ export default function App() {
               <section className="panel">
                 <div className="section-heading">
                   <h2>
-                    {completed} of {total} marked complete
+                    {completed} {t("of", "/")} {total}{" "}
+                    {t("marked complete", "पूरे चिह्नित")}
                   </h2>
                   <ListChecks size={24} className="teal" />
                 </div>
                 <p className="muted">
-                  You control these statuses. Marking an action complete does
-                  not verify your evidence or approve renewal.
+                  {ui(
+                    "You control these statuses. Marking an action complete does not verify your evidence or approve renewal.",
+                  )}
                 </p>
                 {a.requirements.map((r) => (
                   <article
@@ -1215,12 +1257,43 @@ export default function App() {
                         }
                       />
                       <span className="visually-hidden">
-                        Mark complete: {r.title[lang]}
+                        {t("Mark complete:", "पूरा चिह्नित करें:")} {r.title[lang]}
                       </span>
                     </label>
                     <div>
                       <h3>{r.title[lang]}</h3>
+                      <span className="pill neutral">
+                        {r.origin === "source-review"
+                          ? t(
+                              "Unresolved source review",
+                              "अनसुलझे स्रोत की समीक्षा",
+                            )
+                          : r.obligation === "required"
+                            ? t("Required", "ज़रूरी")
+                            : r.obligation === "conditional"
+                              ? t("Only if this applies", "यदि लागू हो")
+                              : t("Optional suggestion", "वैकल्पिक सुझाव")}
+                      </span>
                       <p>{r.action[lang]}</p>
+                      <p>{r.explanation[lang]}</p>
+                      {r.condition ? (
+                        <p>
+                          <strong>{t("When:", "कब:")}</strong>{" "}
+                          {r.condition[lang]}
+                        </p>
+                      ) : null}
+                      {r.deadlineText ? (
+                        <p>
+                          <strong>{t("Deadline:", "अंतिम तिथि:")}</strong>{" "}
+                          {r.deadlineText}
+                        </p>
+                      ) : null}
+                      {r.consequence ? (
+                        <p>
+                          <strong>{t("If missed:", "नहीं करने पर:")}</strong>{" "}
+                          {r.consequence[lang]}
+                        </p>
+                      ) : null}
                       <ConditionLogic
                         requirement={r}
                         lang={lang}
@@ -1229,14 +1302,14 @@ export default function App() {
                       />
                       {r.evidence ? (
                         <p className="small muted">
-                          Evidence: {r.evidence[lang]}
+                          {t("Evidence:", "प्रमाण:")} {r.evidence[lang]}
                         </p>
                       ) : null}
                       {refs(r.citations)}
                     </div>
                     <label className="task-status">
                       <span className="visually-hidden">
-                        Status for {r.title[lang]}
+                        {t("Status for", "स्थिति:")} {r.title[lang]}
                       </span>
                       <select
                         value={state.statuses[r.id] ?? "todo"}
@@ -1249,9 +1322,9 @@ export default function App() {
                           })
                         }
                       >
-                        <option value="todo">Not started</option>
-                        <option value="doing">In progress</option>
-                        <option value="done">Marked complete</option>
+                        <option value="todo">{ui("Not started")}</option>
+                        <option value="doing">{ui("In progress")}</option>
+                        <option value="done">{ui("Marked complete")}</option>
                       </select>
                     </label>
                   </article>
@@ -1262,12 +1335,13 @@ export default function App() {
               <section className="panel questions-panel">
                 <span className="eyebrow">
                   <MessageCircle size={15} />
-                  YOUR DOCUMENTS, EXPLAINED
+                  {ui("YOUR DOCUMENTS, EXPLAINED")}
                 </span>
-                <h2>What would you like to clarify?</h2>
+                <h2>{ui("What would you like to clarify?")}</h2>
                 <p className="muted">
-                  Answers use only supplied documents. Missing or conflicting
-                  information stays uncertain.
+                  {ui(
+                    "Answers use only supplied documents. Missing or conflicting information stays uncertain.",
+                  )}
                 </p>
                 <label className="remember-control">
                   <input
@@ -1276,8 +1350,9 @@ export default function App() {
                     onChange={(e) => setVerifyAnswer(e.target.checked)}
                     disabled={!!busy}
                   />
-                  Extra source check for complex questions (one additional
-                  free-quota model call). A model review is not a guarantee.
+                  {ui(
+                    "Extra source check for complex questions (one additional free-quota model call). A model review is not a guarantee.",
+                  )}
                 </label>
                 <div className="suggested-questions">
                   {[
@@ -1288,9 +1363,9 @@ export default function App() {
                     <button
                       key={q}
                       disabled={!!busy}
-                      onClick={() => void ask(q)}
+                      onClick={() => void ask(ui(q))}
                     >
-                      {q}
+                      {ui(q)}
                       <ArrowUpRight size={14} />
                     </button>
                   ))}
@@ -1302,12 +1377,34 @@ export default function App() {
                       className={`pill ${item.answer.status === "answered" ? "neutral" : "amber"}`}
                     >
                       {item.answer.status === "answered"
-                        ? "From your documents"
+                        ? ui("From your documents")
                         : item.answer.status === "not-stated"
-                          ? "Not stated in your documents"
-                          : "Needs clarification"}
+                          ? ui("Not stated in your documents")
+                          : ui("Needs clarification")}
                     </span>
                     <p>{item.answer.text[lang]}</p>
+                    {item.answer.documentInstructions?.length ? (
+                      <section className="document-inventory">
+                        <h3>
+                          {t(
+                            "Document instructions across your sources",
+                            "आपके स्रोतों में दस्तावेज़ संबंधी निर्देश",
+                          )}
+                        </h3>
+                        <p>
+                          {t(
+                            "Original wording, including forms and conditional proof. Check revised notices before using older dates. This inventory does not certify completeness.",
+                            "मूल शब्दों में फॉर्म और शर्त पर लागू प्रमाण। पुरानी तिथियों से पहले नई सूचना जाँचें। यह सूची पूर्णता का प्रमाण नहीं है।",
+                          )}
+                        </p>
+                        <QuotedEvidence
+                          citations={item.answer.documentInstructions}
+                          documents={docs}
+                          lang={lang}
+                          onOpen={setSource}
+                        />
+                      </section>
+                    ) : null}
                     {item.answer.conditions ? (
                       <div className="answer-conditions">
                         <p>
@@ -1332,7 +1429,7 @@ export default function App() {
                     ) : null}
                     {item.answer.claims?.length ? (
                       <details>
-                        <summary>Check individual claims</summary>
+                        <summary>{ui("Check individual claims")}</summary>
                         {item.answer.claims.map((c, j) => (
                           <div key={j}>
                             <p>{c.text[lang]}</p>
@@ -1350,8 +1447,11 @@ export default function App() {
                     item.answer.verification !== "not-requested" ? (
                       <span className="pill amber">
                         {item.answer.verification === "reviewed"
-                          ? "Extra model source review completed · still check the source"
-                          : "Extra source check needs review"}
+                          ? t(
+                              "Extra model source review completed · still check the source",
+                              "अतिरिक्त मॉडल समीक्षा पूरी हुई · स्रोत फिर भी जाँचें",
+                            )
+                          : t("Source review needed", "स्रोत की समीक्षा ज़रूरी")}
                       </span>
                     ) : null}
                     <QuotedEvidence
@@ -1370,7 +1470,7 @@ export default function App() {
                   }}
                 >
                   <label className="visually-hidden" htmlFor="question">
-                    Ask a question about your documents
+                    {ui("Ask a question about your documents")}
                   </label>
                   <textarea
                     id="question"
@@ -1389,21 +1489,24 @@ export default function App() {
                     type="submit"
                     disabled={!!busy || !question.trim() || retrySeconds > 0}
                   >
-                    Ask
+                    {ui("Ask")}
                     <ArrowRight size={16} />
                   </button>
                 </form>
                 {health === false ? (
                   <p className="small muted">
-                    Live questions need the AI connection. Prewritten answers
-                    will never be substituted.
+                    {ui(
+                      "Live questions need the AI connection. Prewritten answers will never be substituted.",
+                    )}
                   </p>
                 ) : null}
               </section>
             ) : null}
             {a ? (
               <div hidden={tab !== "compare"}>
-                <Suspense fallback={<p role="status">Loading comparison…</p>}>
+                <Suspense
+                  fallback={<p role="status">{ui("Loading comparison…")}</p>}
+                >
                   <ComparisonPanel
                     key={docs.map((d) => d.id).join("|")}
                     original={docs}
@@ -1418,6 +1521,10 @@ export default function App() {
                         const documents = [...docs, ...updates];
                         checkDocuments(documents);
                         invalidateWork();
+                        setRollback({
+                          workspace: structuredClone(state),
+                          previews: [...previews],
+                        });
                         setPreviousChecklist({
                           analysis: structuredClone(a),
                           statuses: { ...state.statuses },
@@ -1436,7 +1543,7 @@ export default function App() {
                         setTab("documents");
                         setError("");
                         setNotice(
-                          "Original and revised documents are ready for review. Confirm the text, then build a new plan. Current completion was reset; the earlier checklist is retained as session history.",
+                          "Original and revised documents are ready for review. Confirm the text, then build a new plan. Completion will reset only for the new plan. You can return to the earlier plan while reviewing or after a failed build; its instructions may be superseded.",
                         );
                         return true;
                       } catch (e) {
@@ -1451,6 +1558,49 @@ export default function App() {
                   />
                 </Suspense>
               </div>
+            ) : null}
+            {rollback ? (
+              <section
+                className="panel"
+                role="region"
+                aria-label={t("Rebuild recovery", "पुनर्निर्माण से वापसी")}
+              >
+                <p>
+                  {t(
+                    "A revised plan is pending. The earlier plan may contain superseded instructions or dates. Returning restores its documents and completion, not the revised deadline.",
+                    "नई योजना अभी तैयार नहीं है। पुरानी योजना के निर्देश या तिथियाँ बदल चुकी हो सकती हैं। वापस जाने पर पुराने दस्तावेज़ और स्थिति लौटेंगे, नई अंतिम तिथि नहीं।",
+                  )}
+                </p>
+                <button
+                  className="button secondary"
+                  onClick={() => {
+                    invalidateWork();
+                    const keep = new Set(rollback.previews.map((p) => p.url));
+                    previews
+                      .filter((p) => !keep.has(p.url))
+                      .forEach((p) => URL.revokeObjectURL(p.url));
+                    setPreviews(rollback.previews);
+                    patch(rollback.workspace);
+                    setRollback(null);
+                    setPreviousChecklist(null);
+                    setAnswers([]);
+                    cache.current.clear();
+                    setError("");
+                    setNotice(
+                      t(
+                        "Earlier plan restored. Check the revised notice before acting on old dates.",
+                        "पुरानी योजना लौट आई। पुरानी तिथियों पर कार्य करने से पहले नई सूचना जाँचें।",
+                      ),
+                    );
+                    setTab("checklist");
+                  }}
+                >
+                  {t(
+                    "Return to earlier plan — may be superseded",
+                    "पुरानी योजना पर लौटें — निर्देश बदल चुके हो सकते हैं",
+                  )}
+                </button>
+              </section>
             ) : null}
             {previousChecklist ? (
               <ChecklistHistory snapshot={previousChecklist} lang={lang} />
@@ -1468,13 +1618,13 @@ export default function App() {
             ) : null}
             {!a && tab !== "documents" ? (
               <section className="panel">
-                <h2>Start with the source.</h2>
-                <p>Review the document text before building a plan.</p>
+                <h2>{ui("Start with the source.")}</h2>
+                <p>{ui("Review the document text before building a plan.")}</p>
                 <button
                   className="button primary"
                   onClick={() => setTab("documents")}
                 >
-                  Review documents
+                  {ui("Review documents")}
                   <ArrowRight size={16} />
                 </button>
               </section>
@@ -1486,19 +1636,19 @@ export default function App() {
                 onClick={() => uploadRef.current?.click()}
               >
                 <Upload size={15} />
-                Replace documents
+                {ui("Replace documents")}
               </button>
               <button className="clear-button" onClick={() => void clear()}>
                 <Trash2 size={15} />
-                Clear workspace
+                {ui("Clear workspace")}
               </button>
             </div>
             <footer className="workspace-footer">
               <ShieldCheck size={16} />
               <p>
-                Document explanation, not legal, financial or medical advice.
-                Your scholarship office confirms requirements and renewal
-                decisions. Ask the relevant professional when needed.
+                {ui(
+                  "Document explanation, not legal, financial or medical advice. Your scholarship office confirms requirements and renewal decisions. Ask the relevant professional when needed.",
+                )}
               </p>
             </footer>
           </main>
@@ -1506,8 +1656,8 @@ export default function App() {
       )}
       {!docs.length ? (
         <footer className="start-footer">
-          <span>Built for clarity. Grounded in your documents.</span>
-          <span>Document explanation, not professional advice.</span>
+          <span>{ui("Built for clarity. Grounded in your documents.")}</span>
+          <span>{ui("Document explanation, not professional advice.")}</span>
         </footer>
       ) : null}
       {source ? (
@@ -1527,6 +1677,6 @@ export default function App() {
           mode={state.mode}
         />
       ) : null}
-    </>
+    </UILanguage>
   );
 }

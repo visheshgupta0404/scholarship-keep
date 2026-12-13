@@ -1,7 +1,10 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
 const r = JSON.parse(
-  fs.readFileSync("evaluation/unfamiliar-judge-resolved.json", "utf8"),
+  fs.readFileSync(
+    process.env.JUDGE_RESULTS || "evaluation/unfamiliar-judge-resolved.json",
+    "utf8",
+  ),
 );
 const get = (id) => r.records.find((x) => x.id === id)?.result?.data;
 const checks = [];
@@ -58,7 +61,7 @@ check("Aster photo amount and date", () => {
   );
 });
 fs.writeFileSync(
-  "evaluation/failure-resolution-checks.json",
+  process.env.JUDGE_CHECK_OUTPUT || "evaluation/failure-resolution-checks.json",
   JSON.stringify(
     {
       note: "Assertions against the stored real public run; fixture-specific checks, not general accuracy or independent language review.",

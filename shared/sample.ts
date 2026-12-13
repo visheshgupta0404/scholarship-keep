@@ -160,29 +160,55 @@ export const sampleAnalysis: Analysis = {
     },
     {
       id: "r-attendance",
-      title: pair("Check attendance and the exception", "उपस्थिति और अपवाद जाँचें"),
+      title: pair("Check normal attendance", "सामान्य उपस्थिति जाँचें"),
       explanation: pair(
-        "At least 75 percent attendance is required; the limited medical exception needs written approval.",
-        "कम से कम 75 प्रतिशत उपस्थिति चाहिए; सीमित चिकित्सा अपवाद के लिए लिखित अनुमति आवश्यक है।",
+        "Normal renewal requires attendance of at least 75 percent AND CGPA of at least 7.5.",
+        "सामान्य नवीनीकरण के लिए कम से कम 75 प्रतिशत उपस्थिति और कम से कम 7.5 CGPA दोनों चाहिए।",
       ),
       action: pair(
-        "Check attendance. If the stated exception applies, ask the office for written approval.",
-        "उपस्थिति जाँचें। बताए गए अपवाद के लागू होने पर कार्यालय से लिखित अनुमति माँगें।",
+        "Check attendance against the normal 75 percent minimum.",
+        "सामान्य न्यूनतम 75 प्रतिशत के अनुसार उपस्थिति जाँचें।",
       ),
       evidence: pair(
-        "Attendance certificate; medical certificate and approval only if requesting the exception",
-        "उपस्थिति प्रमाणपत्र; अपवाद माँगने पर चिकित्सा प्रमाणपत्र और अनुमति",
+        "Department-signed attendance certificate",
+        "विभाग द्वारा हस्ताक्षरित उपस्थिति प्रमाणपत्र",
+      ),
+      condition: null,
+      obligation: "required",
+      deadlineText: null,
+      deadlineISO: null,
+      consequence: null,
+      needsClarification: false,
+      citations: [...ref("academic"), ...ref("exception")],
+    },
+    {
+      id: "r-medical",
+      title: pair(
+        "Request a medical exception only if applicable",
+        "लागू होने पर ही चिकित्सा अपवाद माँगें",
+      ),
+      explanation: pair(
+        "Attendance from 70 percent to below 75 percent may qualify for a medical exception request. The exception is not automatic. No exception for CGPA below 7.5 is stated.",
+        "70 प्रतिशत से 75 प्रतिशत से कम उपस्थिति पर चिकित्सा अपवाद माँग सकते हैं। अनुमति अपने-आप नहीं मिलती। 7.5 से कम CGPA के लिए अपवाद नहीं बताया गया है।",
+      ),
+      action: pair(
+        "If requesting the medical exception, submit a medical certificate and obtain written office approval.",
+        "चिकित्सा अपवाद माँगने पर चिकित्सा प्रमाणपत्र जमा करें और कार्यालय की लिखित अनुमति लें।",
+      ),
+      evidence: pair(
+        "Medical certificate AND written office approval",
+        "चिकित्सा प्रमाणपत्र और कार्यालय की लिखित अनुमति",
       ),
       condition: pair(
-        "Medical exception: attendance from 70 percent to below 75 percent; not automatic.",
-        "चिकित्सा अपवाद: 70 प्रतिशत से 75 प्रतिशत से कम उपस्थिति; अनुमति अपने-आप नहीं मिलती।",
+        "Attendance from 70 percent to below 75 percent; not automatic.",
+        "70 प्रतिशत से 75 प्रतिशत से कम उपस्थिति; अनुमति अपने-आप नहीं मिलती।",
       ),
       obligation: "conditional",
       deadlineText: null,
       deadlineISO: null,
       consequence: null,
       needsClarification: false,
-      citations: [...ref("academic"), ...ref("exception")],
+      citations: [...ref("exception"), ...ref("documents")],
     },
     {
       id: "r-documents",
@@ -218,8 +244,8 @@ export const sampleAnalysis: Analysis = {
         "संस्थान के पोर्टल पर फॉर्म और आवश्यक दस्तावेज़ जमा करें।",
       ),
       action: pair(
-        "Submit by 15 January 2027. Keep your own submission acknowledgement as an organisational suggestion.",
-        "15 January 2027 तक जमा करें। अपने रिकॉर्ड के लिए प्राप्ति रसीद रखना एक सुझाव है।",
+        "Submit the renewal form and required documents by 15 January 2027. Keep your own submission acknowledgement as an organisational suggestion.",
+        "नवीनीकरण फॉर्म और आवश्यक दस्तावेज़ 15 January 2027 तक जमा करें। अपने रिकॉर्ड के लिए प्राप्ति रसीद रखना एक सुझाव है।",
       ),
       evidence: pair(
         "Renewal form and required documents",

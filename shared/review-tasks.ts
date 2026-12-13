@@ -31,10 +31,5 @@ export function addSourceReviewTasks(a: Analysis, docs: SourceDocument[]) {
       citations: [{ ...p.citation, quote: p.citation.quote.slice(0, 1800) }],
     });
   }
-  if (gaps.length && a.missing.length < 15)
-    a.missing.push({
-      en: "Some source clauses remain unresolved. Source-review tasks preserve the original wording; they do not certify completeness.",
-      hi: "कुछ स्रोत खंड अनसुलझे हैं। समीक्षा के काम मूल शब्द सुरक्षित रखते हैं; वे पूर्णता का प्रमाण नहीं हैं।",
-    });
   return a;
 }

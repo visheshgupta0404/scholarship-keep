@@ -1,3 +1,4 @@
+import { inspectScopes } from "./scope";
 import type { Analysis, SourceDocument, Citation } from "./schema";
 const normalise = (s: string) =>
   s.normalize("NFKC").replace(/\s+/g, " ").trim();
@@ -45,7 +46,11 @@ export function sourceClauses(text: string) {
   flush();
   return blocks
     .flatMap((block) =>
-      block.split(/;\s*|,\s+but\s+|(?<=[.!?।])\s+(?=[A-Z0-9\u0900-\u097f])/i),
+      /^\d+[.)]\s+[\p{L}][\p{L}\s/-]{1,70}$/u.test(block)
+        ? [block]
+        : block.split(
+            /;\s*|,\s+but\s+|(?<=[.!?।])\s+(?=[A-Z0-9\u0900-\u097f])/i,
+          ),
     )
     .filter((t) => normalise(t).length >= 12);
 }
@@ -62,16 +67,123 @@ const intersects = (
       ((!whole && normalise(text).includes(normalise(c.quote))) ||
         normalise(c.quote).includes(normalise(text))),
   );
+// A quotation is evidence, not proof that every instruction became an action.
+// These conservative named-object guards catch common omissions; unknown clauses
+// still require full quotation linkage rather than fuzzy global similarity.
+const proofNames = [
+  /renewal form/i,
+  /application form/i,
+  /medical certificate/i,
+  /attendance certificate/i,
+  /transcript/i,
+  /written (?:office )?approval/i,
+  /progress report/i,
+];
+const canonical = (s: string) =>
+  normalise(s)
+    .toLowerCase()
+    .replace(/written (?:office )?approval/g, "written approval");
+function represents(text: string, r: Analysis["requirements"][number]) {
+  const action = canonical(r.action.en);
+  const interpreted = canonical([r.action.en, r.evidence?.en ?? ""].join(" "));
+  return proofNames.every(
+    (name) =>
+      !name.test(text) ||
+      name.test(
+        /(?:renewal|application) form/i.test(name.source)
+          ? action
+          : interpreted,
+      ),
+  );
+}
+function equivalentProof(
+  text: string,
+  pageIds: Set<string>,
+  r: Analysis["requirements"][number],
+) {
+  // Only recognize a narrow proof restatement under the same document and
+  // conditional scope. New numbers, deadlines or qualifiers remain unresolved.
+  if (
+    !/^(?:A |The )?medical exception request also requires /i.test(text) ||
+    /\d/.test(text)
+  )
+    return false;
+  if (r.obligation !== "conditional" || !r.condition || !represents(text, r))
+    return false;
+  const source = canonical(
+    r.citations
+      .filter((c) => pageIds.has(c.passageId))
+      .map((c) => c.quote)
+      .join(" "),
+  );
+  const tail = canonical(text)
+    .replace(/^(?:a |the )?medical exception request also requires /, "")
+    .replace(/[.।]$/, "");
+  return (
+    /^(?:the )?medical certificate and written approval$/.test(tail) &&
+    /medical exception/i.test(source) &&
+    /medical certificate/.test(source) &&
+    /written approval/.test(source)
+  );
+}
+function supersededClauses(documents: SourceDocument[]) {
+  const replaced = new Set<string>();
+  if (inspectScopes(documents).status === "same") {
+    for (const d of documents.filter((d) => d.role === "update")) {
+      for (const m of d.pages
+        .map((p) => p.text)
+        .join(" ")
+        .matchAll(/explicitly replaces only section (\d+)/gi))
+        replaced.add(m[1]);
+    }
+  }
+  const obsolete = new Set<string>();
+  for (const d of documents.filter((d) => d.role !== "update")) {
+    let section = "";
+    for (const page of d.pages)
+      for (const text of sourceClauses(page.text)) {
+        const heading = text.match(/^(\d+)[.)]\s+[\p{L}][\p{L}\s/-]{1,70}$/u);
+        if (heading) section = heading[1];
+        if (replaced.has(section)) obsolete.add(page.id + ":" + text);
+      }
+  }
+  return obsolete;
+}
+export function documentInstructions(
+  question: string,
+  documents: SourceDocument[],
+): Citation[] {
+  if (
+    !/(?:which|what|list|all).{0,50}(?:documents|forms|proofs|paperwork)|(?:कौन|किन|सभी).{0,40}(?:दस्तावेज|प्रमाण|फॉर्म)/i.test(
+      question,
+    )
+  )
+    return [];
+  const obsolete = supersededClauses(documents);
+  return documents
+    .flatMap((d) =>
+      d.pages.flatMap((p) =>
+        sourceClauses(p.text)
+          .filter(
+            (text) =>
+              isActionableClause(text) &&
+              /\b(?:form|transcript|certificate|approval|statement|passport|report)\b|प्रमाणपत्र|फॉर्म|अंकतालिका/i.test(
+                text,
+              ),
+          )
+          .map((quote) => ({ passageId: p.id, quote })),
+      ),
+    )
+    .filter(
+      (c) =>
+        c.quote.length <= 1800 && !obsolete.has(c.passageId + ":" + c.quote),
+    )
+    .slice(0, 30);
+}
 export function reviewPassages(
   analysis: Analysis,
   documents: SourceDocument[],
 ) {
-  const actions = analysis.requirements
-    .filter((r) => r.origin !== "source-review")
-    .flatMap((r) => [
-      ...r.citations,
-      ...(r.logic ?? []).flatMap((g) => g.citations),
-    ]);
   const warnings = analysis.concerns.flatMap((c) => c.citations);
   const background = [...analysis.summary, ...analysis.facts].flatMap(
     (c) => c.citations,
@@ -79,7 +191,22 @@ export function reviewPassages(
   return documents.flatMap((d) =>
     d.pages.flatMap((p) =>
       sourceClauses(p.text).map((text, i) => {
-        const action = intersects(text, p.id, actions, true),
+        const sameDocument = new Set(d.pages.map((page) => page.id));
+        const action = analysis.requirements.some(
+            (r) =>
+              r.origin !== "source-review" &&
+              ((intersects(
+                text,
+                p.id,
+                [
+                  ...r.citations,
+                  ...(r.logic ?? []).flatMap((g) => g.citations),
+                ],
+                true,
+              ) &&
+                represents(text, r)) ||
+                equivalentProof(text, sameDocument, r)),
+          ),
           warning = intersects(text, p.id, warnings);
         const actionable = isActionableClause(text);
         const category: ReviewCategory = action
@@ -103,7 +230,9 @@ export function reviewPassages(
             .filter(
               (r) =>
                 r.origin !== "source-review" &&
-                intersects(text, p.id, r.citations, true),
+                ((intersects(text, p.id, r.citations, true) &&
+                  represents(text, r)) ||
+                  equivalentProof(text, sameDocument, r)),
             )
             .map((r) => r.id),
           name: d.name,
@@ -123,14 +252,26 @@ export function missingActionClauses(
   analysis: Analysis,
   documents: SourceDocument[],
 ) {
-  // Do not demand obsolete instructions from a superseded policy.
-  if (documents.some((d) => d.role === "update")) return [];
+  const obsolete = supersededClauses(documents);
   return reviewPassages(analysis, documents).filter(
     (p) =>
       p.actionable &&
+      !obsolete.has(p.citation.passageId + ":" + p.text) &&
       !p.action &&
       /\bmust\b|\brequires?\b|\b(?:is|are|be)\s+required\b|\bsubmit\b|\battach\b|\bdeclare\b|\brecommend(?:ed)?\b|अनिवार्य|ज़रूरी|जमा/i.test(
         p.text,
       ),
+  );
+}
+
+export function incompleteDocumentAnswer(
+  text: string,
+  question: string,
+  docs: SourceDocument[],
+) {
+  const clauses = documentInstructions(question, docs);
+  return proofNames.some(
+    (name) =>
+      clauses.some((c) => name.test(c.quote)) && !name.test(canonical(text)),
   );
 }

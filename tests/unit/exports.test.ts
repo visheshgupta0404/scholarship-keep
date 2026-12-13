@@ -11,7 +11,8 @@ describe("calendar exports", () => {
       secondText.match(/UID:([^\r\n]+)/)?.[1],
     );
     const a = structuredClone(sampleAnalysis);
-    a.requirements[3].action.en = "Review\rInjected line";
+    a.requirements.find((r) => r.id === "r-submit")!.action.en =
+      "Review\rInjected line";
     expect(calendarText(a, sampleDocuments, "en")).not.toMatch(/\r(?!\n)/);
   });
   it("exports only explicit grounded full dates as full-day events", () => {
@@ -29,7 +30,7 @@ describe("calendar exports", () => {
   });
   it("does not export ambiguous or clarification-needed dates", () => {
     const a = structuredClone(sampleAnalysis);
-    a.requirements[3].needsClarification = true;
+    a.requirements.find((r) => r.id === "r-submit")!.needsClarification = true;
     expect(calendarText(a, sampleDocuments, "en")).not.toContain(
       "BEGIN:VEVENT",
     );

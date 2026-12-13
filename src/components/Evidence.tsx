@@ -1,3 +1,4 @@
+import { useUI } from "../ui-language";
 import { ArrowUpRight } from "lucide-react";
 import type { Citation, SourceDocument } from "../../shared/schema";
 export function Evidence({
@@ -9,6 +10,7 @@ export function Evidence({
   documents: SourceDocument[];
   onOpen: (c: Citation) => void;
 }) {
+  const ui = useUI();
   return (
     <div className="evidence-links">
       {refs.map((c, i) => {
@@ -23,7 +25,7 @@ export function Evidence({
             title={d?.name}
             onClick={() => onOpen(c)}
           >
-            Source · p. {p?.page ?? "?"}
+            {ui("Source · p.")} {p?.page ?? "?"}
             <ArrowUpRight size={13} />
           </button>
         );

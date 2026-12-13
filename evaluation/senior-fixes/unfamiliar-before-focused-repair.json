@@ -1,0 +1,860 @@
+{
+  "base": "https://scholarship-keep.visheshg990.workers.dev",
+  "runAt": "2026-12-12T21:00:18.807Z",
+  "note": "Actual public browser actions and real free-model calls. Newly authored fictional documents. Failures retained; no authored answer substituted. Synthetic photo, not a real camera image.",
+  "records": [
+    {
+      "id": "kesar-analysis",
+      "status": 200,
+      "durationMs": 15046,
+      "result": {
+        "data": {
+          "title": {
+            "en": "Kesar Access Scholarship 2026-27",
+            "hi": "केसर एक्सेस स्कॉलरशिप 2026-27"
+          },
+          "summary": [
+            {
+              "text": {
+                "en": "The Kesar Access Scholarship provides INR 36,500 annually for tuition fees only.",
+                "hi": "केसर एक्सेस स्कॉलरशिप केवल शिक्षण शुल्क के लिए प्रति वर्ष 36,500 रुपये प्रदान करती है।"
+              },
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                  "quote": "Annual assistance is INR 36,500 for tuition only."
+                }
+              ]
+            }
+          ],
+          "facts": [
+            {
+              "id": "f1",
+              "label": {
+                "en": "Annual scholarship amount",
+                "hi": "वार्षिक छात्रवृत्ति राशि"
+              },
+              "value": "INR 36,500",
+              "kind": "amount",
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                  "quote": "Annual assistance is INR 36,500"
+                }
+              ]
+            },
+            {
+              "id": "f2",
+              "label": {
+                "en": "Renewal form deadline",
+                "hi": "नवीनीकरण फॉर्म की समय सीमा"
+              },
+              "value": "18 February 2027",
+              "kind": "deadline",
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p2",
+                  "quote": "Submit the renewal form by 18 February 2027."
+                }
+              ]
+            }
+          ],
+          "requirements": [
+            {
+              "id": "r1",
+              "title": {
+                "en": "Academic and Attendance Renewal Requirements",
+                "hi": "शैक्षणिक और उपस्थिति नवीनीकरण आवश्यकताएं"
+              },
+              "explanation": {
+                "en": "Renewal requires a CGPA of at least 7.2 and attendance of at least 81 percent.",
+                "hi": "नवीनीकरण के लिए कम से कम 7.2 का सीजीपीए और कम से कम 81 प्रतिशत उपस्थिति आवश्यक है।"
+              },
+              "action": {
+                "en": "Maintain a CGPA of 7.2 or higher and attendance of 81 percent or higher.",
+                "hi": "7.2 या उससे अधिक का सीजीपीए और 81 प्रतिशत या उससे अधिक की उपस्थिति बनाए रखें।"
+              },
+              "evidence": null,
+              "condition": null,
+              "obligation": "required",
+              "deadlineText": null,
+              "deadlineISO": null,
+              "consequence": null,
+              "needsClarification": false,
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                  "quote": "Renewal requires CGPA at least 7.2 AND attendance at least 81 percent. Both conditions are required."
+                }
+              ],
+              "logic": [
+                {
+                  "operator": "all",
+                  "items": [
+                    {
+                      "en": "CGPA at least 7.2",
+                      "hi": "सीजीपीए कम से कम 7.2",
+                      "citations": [
+                        {
+                          "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                          "quote": "CGPA at least 7.2"
+                        }
+                      ]
+                    },
+                    {
+                      "en": "Attendance at least 81 percent",
+                      "hi": "उपस्थिति कम से कम 81 प्रतिशत",
+                      "citations": [
+                        {
+                          "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                          "quote": "attendance at least 81 percent"
+                        }
+                      ]
+                    }
+                  ],
+                  "approval": "not-stated",
+                  "citations": [
+                    {
+                      "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                      "quote": "Renewal requires CGPA at least 7.2 AND attendance at least 81 percent. Both conditions are required."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "title": {
+                "en": "Attendance Exception Request",
+                "hi": "उपस्थिति अपवाद अनुरोध"
+              },
+              "explanation": {
+                "en": "Students with attendance between 78 percent and below 81 percent may request an exception.",
+                "hi": "78 प्रतिशत से 81 प्रतिशत से कम उपस्थिति वाले छात्र अपवाद का अनुरोध कर सकते हैं।"
+              },
+              "action": {
+                "en": "Submit a medical certificate and obtain written approval from the scholarship office.",
+                "hi": "चिकित्सा प्रमाण पत्र जमा करें और छात्रवृत्ति कार्यालय से लिखित स्वीकृति प्राप्त करें।"
+              },
+              "evidence": {
+                "en": "Medical certificate",
+                "hi": "चिकित्सा प्रमाण पत्र"
+              },
+              "condition": {
+                "en": "Attendance from 78 percent to below 81 percent.",
+                "hi": "78 प्रतिशत से 81 प्रतिशत से कम उपस्थिति।"
+              },
+              "obligation": "conditional",
+              "deadlineText": null,
+              "deadlineISO": null,
+              "consequence": null,
+              "needsClarification": false,
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                  "quote": "Students with attendance from 78 percent to below 81 percent may request an exception with a medical certificate AND written approval from the scholarship office."
+                }
+              ],
+              "logic": [
+                {
+                  "operator": "all",
+                  "items": [
+                    {
+                      "en": "Medical certificate",
+                      "hi": "चिकित्सा प्रमाण पत्र",
+                      "citations": [
+                        {
+                          "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                          "quote": "medical certificate"
+                        }
+                      ]
+                    },
+                    {
+                      "en": "Written approval from the scholarship office",
+                      "hi": "छात्रवृत्ति कार्यालय से लिखित स्वीकृति",
+                      "citations": [
+                        {
+                          "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                          "quote": "written approval from the scholarship office"
+                        }
+                      ]
+                    }
+                  ],
+                  "approval": "not-automatic",
+                  "citations": [
+                    {
+                      "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                      "quote": "Approval is not automatic."
+                    },
+                    {
+                      "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                      "quote": "Students with attendance from 78 percent to below 81 percent may request an exception with a medical certificate AND written approval from the scholarship office."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "title": {
+                "en": "Enrolment Documentation",
+                "hi": "नामांकन दस्तावेज"
+              },
+              "explanation": {
+                "en": "Submit either an enrolment letter or a bonafide certificate.",
+                "hi": "नामांकन पत्र या बोनाफाइड प्रमाण पत्र में से कोई एक जमा करें।"
+              },
+              "action": {
+                "en": "Submit an enrolment letter or a bonafide certificate.",
+                "hi": "नामांकन पत्र या बोनाफाइड प्रमाण पत्र जमा करें।"
+              },
+              "evidence": {
+                "en": "Enrolment letter or bonafide certificate",
+                "hi": "नामांकन पत्र या बोनाफाइड प्रमाण पत्र"
+              },
+              "condition": null,
+              "obligation": "required",
+              "deadlineText": null,
+              "deadlineISO": null,
+              "consequence": null,
+              "needsClarification": false,
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                  "quote": "Submit an enrolment letter OR a bonafide certificate. Either one is enough."
+                }
+              ],
+              "logic": [
+                {
+                  "operator": "any",
+                  "items": [
+                    {
+                      "en": "Enrolment letter",
+                      "hi": "नामांकन पत्र",
+                      "citations": [
+                        {
+                          "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                          "quote": "enrolment letter"
+                        }
+                      ]
+                    },
+                    {
+                      "en": "Bonafide certificate",
+                      "hi": "बोनाफाइड प्रमाण पत्र",
+                      "citations": [
+                        {
+                          "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                          "quote": "bonafide certificate"
+                        }
+                      ]
+                    }
+                  ],
+                  "approval": "not-stated",
+                  "citations": [
+                    {
+                      "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                      "quote": "Submit an enrolment letter OR a bonafide certificate. Either one is enough."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "r4",
+              "title": {
+                "en": "Renewal Form Submission",
+                "hi": "नवीनीकरण फॉर्म जमा करना"
+              },
+              "explanation": {
+                "en": "The renewal form must be submitted by the deadline.",
+                "hi": "नवीनीकरण फॉर्म समय सीमा तक जमा किया जाना चाहिए।"
+              },
+              "action": {
+                "en": "Submit the renewal form.",
+                "hi": "नवीनीकरण फॉर्म जमा करें।"
+              },
+              "evidence": null,
+              "condition": null,
+              "obligation": "required",
+              "deadlineText": "18 February 2027",
+              "deadlineISO": "2027-02-18",
+              "consequence": {
+                "en": "Late applications require a written extension; there is no automatic grace period.",
+                "hi": "देर से आवेदन करने पर लिखित विस्तार की आवश्यकता होती है; कोई स्वचालित छूट अवधि नहीं है।"
+              },
+              "needsClarification": false,
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p2",
+                  "quote": "Submit the renewal form by 18 February 2027. Late applications require a written extension; there is no automatic grace period."
+                }
+              ],
+              "logic": []
+            },
+            {
+              "id": "r5",
+              "title": {
+                "en": "Overlapping Scholarship Disclosure",
+                "hi": "ओवरलैपिंग छात्रवृत्ति का खुलासा"
+              },
+              "explanation": {
+                "en": "Declare any overlapping tuition scholarship for the same academic year.",
+                "hi": "उसी शैक्षणिक वर्ष के लिए किसी भी ओवरलैपिंग शिक्षण छात्रवृत्ति की घोषणा करें।"
+              },
+              "action": {
+                "en": "Declare any overlapping tuition scholarship.",
+                "hi": "किसी भी ओवरलैपिंग शिक्षण छात्रवृत्ति की घोषणा करें।"
+              },
+              "evidence": null,
+              "condition": null,
+              "obligation": "required",
+              "deadlineText": null,
+              "deadlineISO": null,
+              "consequence": null,
+              "needsClarification": false,
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p2",
+                  "quote": "Declare any overlapping tuition scholarship for the same academic year."
+                }
+              ],
+              "logic": []
+            },
+            {
+              "id": "r6",
+              "title": {
+                "en": "Progress Report Submission",
+                "hi": "प्रगति रिपोर्ट जमा करना"
+              },
+              "explanation": {
+                "en": "A progress report is recommended but is not mandatory.",
+                "hi": "प्रगति रिपोर्ट की सिफारिश की जाती है लेकिन यह अनिवार्य नहीं है।"
+              },
+              "action": {
+                "en": "Submit a progress report.",
+                "hi": "प्रगति रिपोर्ट जमा करें।"
+              },
+              "evidence": null,
+              "condition": null,
+              "obligation": "recommended",
+              "deadlineText": null,
+              "deadlineISO": null,
+              "consequence": null,
+              "needsClarification": false,
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                  "quote": "A progress report is recommended but is not mandatory."
+                }
+              ],
+              "logic": []
+            },
+            {
+              "id": "source-review-d9006757-e002-48c1-a8f1-ac5718aaac34-p2-9319mh-6",
+              "origin": "source-review",
+              "title": {
+                "en": "Unresolved source clause — review required",
+                "hi": "स्रोत का अनसुलझा खंड — समीक्षा ज़रूरी"
+              },
+              "explanation": {
+                "en": "The model did not reliably turn this clause into a checklist action after repair. Read the original wording below; this review task is not a completed interpretation.",
+                "hi": "सुधार के बाद भी मॉडल इस खंड से भरोसेमंद कदम नहीं निकाल सका। नीचे मूल शब्द पढ़ें; यह समीक्षा का काम है, पूरी व्याख्या नहीं।"
+              },
+              "action": {
+                "en": "Review this clause with the scholarship office before relying on the plan.",
+                "hi": "योजना पर भरोसा करने से पहले छात्रवृत्ति कार्यालय से इस खंड की पुष्टि करें।"
+              },
+              "evidence": null,
+              "condition": null,
+              "obligation": "recommended",
+              "deadlineText": null,
+              "deadlineISO": null,
+              "consequence": null,
+              "needsClarification": true,
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p2",
+                  "quote": "If a student withdraws before 30 June 2027, the student must repay INR 12,000 within 21 days of written notice."
+                }
+              ]
+            }
+          ],
+          "concerns": [
+            {
+              "id": "c1",
+              "title": {
+                "en": "Repayment Obligation",
+                "hi": "पुनर्भुगतान दायित्व"
+              },
+              "explanation": {
+                "en": "If a student withdraws before 30 June 2027, they must repay INR 12,000 within 21 days of written notice.",
+                "hi": "यदि कोई छात्र 30 जून 2027 से पहले वापस ले लेता है, तो उसे लिखित नोटिस के 21 दिनों के भीतर 12,000 रुपये चुकाने होंगे।"
+              },
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p2",
+                  "quote": "If a student withdraws before 30 June 2027, the student must repay INR 12,000 within 21 days of written notice."
+                }
+              ]
+            },
+            {
+              "id": "source-rule-excluded-costs",
+              "title": {
+                "en": "Check the award's coverage limits",
+                "hi": "छात्रवृत्ति की खर्च सीमा देखें"
+              },
+              "explanation": {
+                "en": "This clause limits which costs the award covers. Check the excluded expenses before budgeting.",
+                "hi": "यह खंड बताता है कि किन खर्चों की सहायता मिलती है। बजट बनाने से पहले बाहर रखे गए खर्च देखें।"
+              },
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                  "quote": "Award\nAnnual assistance is INR 36,500 for tuition only."
+                }
+              ]
+            },
+            {
+              "id": "source-rule-late-submission",
+              "title": {
+                "en": "Check the late-submission rule",
+                "hi": "देर से जमा करने का नियम देखें"
+              },
+              "explanation": {
+                "en": "This clause restricts late submissions or requires an extension. Do not assume a grace period.",
+                "hi": "यह खंड देर से जमा करने को सीमित करता है या समय बढ़ाने की अनुमति माँगता है। अतिरिक्त समय अपने आप न मानें।"
+              },
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p2",
+                  "quote": "Late applications require a written extension; there is no\nautomatic grace period."
+                }
+              ]
+            },
+            {
+              "id": "source-rule-no-guarantee",
+              "title": {
+                "en": "An application is not an approval",
+                "hi": "आवेदन का अर्थ स्वीकृति नहीं है"
+              },
+              "explanation": {
+                "en": "This clause says submission does not guarantee approval or renewal. Wait for the office's decision.",
+                "hi": "इस खंड के अनुसार आवेदन देने से स्वीकृति या नवीनीकरण की गारंटी नहीं मिलती। कार्यालय के निर्णय की प्रतीक्षा करें।"
+              },
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p2",
+                  "quote": "Decision\nA complete submission does not guarantee renewal."
+                }
+              ]
+            }
+          ],
+          "missing": [
+            {
+              "en": "The policy does not specify the payment date.",
+              "hi": "नीति भुगतान की तारीख निर्दिष्ट नहीं करती है।"
+            },
+            {
+              "en": "The policy does not specify the appeal deadline.",
+              "hi": "नीति अपील की समय सीमा निर्दिष्ट नहीं करती है।"
+            }
+          ]
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T20:58:41.167Z",
+          "repairAttempt": 1
+        }
+      },
+      "originalPageVisible": true
+    },
+    {
+      "id": "or-question",
+      "status": 200,
+      "durationMs": 1440,
+      "result": {
+        "data": {
+          "status": "answered",
+          "text": {
+            "en": "No, you do not need to submit both. You may submit either an enrolment letter or a bonafide certificate.",
+            "hi": "नहीं, आपको दोनों जमा करने की आवश्यकता नहीं है। आप या तो नामांकन पत्र (enrolment letter) या बोनाफाइड प्रमाणपत्र (bonafide certificate) जमा कर सकते हैं।"
+          },
+          "citations": [
+            {
+              "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+              "quote": "Submit an enrolment letter OR a bonafide certificate. Either one is enough."
+            }
+          ],
+          "conditions": null,
+          "conditionCitations": [],
+          "unknowns": [],
+          "claims": [
+            {
+              "text": {
+                "en": "Submit an enrolment letter OR a bonafide certificate. Either one is enough.",
+                "hi": "नामांकन पत्र (enrolment letter) या बोनाफाइड प्रमाणपत्र (bonafide certificate) जमा करें। कोई भी एक पर्याप्त है।"
+              },
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                  "quote": "Submit an enrolment letter OR a bonafide certificate. Either one is enough."
+                }
+              ]
+            }
+          ],
+          "documentInstructions": [],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T20:58:55.203Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "exception-question",
+      "status": 200,
+      "durationMs": 2295,
+      "result": {
+        "data": {
+          "status": "answered",
+          "text": {
+            "en": "No, approval for the attendance exception is not automatic.",
+            "hi": "नहीं, उपस्थिति अपवाद के लिए अनुमोदन स्वचालित नहीं है।"
+          },
+          "citations": [
+            {
+              "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+              "quote": "Approval is not automatic."
+            }
+          ],
+          "conditions": {
+            "en": "Students with attendance from 78 percent to below 81 percent may request an exception with a medical certificate AND written approval from the scholarship office.",
+            "hi": "78 प्रतिशत से 81 प्रतिशत से कम उपस्थिति वाले छात्र मेडिकल सर्टिफिकेट और छात्रवृत्ति कार्यालय से लिखित अनुमोदन के साथ अपवाद का अनुरोध कर सकते हैं।"
+          },
+          "conditionCitations": [
+            {
+              "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+              "quote": "Students with attendance from 78 percent to below 81 percent may request an exception with a medical\ncertificate AND written approval from the scholarship office."
+            }
+          ],
+          "unknowns": [],
+          "claims": [
+            {
+              "text": {
+                "en": "Approval for the attendance exception is not automatic.",
+                "hi": "उपस्थिति अपवाद के लिए अनुमोदन स्वचालित नहीं है।"
+              },
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p1",
+                  "quote": "Approval is not automatic."
+                }
+              ]
+            }
+          ],
+          "documentInstructions": [],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T20:59:09.523Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "unknown-question",
+      "status": 200,
+      "durationMs": 2784,
+      "result": {
+        "data": {
+          "status": "not-stated",
+          "text": {
+            "en": "The policy does not specify the payment date for the scholarship money.",
+            "hi": "नीति में छात्रवृत्ति राशि के भुगतान की तारीख निर्दिष्ट नहीं है।"
+          },
+          "citations": [
+            {
+              "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p2",
+              "quote": "The policy does not specify the payment date or\nappeal deadline."
+            }
+          ],
+          "conditions": null,
+          "conditionCitations": [],
+          "unknowns": [
+            {
+              "en": "The exact date the scholarship money will be paid is unknown.",
+              "hi": "छात्रवृत्ति की राशि किस तारीख को भुगतान की जाएगी, यह अज्ञात है।"
+            }
+          ],
+          "claims": [
+            {
+              "text": {
+                "en": "The policy does not specify the payment date.",
+                "hi": "नीति भुगतान की तारीख निर्दिष्ट नहीं करती है।"
+              },
+              "citations": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p2",
+                  "quote": "The policy does not specify the payment date or\nappeal deadline."
+                }
+              ]
+            }
+          ],
+          "documentInstructions": [],
+          "verification": "not-requested"
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T20:59:24.317Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "kesar-revision",
+      "status": 200,
+      "durationMs": 1719,
+      "result": {
+        "data": {
+          "applicability": "same-scope",
+          "explanation": {
+            "en": "The revised notice updates the renewal submission deadline for the Kesar Access Scholarship for the 2026-27 academic year.",
+            "hi": "संशोधित सूचना 2026-27 शैक्षणिक वर्ष के लिए केसर एक्सेस स्कॉलरशिप के नवीनीकरण जमा करने की समय सीमा को अपडेट करती है।"
+          },
+          "changes": [
+            {
+              "id": "deadline-change",
+              "type": "changed",
+              "title": {
+                "en": "Renewal Submission Deadline",
+                "hi": "नवीनीकरण जमा करने की समय सीमा"
+              },
+              "explanation": {
+                "en": "The renewal submission deadline has been changed from 18 February 2027 to 25 February 2027.",
+                "hi": "नवीनीकरण जमा करने की समय सीमा 18 फरवरी 2027 से बदलकर 25 फरवरी 2027 कर दी गई है।"
+              },
+              "before": [
+                {
+                  "passageId": "d9006757-e002-48c1-a8f1-ac5718aaac34-p2",
+                  "quote": "Submit the renewal form by 18 February 2027."
+                }
+              ],
+              "after": [
+                {
+                  "passageId": "265e4118-f638-4100-8b0f-c81ccbba524f-p1",
+                  "quote": "The renewal submission deadline is now 25 February 2027."
+                }
+              ],
+              "requiresClarification": false
+            }
+          ]
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T20:59:38.499Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "information-no-action",
+      "status": 422,
+      "durationMs": 6565,
+      "result": {
+        "failureCategory": "numeric-date",
+        "error": "The AI result could not be verified against the source after one repair attempt. Your workspace is preserved. Please retry or ask the scholarship office; no unsupported result was accepted."
+      }
+    },
+    {
+      "id": "aster-photo",
+      "status": 200,
+      "durationMs": 3781,
+      "result": {
+        "data": {
+          "title": {
+            "en": "Aster Completion Scholarship 2026-27",
+            "hi": "एस्टर कंप्लीशन स्कॉलरशिप 2026-27"
+          },
+          "summary": [
+            {
+              "text": {
+                "en": "This scholarship provides a tuition award of INR 18,000 for the 2026-27 academic year.",
+                "hi": "यह छात्रवृत्ति शैक्षणिक वर्ष 2026-27 के लिए 18,000 INR का शिक्षण शुल्क पुरस्कार प्रदान करती है।"
+              },
+              "citations": [
+                {
+                  "passageId": "46c964d8-cefd-4095-bb70-dba2001e1912-p1",
+                  "quote": "Academic year 2026-27. Fictional nonpersonal test. The tuition award is INR 18,000."
+                }
+              ]
+            }
+          ],
+          "facts": [
+            {
+              "id": "award_amount",
+              "label": {
+                "en": "Tuition award amount",
+                "hi": "शिक्षण शुल्क पुरस्कार राशि"
+              },
+              "value": "18000",
+              "kind": "amount",
+              "citations": [
+                {
+                  "passageId": "46c964d8-cefd-4095-bb70-dba2001e1912-p1",
+                  "quote": "The tuition award is INR 18,000."
+                }
+              ]
+            },
+            {
+              "id": "deadline",
+              "label": {
+                "en": "Renewal deadline",
+                "hi": "नवीनीकरण की समय सीमा"
+              },
+              "value": "9 March 2027",
+              "kind": "deadline",
+              "citations": [
+                {
+                  "passageId": "46c964d8-cefd-4095-bb70-dba2001e1912-p1",
+                  "quote": "Submit a signed renewal form AND an attendance letter by 9 March 2027."
+                }
+              ]
+            }
+          ],
+          "requirements": [
+            {
+              "id": "renewal_submission",
+              "title": {
+                "en": "Submit renewal documents",
+                "hi": "नवीनीकरण दस्तावेज जमा करें"
+              },
+              "explanation": {
+                "en": "You must submit a signed renewal form and an attendance letter.",
+                "hi": "आपको एक हस्ताक्षरित नवीनीकरण फॉर्म और एक उपस्थिति पत्र जमा करना होगा।"
+              },
+              "action": {
+                "en": "Submit a signed renewal form and an attendance letter by 9 March 2027.",
+                "hi": "9 मार्च 2027 तक एक हस्ताक्षरित नवीनीकरण फॉर्म और एक उपस्थिति पत्र जमा करें।"
+              },
+              "evidence": {
+                "en": "Signed renewal form and attendance letter.",
+                "hi": "हस्ताक्षरित नवीनीकरण फॉर्म और उपस्थिति पत्र।"
+              },
+              "condition": null,
+              "obligation": "required",
+              "deadlineText": "9 March 2027",
+              "deadlineISO": "2027-03-09",
+              "consequence": {
+                "en": "Late applications are rejected.",
+                "hi": "देर से प्राप्त आवेदनों को अस्वीकार कर दिया जाता है।"
+              },
+              "needsClarification": false,
+              "citations": [
+                {
+                  "passageId": "46c964d8-cefd-4095-bb70-dba2001e1912-p1",
+                  "quote": "Submit a signed renewal form AND an attendance letter by 9 March 2027. Late applications are rejected."
+                }
+              ],
+              "logic": [
+                {
+                  "operator": "all",
+                  "items": [
+                    {
+                      "en": "Signed renewal form",
+                      "hi": "हस्ताक्षरित नवीनीकरण फॉर्म",
+                      "citations": [
+                        {
+                          "passageId": "46c964d8-cefd-4095-bb70-dba2001e1912-p1",
+                          "quote": "Submit a signed renewal form"
+                        }
+                      ]
+                    },
+                    {
+                      "en": "Attendance letter",
+                      "hi": "उपस्थिति पत्र",
+                      "citations": [
+                        {
+                          "passageId": "46c964d8-cefd-4095-bb70-dba2001e1912-p1",
+                          "quote": "an attendance letter"
+                        }
+                      ]
+                    }
+                  ],
+                  "approval": "not-automatic",
+                  "citations": [
+                    {
+                      "passageId": "46c964d8-cefd-4095-bb70-dba2001e1912-p1",
+                      "quote": "Submit a signed renewal form AND an attendance letter by 9 March 2027."
+                    },
+                    {
+                      "passageId": "46c964d8-cefd-4095-bb70-dba2001e1912-p1",
+                      "quote": "Renewal is not automatic."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "concerns": [
+            {
+              "id": "hostel_costs",
+              "title": {
+                "en": "Hostel costs excluded",
+                "hi": "हॉस्टल का खर्च शामिल नहीं है"
+              },
+              "explanation": {
+                "en": "Hostel costs are not covered by this scholarship.",
+                "hi": "हॉस्टल का खर्च इस छात्रवृत्ति द्वारा कवर नहीं किया जाता है।"
+              },
+              "citations": [
+                {
+                  "passageId": "46c964d8-cefd-4095-bb70-dba2001e1912-p1",
+                  "quote": "Hostel costs are not covered."
+                }
+              ]
+            },
+            {
+              "id": "source-rule-late-submission",
+              "title": {
+                "en": "Check the late-submission rule",
+                "hi": "देर से जमा करने का नियम देखें"
+              },
+              "explanation": {
+                "en": "This clause restricts late submissions or requires an extension. Do not assume a grace period.",
+                "hi": "यह खंड देर से जमा करने को सीमित करता है या समय बढ़ाने की अनुमति माँगता है। अतिरिक्त समय अपने आप न मानें।"
+              },
+              "citations": [
+                {
+                  "passageId": "46c964d8-cefd-4095-bb70-dba2001e1912-p1",
+                  "quote": "Late applications are rejected."
+                }
+              ]
+            }
+          ],
+          "missing": [
+            {
+              "en": "The specific payment date is unknown.",
+              "hi": "भुगतान की विशिष्ट तिथि अज्ञात है।"
+            }
+          ]
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-12T21:00:18.753Z",
+          "repairAttempt": 0
+        }
+      },
+      "ocrText": "ASTER COMPLETION SCHOLARSHIP\n\nAcademic year 2026-27. Fictional nonpersonal test.\n\nThe tuition award is INR 18,000. Hostel costs are not covered.\n\nSubmit a signed renewal form AND an attendance letter by 9 March 2027.\nLate applications are rejected. Renewal is not automatic.\n\nThe payment date is not stated. Ask the scholarship office.\n"
+    }
+  ],
+  "pageErrors": []
+}

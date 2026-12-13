@@ -1,0 +1,68 @@
+{
+  "id": "r7",
+  "title": {
+    "en": "Repayment upon withdrawal",
+    "hi": "वापसी पर पुनर्भुगतान"
+  },
+  "explanation": {
+    "en": "If a student withdraws before 30 June 2027, the student must repay INR 12,000 within 21 days of written notice.",
+    "hi": "यदि कोई छात्र 30 जून 2027 से पहले वापस ले लेता है, तो उसे लिखित सूचना के 21 दिनों के भीतर 12,000 रुपये का पुनर्भुगतान करना होगा।"
+  },
+  "action": {
+    "en": "Repay INR 12,000 within 21 days of receiving written notice if withdrawing before 30 June 2027.",
+    "hi": "यदि 30 जून 2027 से पहले वापस ले रहे हैं, तो लिखित सूचना प्राप्त होने के 21 दिनों के भीतर 12,000 रुपये का पुनर्भुगतान करें।"
+  },
+  "evidence": null,
+  "condition": {
+    "en": "Withdrawal before 30 June 2027.",
+    "hi": "30 जून 2027 से पहले वापसी।"
+  },
+  "obligation": "conditional",
+  "deadlineText": null,
+  "deadlineISO": null,
+  "consequence": {
+    "en": "Repayment of INR 12,000.",
+    "hi": "12,000 रुपये का पुनर्भुगतान।"
+  },
+  "needsClarification": false,
+  "citations": [
+    {
+      "passageId": "p2",
+      "quote": "If a student withdraws before 30 June 2027, the student must repay INR 12,000 within 21 days of written notice."
+    }
+  ],
+  "logic": [
+    {
+      "operator": "all",
+      "items": [
+        {
+          "en": "Withdrawal before 30 June 2027",
+          "hi": "30 जून 2027 से पहले वापसी",
+          "citations": [
+            {
+              "passageId": "p2",
+              "quote": "If a student withdraws before 30 June 2027"
+            }
+          ]
+        },
+        {
+          "en": "Repay INR 12,000 within 21 days of written notice",
+          "hi": "लिखित सूचना के 21 दिनों के भीतर 12,000 रुपये का पुनर्भुगतान करें",
+          "citations": [
+            {
+              "passageId": "p2",
+              "quote": "the student must repay INR 12,000 within 21 days of written notice."
+            }
+          ]
+        }
+      ],
+      "approval": "not-stated",
+      "citations": [
+        {
+          "passageId": "p2",
+          "quote": "If a student withdraws before 30 June 2027, the student must repay INR 12,000 within 21 days of written notice."
+        }
+      ]
+    }
+  ]
+}

@@ -34,7 +34,7 @@ test("sample workspace: evidence, Hindi and checklist without an AI call", async
     })
     .check();
   await expect(
-    page.getByRole("heading", { name: "1 of 5 marked complete" }),
+    page.getByRole("heading", { name: "1 of 6 marked complete" }),
   ).toBeVisible();
   expect(calls).toBe(0);
 });
@@ -70,6 +70,7 @@ test("explicit persistence and clearing", async ({ page }) => {
   await page
     .getByRole("button", { name: "Explore the fictional sample" })
     .click();
+  await page.getByText("Device settings", { exact: true }).click();
   await page
     .getByRole("checkbox", { name: "Save text and plan on this device" })
     .check();

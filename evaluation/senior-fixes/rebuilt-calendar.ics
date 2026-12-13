@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Scholarship Keep//Renewal Plan//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:389f9b88358ad9fc@scholarshipkeep.local
+DTSTAMP:20261213T114852Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Renewal submission
+DESCRIPTION:Submit the renewal form and required documents through the in
+ stitution's scholarship portal.\nDeadline: 22 January 2027. All-day remin
+ der\; no cutoff time is inferred.\nudaya-revised-notice.pdf\, page 1: The
+  revised submission deadline is 22 January 2027.\nudaya-revised-notice.pd
+ f\, page 1: Submit the renewal form and required documents by 22 January 
+ 2027 through the institution's scholarship portal.\nudaya-revised-notice.
+ pdf\, page 1: Late applications will not be considered unless the scholar
+ ship office grants a written extension.\nBased on the current analysed do
+ cument set\; separately compared notices apply only after a reviewed rebu
+ ild.
+END:VEVENT
+END:VCALENDAR

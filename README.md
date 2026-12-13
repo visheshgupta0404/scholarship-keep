@@ -22,7 +22,7 @@ Verified using real Gemini calls and fictional documents. Video viewing is publi
 
 ## Judge audit and current status
 
-See [JUDGE_AUDIT.md](JUDGE_AUDIT.md) for reproduced evidence-validation, stale-request, cancellation and calendar defects and their fixes. Current checks: 59 unit tests, 15 non-live browser tests, separately enabled real public PDF/photo flows and a successful 20-page synthetic payload. Chat shows original quotations inline. Editing source text resets review and cancels outdated requests; clearing is available while processing. Numeric dates cannot borrow a different day/month/year from another cited clause. Calendar exports use distinct source-based event IDs and escape all line endings.
+See [JUDGE_AUDIT.md](JUDGE_AUDIT.md) for reproduced evidence-validation, stale-request, cancellation and calendar defects and their fixes. Current automated regression checks: 108 unit tests, 27 non-live browser tests, separately enabled real public PDF/photo flows and a successful 20-page synthetic payload. Chat shows original quotations inline. Editing source text resets review and cancels outdated requests; clearing is available while processing. Numeric dates cannot borrow a different day/month/year from another cited clause. Calendar exports use distinct source-based event IDs and escape all line endings.
 
 Demo production is intentionally deferred until the user resumes it. The final video will include synchronized captions with audio. No hackathon submission is authorized at present.
 
@@ -173,3 +173,7 @@ Detailed work/status: [WORK_LEDGER.md](WORK_LEDGER.md). Independent student/Hind
 ## Exact quotation and unresolved-clause handling
 
 A concatenation of noncontiguous source sentences is split into separate citations only when each sentence independently matches the same source page verbatim. Fabricated wording is rejected. After bounded repair, unresolved coverage can appear as clearly labeled source-review tasks, with original quotes and no guessed calendar date. Such tasks remain unresolved in source review and do not certify compliance. Latest unfamiliar-policy/image audit: UNFAMILIAR_JUDGE_AUDIT.md.
+
+## Senior tester fixes — 13 December 2026 IST
+
+The eleven interactive audit findings now have targeted fixes and regressions. See [SENIOR_TESTER_FIX_VERIFICATION.md](SENIOR_TESTER_FIX_VERIFICATION.md) for the per-bug changes, current public validation and remaining human checks. Local saving is under **Device settings** on mobile and desktop. Reviewed rebuilds have an explicit warned return to the earlier plan until success. Broad document answers include a verbatim cross-page instruction inventory; incomplete lists remain uncertain. Coverage repair adds missing requirements to the validated base instead of regenerating it. No demo or submission has been made.

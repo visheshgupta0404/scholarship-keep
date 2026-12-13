@@ -1,3 +1,4 @@
+import { useUI } from "../ui-language";
 import { evidencePacket } from "../../shared/evidence-packet";
 import type { TaskStatus } from "../../shared/schema";
 import type { ReviewCategory } from "../../shared/source-review";
@@ -22,34 +23,56 @@ export function ExportPanel({
   onError: (s: string) => void;
   onNotice: (s: string) => void;
 }) {
+  const ui = useUI();
   const [draft, setDraft] = useState("");
   const count = a.requirements.filter(
     (r) => r.deadlineISO && !r.needsClarification,
   ).length;
+  const t = (en: string, hi: string) => (lang === "en" ? en : hi);
   function prepare() {
+    const questions = [
+      ...a.missing
+        .filter(
+          (m) =>
+            !/Some source clauses remain unresolved|Source-review tasks preserve/.test(
+              m.en,
+            ),
+        )
+        .map((m) => m[lang]),
+      ...a.requirements
+        .filter((r) => r.origin === "source-review" || r.needsClarification)
+        .map(
+          (r) =>
+            t(
+              "Please explain how this clause applies and what action is needed: ",
+              "कृपया बताएँ यह खंड कैसे लागू है और क्या करना होगा: ",
+            ) + r.citations.map((c) => `“${c.quote}”`).join(" "),
+        ),
+    ];
     setDraft(
       lang === "en"
-        ? `Dear Scholarship Office,\n\nI am reviewing ${a.title.en}. Please clarify:\n\n${a.missing.map((m) => "- " + m.en).join("\n")}\n\nPlease confirm which instructions apply if a revised notice conflicts with the original policy.\n\nThank you.`
-        : `आदरणीय छात्रवृत्ति कार्यालय,\n\nमैं ${a.title.hi} की जानकारी देख रहा/रही हूँ। कृपया स्पष्ट करें:\n\n${a.missing.map((m) => "- " + m.hi).join("\n")}\n\nयदि नई सूचना और पुरानी नीति में अंतर है तो कृपया लागू निर्देश की पुष्टि करें।\n\nधन्यवाद।`,
+        ? `Dear Scholarship Office,\n\nI am reviewing ${a.title.en}. Please clarify:\n\n${questions.map((m) => "- " + m).join("\n")}\n\nPlease confirm which instructions apply if a revised notice conflicts with the original policy.\n\nThank you.`
+        : `आदरणीय छात्रवृत्ति कार्यालय,\n\nमैं ${a.title.hi} की जानकारी देख रहा/रही हूँ। कृपया स्पष्ट करें:\n\n${questions.map((m) => "- " + m).join("\n")}\n\nयदि नई सूचना और पुरानी नीति में अंतर है तो कृपया लागू निर्देश की पुष्टि करें।\n\nधन्यवाद।`,
     );
   }
   return (
     <section className="panel export-panel">
-      <span className="eyebrow">TAKE YOUR PLAN WITH YOU</span>
-      <h2>Ready for your next step.</h2>
+      <span className="eyebrow">{ui("TAKE YOUR PLAN WITH YOU")}</span>
+      <h2>{ui("Ready for your next step.")}</h2>
       <p className="muted">
-        Exports reflect the current analysed plan. A separately compared revised
-        notice is not automatically applied.
+        {ui(
+          "Exports reflect the current analysed plan. A separately compared revised notice is not automatically applied.",
+        )}
       </p>
       <p className="small muted">
-        Evidence exports contain interpreted text and source quotations,
-        including unresolved clauses. Check for sensitive content before
-        sharing. They are not official certificates.
+        {ui(
+          "Evidence exports contain interpreted text and source quotations, including unresolved clauses. Check for sensitive content before sharing. They are not official certificates.",
+        )}
       </p>
       <div className="comparison-actions">
         <button className="button secondary" onClick={() => window.print()}>
           <Printer size={16} />
-          Print / Save as PDF
+          {ui("Print / Save as PDF")}
         </button>
         <button
           className="button secondary"
@@ -63,7 +86,7 @@ export function ExportPanel({
           }
         >
           <CalendarDays size={16} />
-          Download calendar ({count})
+          {t("Download calendar", "कैलेंडर डाउनलोड करें")} ({count})
         </button>
         <button
           className="button secondary"
@@ -79,21 +102,21 @@ export function ExportPanel({
             )
           }
         >
-          Download evidence packet
+          {ui("Download evidence packet")}
         </button>
         <button className="text-button" onClick={prepare}>
-          Prepare clarification draft
+          {ui("Prepare clarification draft")}
           <ArrowRight size={15} />
         </button>
       </div>
       <p className="small muted">
-        Calendar events use full-day dates. No cutoff time or automatic reminder
-        is inferred. Importing a revised plan may not remove older events;
-        remove obsolete dates in your calendar.
+        {ui(
+          "Calendar events use full-day dates. No cutoff time or automatic reminder is inferred. Importing a revised plan may not remove older events; remove obsolete dates in your calendar.",
+        )}
       </p>
       {draft ? (
         <div className="clarification-draft">
-          <label htmlFor="draft">Edit your clarification message</label>
+          <label htmlFor="draft">{ui("Edit your clarification message")}</label>
           <textarea
             id="draft"
             value={draft}
@@ -106,16 +129,18 @@ export function ExportPanel({
               try {
                 await navigator.clipboard.writeText(draft);
                 onNotice(
-                  "Draft copied. Review before sending. Nothing was sent.",
+                  ui("Draft copied. Review before sending. Nothing was sent."),
                 );
               } catch {
-                onError("Please select and copy the draft manually.");
+                onError(ui("Please select and copy the draft manually."));
               }
             }}
           >
-            Copy draft
+            {ui("Copy draft")}
           </button>
-          <span className="small muted"> Nothing is sent from this app.</span>
+          <span className="small muted">
+            {ui("Nothing is sent from this app.")}
+          </span>
         </div>
       ) : null}
     </section>

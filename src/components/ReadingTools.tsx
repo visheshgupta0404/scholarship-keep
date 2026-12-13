@@ -69,6 +69,7 @@ export function ReadingTools({
       simple && r
         ? [
             r.action[lang],
+            r.explanation[lang],
             r.condition?.[lang],
             ...(r.logic ?? []).flatMap((g) => [
               g.operator === "all"
@@ -175,6 +176,7 @@ export function ReadingTools({
                     : t("Required", "ज़रूरी")}
               </span>
               <h3>{r.action[lang]}</h3>
+              <p>{r.explanation[lang]}</p>
               <ConditionLogic
                 requirement={r}
                 lang={lang}

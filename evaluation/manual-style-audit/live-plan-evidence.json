@@ -1,0 +1,640 @@
+{
+  "format": "scholarship-keep-evidence-v1",
+  "createdAt": "2026-12-12T20:22:47.869Z",
+  "language": "en",
+  "notice": "Contains source quotations and interpreted text. Not an official certificate, approval or completeness guarantee. Keep private if content is sensitive. Original binary files and whole-page transcriptions are not included.",
+  "scope": {
+    "scopes": [
+      {
+        "id": "3a0b5447-6e55-42a9-9954-c190694b34db",
+        "name": "UDAYA STUDENT SCHOLARSHIP",
+        "cycle": "2026-2027",
+        "cycles": [
+          "2026-2027"
+        ],
+        "issueDate": "1 December 2026",
+        "role": "policy",
+        "evidence": [
+          {
+            "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+            "quote": "UDAYA STUDENT SCHOLARSHIP - FICTIONAL DEMONSTRATION ONLY"
+          },
+          {
+            "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+            "quote": "Academic year 2026-27"
+          }
+        ]
+      }
+    ],
+    "status": "same"
+  },
+  "documents": [
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db",
+      "name": "udaya-renewal-policy.pdf",
+      "role": "policy",
+      "pages": [
+        {
+          "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+          "page": 1,
+          "method": "text"
+        },
+        {
+          "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+          "page": 2,
+          "method": "text"
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "academic-attendance-req",
+      "title": {
+        "en": "Academic and attendance standards",
+        "hi": "शैक्षणिक और उपस्थिति मानक"
+      },
+      "explanation": {
+        "en": "Renewal requires a CGPA of at least 7.5 AND attendance of at least 75 percent.",
+        "hi": "नवीनीकरण के लिए कम से कम 7.5 का सीजीपीए और कम से कम 75 प्रतिशत उपस्थिति आवश्यक है।"
+      },
+      "action": {
+        "en": "Maintain a CGPA of at least 7.5 and attendance of at least 75 percent.",
+        "hi": "कम से कम 7.5 का सीजीपीए और कम से कम 75 प्रतिशत उपस्थिति बनाए रखें।"
+      },
+      "evidence": null,
+      "condition": null,
+      "obligation": "required",
+      "deadlineText": null,
+      "deadlineISO": null,
+      "consequence": null,
+      "needsClarification": false,
+      "citations": [
+        {
+          "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+          "quote": "Renewal requires a CGPA of at least 7.5 AND attendance of at least 75 percent in the preceding academic year."
+        }
+      ],
+      "logic": [
+        {
+          "operator": "all",
+          "items": [
+            {
+              "en": "CGPA of at least 7.5",
+              "hi": "कम से कम 7.5 का सीजीपीए",
+              "citations": [
+                {
+                  "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+                  "quote": "Renewal requires a CGPA of at least 7.5"
+                }
+              ]
+            },
+            {
+              "en": "Attendance of at least 75 percent",
+              "hi": "कम से कम 75 प्रतिशत उपस्थिति",
+              "citations": [
+                {
+                  "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+                  "quote": "attendance of at least 75 percent"
+                }
+              ]
+            }
+          ],
+          "approval": "not-stated",
+          "citations": [
+            {
+              "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+              "quote": "Renewal requires a CGPA of at least 7.5 AND attendance of at least 75 percent in the preceding academic year."
+            }
+          ]
+        }
+      ],
+      "personalStatus": "todo",
+      "numericConditions": []
+    },
+    {
+      "id": "document-submission",
+      "title": {
+        "en": "Submit required documents",
+        "hi": "आवश्यक दस्तावेज जमा करें"
+      },
+      "explanation": {
+        "en": "Submit the preceding year's transcript AND an attendance certificate signed by the department.",
+        "hi": "पिछले वर्ष की ट्रांसक्रिप्ट और विभाग द्वारा हस्ताक्षरित उपस्थिति प्रमाण पत्र जमा करें।"
+      },
+      "action": {
+        "en": "Upload the transcript and attendance certificate to the scholarship portal.",
+        "hi": "छात्रवृत्ति पोर्टल पर ट्रांसक्रिप्ट और उपस्थिति प्रमाण पत्र अपलोड करें।"
+      },
+      "evidence": {
+        "en": "Preceding year's transcript AND attendance certificate signed by the department.",
+        "hi": "पिछले वर्ष की ट्रांसक्रिप्ट और विभाग द्वारा हस्ताक्षरित उपस्थिति प्रमाण पत्र।"
+      },
+      "condition": null,
+      "obligation": "required",
+      "deadlineText": "15 January 2027",
+      "deadlineISO": "2027-01-15",
+      "consequence": {
+        "en": "Late applications will not be considered unless the scholarship office grants a written extension.",
+        "hi": "देर से प्राप्त आवेदनों पर विचार नहीं किया जाएगा जब तक कि छात्रवृत्ति कार्यालय लिखित विस्तार प्रदान न करे।"
+      },
+      "needsClarification": false,
+      "citations": [
+        {
+          "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+          "quote": "Attach the preceding year's transcript AND an attendance certificate signed by the department."
+        },
+        {
+          "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+          "quote": "Submit the renewal form and required documents by 15 January 2027 through the institution's scholarship portal."
+        }
+      ],
+      "logic": [
+        {
+          "operator": "all",
+          "items": [
+            {
+              "en": "Preceding year's transcript",
+              "hi": "पिछले वर्ष की ट्रांसक्रिप्ट",
+              "citations": [
+                {
+                  "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+                  "quote": "Attach the preceding year's transcript"
+                }
+              ]
+            },
+            {
+              "en": "Attendance certificate signed by the department",
+              "hi": "विभाग द्वारा हस्ताक्षरित उपस्थिति प्रमाण पत्र",
+              "citations": [
+                {
+                  "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+                  "quote": "an attendance certificate signed by the department."
+                }
+              ]
+            }
+          ],
+          "approval": "not-stated",
+          "citations": [
+            {
+              "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+              "quote": "Attach the preceding year's transcript AND an attendance certificate signed by the department."
+            }
+          ]
+        }
+      ],
+      "personalStatus": "todo",
+      "numericConditions": []
+    },
+    {
+      "id": "medical-exception",
+      "title": {
+        "en": "Medical exception request",
+        "hi": "चिकित्सा अपवाद अनुरोध"
+      },
+      "explanation": {
+        "en": "Students with attendance between 70 percent and below 75 percent may request a medical exception.",
+        "hi": "70 प्रतिशत से 75 प्रतिशत से कम उपस्थिति वाले छात्र चिकित्सा अपवाद का अनुरोध कर सकते हैं।"
+      },
+      "action": {
+        "en": "Submit a medical certificate and written approval from the scholarship office.",
+        "hi": "चिकित्सा प्रमाण पत्र और छात्रवृत्ति कार्यालय से लिखित अनुमोदन जमा करें।"
+      },
+      "evidence": {
+        "en": "Medical certificate AND written office approval.",
+        "hi": "चिकित्सा प्रमाण पत्र और कार्यालय से लिखित अनुमोदन।"
+      },
+      "condition": {
+        "en": "Attendance from 70 percent to below 75 percent.",
+        "hi": "70 प्रतिशत से 75 प्रतिशत से कम उपस्थिति।"
+      },
+      "obligation": "conditional",
+      "deadlineText": null,
+      "deadlineISO": null,
+      "consequence": null,
+      "needsClarification": false,
+      "citations": [
+        {
+          "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+          "quote": "Students with attendance from 70 percent to below 75 percent may request a medical exception by submitting a medical certificate and written approval from the scholarship office."
+        }
+      ],
+      "logic": [
+        {
+          "operator": "all",
+          "items": [
+            {
+              "en": "Medical certificate",
+              "hi": "चिकित्सा प्रमाण पत्र",
+              "citations": [
+                {
+                  "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+                  "quote": "submitting a medical certificate"
+                }
+              ]
+            },
+            {
+              "en": "Written approval from the scholarship office",
+              "hi": "छात्रवृत्ति कार्यालय से लिखित अनुमोदन",
+              "citations": [
+                {
+                  "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+                  "quote": "written approval from the scholarship office."
+                }
+              ]
+            }
+          ],
+          "approval": "not-automatic",
+          "citations": [
+            {
+              "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+              "quote": "The exception is not automatic."
+            },
+            {
+              "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+              "quote": "Students with attendance from 70 percent to below 75 percent may request a medical exception by submitting a medical certificate and written approval from the scholarship office."
+            }
+          ]
+        }
+      ],
+      "personalStatus": "todo",
+      "numericConditions": [
+        {
+          "operator": "below",
+          "value": "75"
+        }
+      ]
+    },
+    {
+      "id": "tuition-award-declaration",
+      "title": {
+        "en": "Declare other tuition awards",
+        "hi": "अन्य शिक्षण पुरस्कार घोषित करें"
+      },
+      "explanation": {
+        "en": "You cannot receive this award and another tuition scholarship for the same period.",
+        "hi": "आप इस अवधि के लिए यह पुरस्कार और कोई अन्य शिक्षण छात्रवृत्ति प्राप्त नहीं कर सकते हैं।"
+      },
+      "action": {
+        "en": "Declare any other tuition scholarship for the same academic year and contact the office before accepting an overlapping award.",
+        "hi": "उसी शैक्षणिक वर्ष के लिए किसी अन्य शिक्षण छात्रवृत्ति की घोषणा करें और ओवरलैपिंग पुरस्कार स्वीकार करने से पहले कार्यालय से संपर्क करें।"
+      },
+      "evidence": null,
+      "condition": null,
+      "obligation": "required",
+      "deadlineText": null,
+      "deadlineISO": null,
+      "consequence": null,
+      "needsClarification": false,
+      "citations": [
+        {
+          "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+          "quote": "Declare any other tuition scholarship for the same academic year. A student cannot receive this award and another tuition scholarship for the same period; contact the office before accepting an overlapping award."
+        }
+      ],
+      "logic": [],
+      "personalStatus": "todo",
+      "numericConditions": []
+    },
+    {
+      "origin": "source-review",
+      "id": "source-review-3a0b5447-6e55-42a9-9954-c190694b34db-p1-1dz2twq-15",
+      "title": {
+        "en": "Unresolved source clause — review required",
+        "hi": "स्रोत का अनसुलझा खंड — समीक्षा ज़रूरी"
+      },
+      "explanation": {
+        "en": "The model did not reliably turn this clause into a checklist action after repair. Read the original wording below; this review task is not a completed interpretation.",
+        "hi": "सुधार के बाद भी मॉडल इस खंड से भरोसेमंद कदम नहीं निकाल सका। नीचे मूल शब्द पढ़ें; यह समीक्षा का काम है, पूरी व्याख्या नहीं।"
+      },
+      "action": {
+        "en": "Review this clause with the scholarship office before relying on the plan.",
+        "hi": "योजना पर भरोसा करने से पहले छात्रवृत्ति कार्यालय से इस खंड की पुष्टि करें।"
+      },
+      "evidence": null,
+      "condition": null,
+      "obligation": "recommended",
+      "deadlineText": null,
+      "deadlineISO": null,
+      "consequence": null,
+      "needsClarification": true,
+      "citations": [
+        {
+          "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+          "quote": "A medical exception request also requires the medical certificate and written office approval."
+        }
+      ],
+      "personalStatus": "todo",
+      "numericConditions": []
+    }
+  ],
+  "summary": [
+    {
+      "text": {
+        "en": "The scholarship provides INR 40,000 annually for tuition fees only.",
+        "hi": "छात्रवृत्ति केवल शिक्षण शुल्क के लिए प्रति वर्ष 40,000 रुपये प्रदान करती है।"
+      },
+      "citations": [
+        {
+          "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+          "quote": "The annual award is INR 40,000 for tuition fees only."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Renewal requires meeting specific academic and attendance standards, with a submission deadline of 15 January 2027.",
+        "hi": "नवीनीकरण के लिए विशिष्ट शैक्षणिक और उपस्थिति मानकों को पूरा करना आवश्यक है, जिसकी अंतिम तिथि 15 जनवरी 2027 है।"
+      },
+      "citations": [
+        {
+          "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+          "quote": "Renewal requires a CGPA of at least 7.5 AND attendance of at least 75 percent in the preceding academic year."
+        },
+        {
+          "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+          "quote": "Submit the renewal form and required documents by 15 January 2027 through the institution's scholarship portal."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "award-amount",
+      "label": {
+        "en": "Annual award amount",
+        "hi": "वार्षिक पुरस्कार राशि"
+      },
+      "value": "INR 40,000",
+      "kind": "amount",
+      "citations": [
+        {
+          "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+          "quote": "The annual award is INR 40,000 for tuition fees only."
+        }
+      ]
+    },
+    {
+      "id": "submission-deadline",
+      "label": {
+        "en": "Renewal submission deadline",
+        "hi": "नवीनीकरण जमा करने की अंतिम तिथि"
+      },
+      "value": "15 January 2027",
+      "kind": "deadline",
+      "citations": [
+        {
+          "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+          "quote": "Submit the renewal form and required documents by 15 January 2027"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "id": "overlapping-award-risk",
+      "title": {
+        "en": "Overlapping award risk",
+        "hi": "ओवरलैपिंग पुरस्कार जोखिम"
+      },
+      "explanation": {
+        "en": "A student cannot receive this award and another tuition scholarship for the same period.",
+        "hi": "एक छात्र उसी अवधि के लिए यह पुरस्कार और कोई अन्य शिक्षण छात्रवृत्ति प्राप्त नहीं कर सकता है।"
+      },
+      "citations": [
+        {
+          "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+          "quote": "A student cannot receive this award and another tuition scholarship for the same period; contact the office before accepting an overlapping award."
+        }
+      ]
+    },
+    {
+      "id": "source-rule-excluded-costs",
+      "title": {
+        "en": "Check the award's coverage limits",
+        "hi": "छात्रवृत्ति की खर्च सीमा देखें"
+      },
+      "explanation": {
+        "en": "This clause limits which costs the award covers. Check the excluded expenses before budgeting.",
+        "hi": "यह खंड बताता है कि किन खर्चों की सहायता मिलती है। बजट बनाने से पहले बाहर रखे गए खर्च देखें।"
+      },
+      "citations": [
+        {
+          "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+          "quote": "Award coverage\nThe annual award is INR 40,000 for tuition fees only."
+        }
+      ]
+    },
+    {
+      "id": "source-rule-late-submission",
+      "title": {
+        "en": "Check the late-submission rule",
+        "hi": "देर से जमा करने का नियम देखें"
+      },
+      "explanation": {
+        "en": "This clause restricts late submissions or requires an extension. Do not assume a grace period.",
+        "hi": "यह खंड देर से जमा करने को सीमित करता है या समय बढ़ाने की अनुमति माँगता है। अतिरिक्त समय अपने आप न मानें।"
+      },
+      "citations": [
+        {
+          "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+          "quote": "Late applications will not be considered unless the scholarship office grants a\nwritten extension."
+        }
+      ]
+    },
+    {
+      "id": "source-rule-no-guarantee",
+      "title": {
+        "en": "An application is not an approval",
+        "hi": "आवेदन का अर्थ स्वीकृति नहीं है"
+      },
+      "explanation": {
+        "en": "This clause says submission does not guarantee approval or renewal. Wait for the office's decision.",
+        "hi": "इस खंड के अनुसार आवेदन देने से स्वीकृति या नवीनीकरण की गारंटी नहीं मिलती। कार्यालय के निर्णय की प्रतीक्षा करें।"
+      },
+      "citations": [
+        {
+          "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+          "quote": "Review and payment\nSubmitting a complete application does not guarantee renewal."
+        }
+      ]
+    }
+  ],
+  "questionsForOffice": [
+    {
+      "en": "Payment date",
+      "hi": "भुगतान की तारीख"
+    },
+    {
+      "en": "Appeal deadline",
+      "hi": "अपील की अंतिम तिथि"
+    },
+    {
+      "en": "Some source clauses remain unresolved. Source-review tasks preserve the original wording; they do not certify completeness.",
+      "hi": "कुछ स्रोत खंड अनसुलझे हैं। समीक्षा के काम मूल शब्द सुरक्षित रखते हैं; वे पूर्णता का प्रमाण नहीं हैं।"
+    }
+  ],
+  "unresolvedClauses": [
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p1-r6t9yr-0",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+        "quote": "UDAYA STUDENT SCHOLARSHIP - FICTIONAL DEMONSTRATION ONLY"
+      },
+      "reason": "Source classification suggestion; not a completeness guarantee."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p1-1t5iw9m-1",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+        "quote": "Renewal policy | Academic year 2026-27 | Issued 1 December 2026"
+      },
+      "reason": "Source classification suggestion; not a completeness guarantee."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p1-1t39y17-4",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+        "quote": "Hostel, meals, transport and other living expenses are not covered."
+      },
+      "reason": "Source classification suggestion; not a completeness guarantee."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p1-1t4dtuo-5",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+        "quote": "Academic and attendance conditions"
+      },
+      "reason": "Source classification suggestion; not a completeness guarantee."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p1-hj80as-8",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+        "quote": "Meeting only one condition is not sufficient."
+      },
+      "reason": "Source classification suggestion; not a completeness guarantee."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p1-15y2n0h-9",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+        "quote": "Limited attendance exception"
+      },
+      "reason": "Source classification suggestion; not a completeness guarantee."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p1-1tunmtr-12",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+        "quote": "No exception for a CGPA below 7.5 is stated in this policy."
+      },
+      "reason": "Source classification suggestion; not a completeness guarantee."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p1-11natou-13",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+        "quote": "Required documents"
+      },
+      "reason": "Possible obligation without a full-clause action quotation."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p1-1dz2twq-15",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+        "quote": "A medical exception request also requires the medical certificate and written office approval."
+      },
+      "reason": "Possible obligation without a full-clause action quotation."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p1-1mwebcc-16",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p1",
+        "quote": "This is a fictional public test policy, not a real scholarship or an invitation to apply."
+      },
+      "reason": "Source classification suggestion; not a completeness guarantee."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p2-r6t9yr-0",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+        "quote": "UDAYA STUDENT SCHOLARSHIP - FICTIONAL DEMONSTRATION ONLY"
+      },
+      "reason": "Source classification suggestion; not a completeness guarantee."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p2-1q1p6uq-1",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+        "quote": "Renewal instructions | Academic year 2026-27"
+      },
+      "reason": "Source classification suggestion; not a completeness guarantee."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p2-1ybpchb-2",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+        "quote": "Submission deadline"
+      },
+      "reason": "Possible obligation without a full-clause action quotation."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p2-mtsctt-5",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+        "quote": "Other tuition awards"
+      },
+      "reason": "Source classification suggestion; not a completeness guarantee."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p2-1mzgkh7-11",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+        "quote": "The scholarship office reviews applications and communicates its decision."
+      },
+      "reason": "Source classification suggestion; not a completeness guarantee."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p2-9xprqw-12",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+        "quote": "This policy does not specify a payment date or an appeal deadline."
+      },
+      "reason": "Possible obligation without a full-clause action quotation."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p2-rcnao7-13",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+        "quote": "Where to clarify"
+      },
+      "reason": "Source classification suggestion; not a completeness guarantee."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p2-1jhrpew-14",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+        "quote": "Ask your institution's scholarship office about exceptions, deadline extensions, conflicting notices and matters not covered in this policy."
+      },
+      "reason": "Possible obligation without a full-clause action quotation."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p2-1j8tj9i-15",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+        "quote": "Do not send personal documents through this demonstration app."
+      },
+      "reason": "Source classification suggestion; not a completeness guarantee."
+    },
+    {
+      "id": "3a0b5447-6e55-42a9-9954-c190694b34db-p2-dtp5ea-16",
+      "citation": {
+        "passageId": "3a0b5447-6e55-42a9-9954-c190694b34db-p2",
+        "quote": "End of fictional sample."
+      },
+      "reason": "Source classification suggestion; not a completeness guarantee."
+    }
+  ],
+  "readerClassifications": {}
+}

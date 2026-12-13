@@ -125,12 +125,18 @@ export function validateAnalysis(a: Analysis, documents: SourceDocument[]) {
   ])
     checkCitations(item.citations, documents);
   const numberedClaims = [
-    ...a.facts.map((f) => ({ text: f.value, citations: f.citations })),
-    ...a.summary.map((s) => ({
+    ...a.facts.map((f, i) => ({
+      text: f.value,
+      citations: f.citations,
+      location: `facts.${i}.value`,
+    })),
+    ...a.summary.map((s, i) => ({
+      location: `summary.${i}.text`,
       text: `${s.text.en} ${s.text.hi}`,
       citations: s.citations,
     })),
-    ...a.requirements.map((r) => ({
+    ...a.requirements.map((r, i) => ({
+      location: `requirements.${i}`,
       text: [
         r.title,
         r.explanation,
@@ -144,14 +150,21 @@ export function validateAnalysis(a: Analysis, documents: SourceDocument[]) {
         .join(" "),
       citations: r.citations,
     })),
-    ...a.concerns.map((c) => ({
+    ...a.concerns.map((c, i) => ({
+      location: `concerns.${i}`,
       text: `${c.title.en} ${c.title.hi} ${c.explanation.en} ${c.explanation.hi}`,
       citations: c.citations,
     })),
   ];
   for (const claim of numberedClaims) {
-    checkNumbers(claim.text, claim.citations);
-    checkMeaning(claim.text, claim.citations);
+    try {
+      checkNumbers(claim.text, claim.citations);
+      checkMeaning(claim.text, claim.citations);
+    } catch (error) {
+      throw new Error(
+        `${error instanceof Error ? error.message : "Unsupported claim."} Field: ${claim.location}`,
+      );
+    }
   }
   for (const r of a.requirements) {
     for (const group of r.logic ?? []) {
@@ -249,27 +262,57 @@ export function validateAnalysis(a: Analysis, documents: SourceDocument[]) {
   return addExplicitRiskWarnings(a, documents);
 }
 export function validateAnswer(answer: Answer, docs: SourceDocument[]) {
+  checkCitations(answer.documentInstructions ?? [], docs);
   checkDocuments(docs);
   if (answer.status !== "not-stated" && !answer.citations.length)
     throw new Error("An answer without source evidence was rejected.");
   checkCitations(answer.citations, docs);
-  checkNumbers(`${answer.text.en} ${answer.text.hi}`, answer.citations);
-  if (answer.status === "answered")
-    checkMeaning(`${answer.text.en} ${answer.text.hi}`, answer.citations);
+  const checkClaim = (
+    text: string,
+    refs: Citation[],
+    location: string,
+    meaning = true,
+  ) => {
+    try {
+      checkNumbers(text, refs);
+      if (meaning) checkMeaning(text, refs);
+    } catch (error) {
+      throw new Error(
+        `${error instanceof Error ? error.message : "Unsupported claim."} Field: ${location}`,
+      );
+    }
+  };
+  checkClaim(
+    `${answer.text.en} ${answer.text.hi}`,
+    answer.citations,
+    "answer.text",
+    answer.status === "answered",
+  );
   if (answer.conditions) {
     const evidence = answer.conditionCitations ?? answer.citations;
     checkCitations(evidence, docs);
-    checkNumbers(`${answer.conditions.en} ${answer.conditions.hi}`, evidence);
-    checkMeaning(`${answer.conditions.en} ${answer.conditions.hi}`, evidence);
+    checkClaim(
+      `${answer.conditions.en} ${answer.conditions.hi}`,
+      evidence,
+      "answer.conditions",
+    );
     if (!evidence.length)
       throw new Error("Conditions require their own source evidence.");
   }
-  for (const item of answer.unknowns ?? [])
-    checkNumbers(`${item.en} ${item.hi}`, answer.citations);
-  for (const claim of answer.claims ?? []) {
+  for (const [i, item] of (answer.unknowns ?? []).entries())
+    checkClaim(
+      `${item.en} ${item.hi}`,
+      answer.citations,
+      `answer.unknowns.${i}`,
+      false,
+    );
+  for (const [i, claim] of (answer.claims ?? []).entries()) {
     checkCitations(claim.citations, docs);
-    checkNumbers(`${claim.text.en} ${claim.text.hi}`, claim.citations);
-    checkMeaning(`${claim.text.en} ${claim.text.hi}`, claim.citations);
+    checkClaim(
+      `${claim.text.en} ${claim.text.hi}`,
+      claim.citations,
+      `answer.claims.${i}`,
+    );
   }
   return answer;
 }

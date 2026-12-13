@@ -1,0 +1,61 @@
+{
+  "format": "scholarship-keep-evidence-v1",
+  "requirements": [
+    {
+      "id": "academic-attendance-req",
+      "title": "Academic and attendance standards",
+      "action": "Maintain a CGPA of at least 7.5 and attendance of at least 75 percent.",
+      "obligation": "required",
+      "deadline": null,
+      "quotes": [
+        "Renewal requires a CGPA of at least 7.5 AND attendance of at least 75 percent in the preceding academic year."
+      ]
+    },
+    {
+      "id": "document-submission",
+      "title": "Submit required documents",
+      "action": "Upload the transcript and attendance certificate to the scholarship portal.",
+      "obligation": "required",
+      "deadline": "15 January 2027",
+      "consequence": "Late applications will not be considered unless the scholarship office grants a written extension.",
+      "quotes": [
+        "Attach the preceding year's transcript AND an attendance certificate signed by the department.",
+        "Submit the renewal form and required documents by 15 January 2027 through the institution's scholarship portal."
+      ]
+    },
+    {
+      "id": "medical-exception",
+      "title": "Medical exception request",
+      "action": "Submit a medical certificate and written approval from the scholarship office.",
+      "obligation": "conditional",
+      "condition": "Attendance from 70 percent to below 75 percent.",
+      "deadline": null,
+      "quotes": [
+        "Students with attendance from 70 percent to below 75 percent may request a medical exception by submitting a medical certificate and written approval from the scholarship office."
+      ]
+    },
+    {
+      "id": "tuition-award-declaration",
+      "title": "Declare other tuition awards",
+      "action": "Declare any other tuition scholarship for the same academic year and contact the office before accepting an overlapping award.",
+      "obligation": "required",
+      "deadline": null,
+      "quotes": [
+        "Declare any other tuition scholarship for the same academic year. A student cannot receive this award and another tuition scholarship for the same period; contact the office before accepting an overlapping award."
+      ]
+    },
+    {
+      "id": "source-review-3a0b5447-6e55-42a9-9954-c190694b34db-p1-1dz2twq-15",
+      "title": "Unresolved source clause — review required",
+      "action": "Review this clause with the scholarship office before relying on the plan.",
+      "obligation": "recommended",
+      "deadline": null,
+      "origin": "source-review",
+      "quotes": [
+        "A medical exception request also requires the medical certificate and written office approval."
+      ]
+    }
+  ],
+  "hasRenewalFormAction": false,
+  "hasRenewalFormSource": true
+}

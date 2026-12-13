@@ -1,0 +1,268 @@
+{
+  "base": "https://scholarship-keep.visheshg990.workers.dev",
+  "runAt": "2026-12-13T11:44:46.979Z",
+  "note": "Actual public browser actions and real free-model calls. Newly authored fictional documents. Failures retained; no authored answer substituted. Synthetic photo, not a real camera image.",
+  "records": [
+    {
+      "id": "kesar-analysis",
+      "status": 504,
+      "durationMs": 32483,
+      "result": {
+        "error": "The AI request timed out. Your workspace is preserved. Please retry."
+      }
+    },
+    {
+      "id": "information-no-action",
+      "status": 200,
+      "durationMs": 2642,
+      "result": {
+        "data": {
+          "title": {
+            "en": "Devika Information Scholarship",
+            "hi": "देविका सूचना छात्रवृत्ति"
+          },
+          "summary": [
+            {
+              "text": {
+                "en": "This document provides background information for the 2026-27 academic year and states that no action is required from the student.",
+                "hi": "यह दस्तावेज़ 2026-27 शैक्षणिक वर्ष के लिए पृष्ठभूमि की जानकारी प्रदान करता है और बताता है कि छात्र से किसी कार्रवाई की आवश्यकता नहीं है।"
+              },
+              "citations": [
+                {
+                  "passageId": "5b9fb471-1f1f-472b-a469-8cde00dae533-p1",
+                  "quote": "Academic year 2026-27"
+                },
+                {
+                  "passageId": "5b9fb471-1f1f-472b-a469-8cde00dae533-p1",
+                  "quote": "This notice asks the reader to do nothing."
+                },
+                {
+                  "passageId": "5b9fb471-1f1f-472b-a469-8cde00dae533-p2",
+                  "quote": "This letter provides background information only."
+                }
+              ]
+            }
+          ],
+          "facts": [
+            {
+              "id": "f1",
+              "label": {
+                "en": "Academic cycle",
+                "hi": "शैक्षणिक चक्र"
+              },
+              "value": "2026-27",
+              "kind": "period",
+              "citations": [
+                {
+                  "passageId": "5b9fb471-1f1f-472b-a469-8cde00dae533-p1",
+                  "quote": "Academic year 2026-27"
+                }
+              ]
+            }
+          ],
+          "requirements": [],
+          "concerns": [],
+          "missing": [
+            {
+              "en": "No missing information identified as the document states no action is required.",
+              "hi": "कोई लापता जानकारी नहीं पहचानी गई क्योंकि दस्तावेज़ में कहा गया है कि किसी कार्रवाई की आवश्यकता नहीं है।"
+            }
+          ]
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-13T11:44:19.357Z",
+          "repairAttempt": 0
+        }
+      }
+    },
+    {
+      "id": "aster-photo",
+      "status": 200,
+      "durationMs": 13069,
+      "result": {
+        "data": {
+          "title": {
+            "en": "Aster Completion Scholarship 2026-27",
+            "hi": "एस्टर कंप्लीशन स्कॉलरशिप 2026-27"
+          },
+          "summary": [
+            {
+              "text": {
+                "en": "This scholarship provides a tuition award for the 2026-27 academic year.",
+                "hi": "यह छात्रवृत्ति 2026-27 शैक्षणिक वर्ष के लिए शिक्षण शुल्क पुरस्कार प्रदान करती है।"
+              },
+              "citations": [
+                {
+                  "passageId": "dacc1880-bef4-4fe5-8f76-9c0cd1da8ccc-p1",
+                  "quote": "ASTER COMPLETION SCHOLARSHIP\n\nAcademic year 2026-27."
+                },
+                {
+                  "passageId": "dacc1880-bef4-4fe5-8f76-9c0cd1da8ccc-p1",
+                  "quote": "The tuition award is INR 18,000."
+                }
+              ]
+            }
+          ],
+          "facts": [
+            {
+              "id": "f1",
+              "label": {
+                "en": "Tuition award amount",
+                "hi": "शिक्षण शुल्क पुरस्कार राशि"
+              },
+              "value": "INR 18,000",
+              "kind": "amount",
+              "citations": [
+                {
+                  "passageId": "dacc1880-bef4-4fe5-8f76-9c0cd1da8ccc-p1",
+                  "quote": "The tuition award is INR 18,000."
+                }
+              ]
+            },
+            {
+              "id": "f2",
+              "label": {
+                "en": "Academic cycle",
+                "hi": "शैक्षणिक चक्र"
+              },
+              "value": "2026-27",
+              "kind": "period",
+              "citations": [
+                {
+                  "passageId": "dacc1880-bef4-4fe5-8f76-9c0cd1da8ccc-p1",
+                  "quote": "Academic year 2026-27."
+                }
+              ]
+            }
+          ],
+          "requirements": [
+            {
+              "id": "r1",
+              "title": {
+                "en": "Renewal submission",
+                "hi": "नवीनीकरण प्रस्तुतीकरण"
+              },
+              "explanation": {
+                "en": "You must submit a signed renewal form and an attendance letter by the deadline.",
+                "hi": "आपको समय सीमा तक एक हस्ताक्षरित नवीनीकरण फॉर्म और एक उपस्थिति पत्र जमा करना होगा।"
+              },
+              "action": {
+                "en": "Submit a signed renewal form and an attendance letter.",
+                "hi": "एक हस्ताक्षरित नवीनीकरण फॉर्म और एक उपस्थिति पत्र जमा करें।"
+              },
+              "evidence": {
+                "en": "Signed renewal form and attendance letter.",
+                "hi": "हस्ताक्षरित नवीनीकरण फॉर्म और उपस्थिति पत्र।"
+              },
+              "condition": null,
+              "obligation": "required",
+              "deadlineText": "9 March 2027",
+              "deadlineISO": "2027-03-09",
+              "consequence": {
+                "en": "Late applications are rejected.",
+                "hi": "देर से प्राप्त आवेदनों को अस्वीकार कर दिया जाता है।"
+              },
+              "needsClarification": false,
+              "citations": [
+                {
+                  "passageId": "dacc1880-bef4-4fe5-8f76-9c0cd1da8ccc-p1",
+                  "quote": "Submit a signed renewal form AND an attendance letter by 9 March 2027.\nLate applications are rejected."
+                }
+              ],
+              "logic": [
+                {
+                  "operator": "all",
+                  "items": [
+                    {
+                      "en": "Submit a signed renewal form",
+                      "hi": "एक हस्ताक्षरित नवीनीकरण फॉर्म जमा करें",
+                      "citations": [
+                        {
+                          "passageId": "dacc1880-bef4-4fe5-8f76-9c0cd1da8ccc-p1",
+                          "quote": "Submit a signed renewal form"
+                        }
+                      ]
+                    },
+                    {
+                      "en": "Submit an attendance letter",
+                      "hi": "एक उपस्थिति पत्र जमा करें",
+                      "citations": [
+                        {
+                          "passageId": "dacc1880-bef4-4fe5-8f76-9c0cd1da8ccc-p1",
+                          "quote": "an attendance letter"
+                        }
+                      ]
+                    }
+                  ],
+                  "approval": "not-automatic",
+                  "citations": [
+                    {
+                      "passageId": "dacc1880-bef4-4fe5-8f76-9c0cd1da8ccc-p1",
+                      "quote": "Submit a signed renewal form AND an attendance letter by 9 March 2027."
+                    },
+                    {
+                      "passageId": "dacc1880-bef4-4fe5-8f76-9c0cd1da8ccc-p1",
+                      "quote": "Renewal is not automatic."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "concerns": [
+            {
+              "id": "c1",
+              "title": {
+                "en": "Excluded costs",
+                "hi": "बहिष्कृत लागत"
+              },
+              "explanation": {
+                "en": "Hostel costs are not covered by the scholarship.",
+                "hi": "छात्रावास की लागत छात्रवृत्ति द्वारा कवर नहीं की जाती है।"
+              },
+              "citations": [
+                {
+                  "passageId": "dacc1880-bef4-4fe5-8f76-9c0cd1da8ccc-p1",
+                  "quote": "Hostel costs are not covered."
+                }
+              ]
+            },
+            {
+              "id": "source-rule-late-submission",
+              "title": {
+                "en": "Check the late-submission rule",
+                "hi": "देर से जमा करने का नियम देखें"
+              },
+              "explanation": {
+                "en": "This clause restricts late submissions or requires an extension. Do not assume a grace period.",
+                "hi": "यह खंड देर से जमा करने को सीमित करता है या समय बढ़ाने की अनुमति माँगता है। अतिरिक्त समय अपने आप न मानें।"
+              },
+              "citations": [
+                {
+                  "passageId": "dacc1880-bef4-4fe5-8f76-9c0cd1da8ccc-p1",
+                  "quote": "Late applications are rejected."
+                }
+              ]
+            }
+          ],
+          "missing": [
+            {
+              "en": "The payment date is unknown.",
+              "hi": "भुगतान की तारीख अज्ञात है।"
+            }
+          ]
+        },
+        "provenance": {
+          "mode": "live",
+          "model": "gemini-3.1-flash-lite",
+          "analysedAt": "2026-12-13T11:44:47.292Z",
+          "repairAttempt": 1
+        }
+      },
+      "ocrText": "ASTER COMPLETION SCHOLARSHIP\n\nAcademic year 2026-27. Fictional nonpersonal test.\n\nThe tuition award is INR 18,000. Hostel costs are not covered.\n\nSubmit a signed renewal form AND an attendance letter by 9 March 2027.\nLate applications are rejected. Renewal is not automatic.\n\nThe payment date is not stated. Ask the scholarship office.\n"
+    }
+  ],
+  "pageErrors": []
+}

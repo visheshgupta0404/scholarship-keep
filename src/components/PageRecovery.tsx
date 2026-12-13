@@ -1,3 +1,4 @@
+import { useUI } from "../ui-language";
 import { useEffect, useRef, useState } from "react";
 import type { SourceDocument } from "../../shared/schema";
 import type { LocalFile } from "../documents";
@@ -13,6 +14,7 @@ export function PageRecovery({
   onReplace: (page: SourceDocument["pages"][number]) => void;
   onError: (message: string) => void;
 }) {
+  const ui = useUI();
   const [status, setStatus] = useState("");
   const active = useRef<AbortController | null>(null);
   useEffect(
@@ -68,17 +70,16 @@ export function PageRecovery({
   return (
     <div className="page-recovery">
       <p className="small muted">
-        Text missing or out of order? Reading the page image replaces this
-        transcription and invalidates the old analysis. Review the new text and
-        small numbers before continuing. Very large pages use a bounded image
-        resolution.
+        {ui(
+          "Text missing or out of order? Reading the page image replaces this transcription and invalidates the old analysis. Review the new text and small numbers before continuing. Very large pages use a bounded image resolution.",
+        )}
       </p>
       <button
         className="text-button"
         disabled={!!status}
         onClick={() => void recover()}
       >
-        Read page {page.page} image instead
+        {ui("Read page")} {page.page} {ui("image instead")}
       </button>
       {status ? (
         <>
@@ -91,7 +92,7 @@ export function PageRecovery({
               setStatus("");
             }}
           >
-            Cancel page reading
+            {ui("Cancel page reading")}
           </button>
         </>
       ) : null}

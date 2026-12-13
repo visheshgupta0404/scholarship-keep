@@ -37,7 +37,7 @@ test("prewritten version comparison has before/after evidence and keeps original
     .getByRole("button", { name: "Review documents and rebuild plan" })
     .click();
   await expect(
-    page.getByText("Current completion was reset;", {
+    page.getByText("You can return to the earlier plan", {
       exact: false,
     }),
   ).toBeVisible();

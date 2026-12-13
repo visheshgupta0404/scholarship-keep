@@ -102,6 +102,7 @@ export const analysisSchema = z.object({
   missing: z.array(bilingual).max(15),
 });
 export const answerSchema = z.object({
+  documentInstructions: z.array(citationSchema).max(30).optional(),
   status: z.enum(["answered", "not-stated", "ambiguous"]),
   text: bilingual,
   citations: z.array(citationSchema).max(10),

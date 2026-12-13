@@ -1,0 +1,11 @@
+{
+  "url": "https://scholarship-keep.visheshg990.workers.dev",
+  "checkedAt": "2026-12-13T11:21:34.908Z",
+  "initial": {
+    "status": 422,
+    "result": {
+      "failureCategory": "numeric-date",
+      "error": "The AI result could not be verified against the source after one repair attempt. Your workspace is preserved. Please retry or ask the scholarship office; no unsupported result was accepted."
+    }
+  }
+}

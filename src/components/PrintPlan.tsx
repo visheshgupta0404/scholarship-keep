@@ -1,3 +1,4 @@
+import { useUI } from "../ui-language";
 import { ConditionLogic } from "./ConditionLogic";
 import type {
   Analysis,
@@ -18,43 +19,55 @@ export function PrintPlan({
   statuses: Record<string, TaskStatus>;
   mode: string | null;
 }) {
+  const ui = useUI();
   return (
     <article className="print-plan">
-      <h1>Scholarship Keep · Renewal plan</h1>
+      <h1>{ui("Scholarship Keep · Renewal plan")}</h1>
       <p>
         {a.title[lang]} ·{" "}
         {mode === "example"
-          ? "Fictional author-written example"
-          : "AI-assisted interpretation; check original documents"}
+          ? ui("Fictional author-written example")
+          : ui("AI-assisted interpretation; check original documents")}
       </p>
       <p>
-        Based on the current analysed document set. A separately compared update
-        is not automatically applied.
+        {ui(
+          "Based on the current analysed document set. A separately compared update is not automatically applied.",
+        )}
       </p>
       {a.requirements.map((r) => (
         <section key={r.id}>
           <h2>
             {statuses[r.id] === "done" ? "[x]" : "[ ]"} {r.title[lang]}
           </h2>
+          <p>{ui(r.obligation)}</p>
           <p>{r.explanation[lang]}</p>
           <ConditionLogic requirement={r} lang={lang} documents={documents} />
           <p>
-            <strong>Action:</strong> {r.action[lang]}
+            <strong>{lang === "en" ? "Action:" : "कदम:"}</strong>{" "}
+            {r.action[lang]}
           </p>
           {r.condition ? (
             <p>
-              <strong>Condition / exception:</strong> {r.condition[lang]}
+              <strong>
+                {lang === "en" ? "Condition / exception:" : "शर्त / अपवाद:"}
+              </strong>{" "}
+              {r.condition[lang]}
             </p>
           ) : null}
           <p>
-            <strong>Evidence:</strong> {r.evidence?.[lang] ?? "Not stated"}
+            <strong>{lang === "en" ? "Evidence:" : "प्रमाण:"}</strong>{" "}
+            {r.evidence?.[lang] ?? ui("Not stated")}
           </p>
           <p>
-            <strong>Deadline:</strong> {r.deadlineText ?? "Not stated"}
+            <strong>{lang === "en" ? "Deadline:" : "अंतिम तिथि:"}</strong>{" "}
+            {r.deadlineText ?? ui("Not stated")}
           </p>
           {r.consequence ? (
             <p>
-              <strong>Stated consequence:</strong> {r.consequence[lang]}
+              <strong>
+                {lang === "en" ? "Stated consequence:" : "बताया गया परिणाम:"}
+              </strong>{" "}
+              {r.consequence[lang]}
             </p>
           ) : null}
           {r.citations.map((c, i) => {
@@ -70,7 +83,7 @@ export function PrintPlan({
           })}
         </section>
       ))}
-      <h2>Terms worth checking</h2>
+      <h2>{ui("Terms worth checking")}</h2>
       {a.concerns.map((c) => (
         <section key={c.id}>
           <p>
@@ -89,16 +102,16 @@ export function PrintPlan({
           })}
         </section>
       ))}
-      <h2>Not stated / clarify</h2>
+      <h2>{ui("Not stated / clarify")}</h2>
       <ul>
         {a.missing.map((m, i) => (
           <li key={i}>{m[lang]}</li>
         ))}
       </ul>
       <p>
-        Document explanation, not legal, financial or medical advice. Checklist
-        completion is self-reported and does not approve renewal. Confirm
-        requirements and decisions with the scholarship office.
+        {ui(
+          "Document explanation, not legal, financial or medical advice. Checklist completion is self-reported and does not approve renewal. Confirm requirements and decisions with the scholarship office.",
+        )}
       </p>
     </article>
   );
