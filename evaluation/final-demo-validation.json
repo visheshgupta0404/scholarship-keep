@@ -1,0 +1,140 @@
+{
+  "checkedAt": "2026-12-13T13:18:59.773Z",
+  "file": "Scholarship-Keep-Demo.mp4",
+  "durationSeconds": 166.97,
+  "editDurationSeconds": 166.96666666666667,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "sizeBytes": 15195544,
+  "md5": "5d807f40f54f068b03ae67dfc19ad336",
+  "sha256": "70eb366b88136f58b71a6c1d4e01e16a31286456b64d296ab1d72811ede9ad0e",
+  "audio": {
+    "codec": "AAC",
+    "sampleRate": 48000,
+    "channels": 2,
+    "integratedLUFS": -16.04,
+    "truePeakDBTP": -4.13,
+    "perceptualListening": "Not completed: audio tool output unavailable to this model"
+  },
+  "captions": {
+    "burnedIn": true,
+    "sidecar": "Scholarship-Keep-Demo.srt",
+    "count": 38,
+    "maxCharactersPerSecond": 17.400063220229743,
+    "overlap": false,
+    "source": "Synthetic speech word-boundary timings, exact transcript checked"
+  },
+  "checks": [
+    {
+      "name": "Full video/audio decode",
+      "passed": true
+    },
+    {
+      "name": "Under three minutes and matches edit",
+      "passed": true
+    },
+    {
+      "name": "1080p H264 30fps square pixels",
+      "passed": true
+    },
+    {
+      "name": "Stereo AAC audio",
+      "passed": true
+    },
+    {
+      "name": "Narration loudness and peak",
+      "passed": true
+    },
+    {
+      "name": "No caption overlap or negative duration",
+      "passed": true
+    },
+    {
+      "name": "Exact narration/caption transcript chapter 1",
+      "passed": true
+    },
+    {
+      "name": "Exact narration/caption transcript chapter 2",
+      "passed": true
+    },
+    {
+      "name": "Exact narration/caption transcript chapter 3",
+      "passed": true
+    },
+    {
+      "name": "Exact narration/caption transcript chapter 4",
+      "passed": true
+    },
+    {
+      "name": "Exact narration/caption transcript chapter 5",
+      "passed": true
+    },
+    {
+      "name": "Exact narration/caption transcript chapter 6",
+      "passed": true
+    },
+    {
+      "name": "Exact narration/caption transcript chapter 7",
+      "passed": true
+    },
+    {
+      "name": "Exact narration/caption transcript chapter 8",
+      "passed": true
+    },
+    {
+      "name": "Readable caption pace",
+      "passed": true
+    },
+    {
+      "name": "Five real successful API operations",
+      "passed": true
+    },
+    {
+      "name": "No browser runtime errors during capture",
+      "passed": true
+    },
+    {
+      "name": "Rebuilt calendar has revised date only",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Fictional documents; synthetic printed-page image, not a physical camera",
+    "Shortened processing waits labelled in edit",
+    "Independent student, fluent Hindi and full screen-reader reviews pending",
+    "No hackathon form submitted"
+  ],
+  "visualReview": "Representative overview frames and targeted caption/update frames inspected",
+  "publicSharing": {
+    "id": "1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu",
+    "url": "https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view?usp=drivesdk",
+    "size": "15195544",
+    "md5": "5d807f40f54f068b03ae67dfc19ad336",
+    "anyoneReader": true,
+    "modifiedAt": "2026-12-13T13:19:26.772Z",
+    "checksumMatchesLocal": true,
+    "anonymousViewerHTTP": 200,
+    "browserPlayback": {
+      "checkedAt": "2026-12-13T13:23:55.848Z",
+      "anonymous": true,
+      "status": 200,
+      "processing": false,
+      "observedPlayback": [
+        {
+          "currentTime": 5.198954,
+          "duration": 167.02113378684808,
+          "paused": false,
+          "readyState": 4,
+          "error": null
+        }
+      ]
+    }
+  },
+  "publicLinks": {
+    "appHTTP": 200,
+    "healthHTTP": 200,
+    "repoHTTP": 200,
+    "githubPrivate": false
+  }
+}

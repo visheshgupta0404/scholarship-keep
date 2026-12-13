@@ -1,0 +1,50 @@
+[
+  {
+    "id": "problem",
+    "chapter": "The problem → a clear next step",
+    "label": "01 / 08 · WHY IT MATTERS",
+    "text": "A scholarship renewal is more than a deadline. Students can miss an attendance rule, a signed certificate, or an exception. Scholarship Keep turns public renewal notices into source-backed next steps for Indian college students, in English and Hindi."
+  },
+  {
+    "id": "review",
+    "chapter": "Upload, inspect, then consent",
+    "label": "02 / 08 · DOCUMENT INPUT",
+    "text": "I upload a fictional two-page policy. PDFs and printed-page photos are supported, with extraction and OCR in the browser. I check the text and academic cycle, then consent to AI processing. This free prototype accepts public or fictional documents, not personal records."
+  },
+  {
+    "id": "plan",
+    "chapter": "Keep the conditions intact",
+    "label": "03 / 08 · REAL AI ANALYSIS",
+    "text": "This is a real Gemini result. Both a minimum CGPA of 7.5 and 75 percent attendance are required. The medical exception covers 70 to below 75 percent, with no automatic approval. Actions, proof, deadlines and consequences stay visible, including the renewal form."
+  },
+  {
+    "id": "evidence",
+    "chapter": "Check the source. Track your action.",
+    "label": "04 / 08 · TRACEABLE NEXT STEPS",
+    "text": "Open an instruction to inspect its quotation and original PDF page. The policy requires both academic and attendance conditions, not just one. Checklist statuses track my actions, not approval. I can also export source evidence and calendar dates."
+  },
+  {
+    "id": "access",
+    "chapter": "English, Hindi and simpler reading",
+    "label": "05 / 08 · ACCESSIBLE READING",
+    "text": "Switch to Hindi, or use Simple view for one action at a time. Numbers, conditions and warnings remain visible. Read-aloud uses available browser voices. Device saving is optional and off by default; clearing stays under my control."
+  },
+  {
+    "id": "questions",
+    "chapter": "Useful answers. Honest unknowns.",
+    "label": "06 / 08 · GROUNDED QUESTIONS",
+    "text": "Questions use the supplied pages, with original document instructions available to check. The renewal form and conditional proof are kept visible. When I ask for the payment date, it stays unknown, because the policy does not state one."
+  },
+  {
+    "id": "revision",
+    "chapter": "A new notice changes the next step",
+    "label": "07 / 08 · REVIEWED VERSION UPDATES",
+    "text": "A revised notice changes the deadline from 15 to 22 January 2027 for the same cycle. Comparison shows original and revised evidence, plus checklist impact. Nothing is silently applied. I review, consent and rebuild explicitly, with recovery to the earlier plan available. The new plan and downloaded calendar now use 22 January."
+  },
+  {
+    "id": "close",
+    "chapter": "A working, source-backed prototype",
+    "label": "08 / 08 · BUILT AND VERIFIED",
+    "text": "React and TypeScript power the interface; local PDF and OCR extraction feed Gemini through a Cloudflare Worker. Code checks quotations and numerical claims. Public code includes setup and regression evidence. Scholarship Keep clarifies the next action; the scholarship office still decides renewal."
+  }
+]

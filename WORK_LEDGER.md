@@ -1,5 +1,7 @@
 # Consolidated engineering work ledger
 
+**13 December final-demo update:** The user explicitly resumed and authorized final video production. This supersedes older demo holds below. Current deliverables are recorded in DEMO.md and evaluation/final-demo-validation.json. Submission is prepared but remains unsent; independent student/Hindi/camera checks are still pending.
+
 This ledger reconciles the 16 project Markdown files present at the start of this pass. Their names, headings, line counts and SHA-256 hashes are recorded in `evaluation/markdown-plan-inventory.json`. Historical test counts and deployment IDs remain historical evidence; they are not open tasks or current status. User instructions take precedence: free operation, no submission, no demo/audio/video work now, final demo captions plus narration later, and actual reviewers later.
 
 ## Document reconciliation

@@ -1,6 +1,6 @@
 # Scholarship Keep
 
-> Current work: see [WORK_LEDGER.md](WORK_LEDGER.md). Earlier counts, deployment IDs and completed milestones below are historical checkpoints. Human review, demo production and submission remain on hold.
+> Current work: see [WORK_LEDGER.md](WORK_LEDGER.md). Earlier counts, deployment IDs and completed milestones below are historical checkpoints. Final captioned demo production is authorized and tracked in DEMO.md. Independent human review remains pending; the entry has not been submitted.
 
 **Every condition. A clear next step.**
 
@@ -16,7 +16,7 @@ Public app: https://scholarship-keep.visheshg990.workers.dev
 
 Public repository: https://github.com/visheshgupta0404/scholarship-keep
 
-Draft demo (2:30.45; final production deferred, captions + narration required): https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
+Final captioned demo (2:46.97, English narration): https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
 
 Verified using real Gemini calls and fictional documents. Video viewing is public without sign-in. Project build and public deliverables are complete. The hackathon entry is intentionally unsubmitted at the user's request.
 
@@ -24,7 +24,7 @@ Verified using real Gemini calls and fictional documents. Video viewing is publi
 
 See [JUDGE_AUDIT.md](JUDGE_AUDIT.md) for reproduced evidence-validation, stale-request, cancellation and calendar defects and their fixes. Current automated regression checks: 108 unit tests, 27 non-live browser tests, separately enabled real public PDF/photo flows and a successful 20-page synthetic payload. Chat shows original quotations inline. Editing source text resets review and cancels outdated requests; clearing is available while processing. Numeric dates cannot borrow a different day/month/year from another cited clause. Calendar exports use distinct source-based event IDs and escape all line endings.
 
-Demo production is intentionally deferred until the user resumes it. The final video will include synchronized captions with audio. No hackathon submission is authorized at present.
+The final demo shows genuine live model operations with fictional documents, synchronized captions and synthetic narration. Processing waits are shortened and labelled. See [DEMO.md](DEMO.md) for chapters and verification. The hackathon form remains unsubmitted.
 
 ## Reliability upgrade implementation
 

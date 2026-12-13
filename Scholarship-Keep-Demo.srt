@@ -1,0 +1,176 @@
+1
+00:00:00,445 --> 00:00:03,362
+A scholarship renewal is more than a deadline.
+
+2
+00:00:03,866 --> 00:00:08,814
+Students can miss an attendance rule,
+a signed certificate, or an exception.
+
+3
+00:00:09,357 --> 00:00:13,472
+Scholarship Keep turns public renewal
+notices into source-backed next
+
+4
+00:00:13,497 --> 00:00:17,435
+steps for Indian college
+students, in English and Hindi.
+
+5
+00:00:18,545 --> 00:00:20,949
+I upload a fictional two-page policy.
+
+6
+00:00:21,475 --> 00:00:26,472
+PDFs and printed-page photos are
+supported, with extraction and OCR in
+
+7
+00:00:26,497 --> 00:00:31,617
+the browser. I check the text and
+academic cycle, then consent to AI
+
+8
+00:00:31,642 --> 00:00:36,613
+processing. This free prototype
+accepts public or fictional documents,
+
+9
+00:00:36,664 --> 00:00:38,414
+not personal records.
+
+10
+00:00:39,545 --> 00:00:41,591
+This is a real Gemini result.
+
+11
+00:00:42,129 --> 00:00:48,338
+Both a minimum CGPA of 7.5 and 75
+percent attendance are required.
+
+12
+00:00:48,881 --> 00:00:53,845
+The medical exception covers 70 to
+below 75 percent, with no automatic
+
+13
+00:00:53,870 --> 00:00:59,470
+approval. Actions, proof, deadlines and
+consequences stay visible, including
+
+14
+00:00:59,495 --> 00:01:00,910
+the renewal form.
+
+15
+00:01:01,978 --> 00:01:06,748
+Open an instruction to inspect its
+quotation and original PDF page.
+
+16
+00:01:07,341 --> 00:01:11,713
+The policy requires both academic
+and attendance conditions, not just
+
+17
+00:01:11,738 --> 00:01:16,274
+one. Checklist statuses track
+my actions, not approval.
+
+18
+00:01:16,783 --> 00:01:20,676
+I can also export source
+evidence and calendar dates.
+
+19
+00:01:21,811 --> 00:01:26,191
+Switch to Hindi, or use Simple
+view for one action at a time.
+
+20
+00:01:26,705 --> 00:01:30,036
+Numbers, conditions and warnings remain visible.
+
+21
+00:01:30,556 --> 00:01:33,228
+Read-aloud uses available browser voices.
+
+22
+00:01:33,748 --> 00:01:38,120
+Device saving is optional and off
+by default; clearing stays under my
+
+23
+00:01:38,145 --> 00:01:39,181
+control.
+
+24
+00:01:40,278 --> 00:01:44,394
+Questions use the supplied pages,
+with original document instructions
+
+25
+00:01:44,419 --> 00:01:49,764
+available to check. The renewal form
+and conditional proof are kept visible.
+
+26
+00:01:50,273 --> 00:01:54,868
+When I ask for the payment date, it
+stays unknown, because the policy
+
+27
+00:01:54,893 --> 00:01:56,532
+does not state one.
+
+28
+00:01:57,645 --> 00:02:03,568
+A revised notice changes the deadline
+from 15 to 22 January 2027 for
+
+29
+00:02:03,593 --> 00:02:08,485
+the same cycle. Comparison shows
+original and revised evidence, plus
+
+30
+00:02:08,510 --> 00:02:12,365
+checklist impact. Nothing is silently applied.
+
+31
+00:02:12,929 --> 00:02:17,369
+I review, consent and rebuild
+explicitly, with recovery to the earlier
+
+32
+00:02:17,394 --> 00:02:23,429
+plan available. The new plan and
+downloaded calendar now use 22 January.
+
+33
+00:02:24,511 --> 00:02:29,710
+React and TypeScript power the
+interface; local PDF and OCR extraction
+
+34
+00:02:29,735 --> 00:02:32,194
+feed Gemini through a Cloudflare Worker.
+
+35
+00:02:32,743 --> 00:02:35,660
+Code checks quotations and numerical claims.
+
+36
+00:02:36,214 --> 00:02:39,711
+Public code includes setup
+and regression evidence.
+
+37
+00:02:40,231 --> 00:02:44,369
+Scholarship Keep clarifies the next
+action; the scholarship office still
+
+38
+00:02:44,394 --> 00:02:45,910
+decides renewal.

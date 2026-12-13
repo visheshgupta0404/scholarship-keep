@@ -1,5 +1,7 @@
 # Pre-demo handoff — 13 December 2026 IST
 
+**Historical checkpoint:** Final demo work was subsequently authorized on 13 December. See DEMO.md for the current captioned video. The human-review deferrals below still apply.
+
 Scope: finish automated pre-demo checks only. The user explicitly chose to arrange actual student feedback, independent Hindi review and physical-camera testing later. Those checks are not claimed complete. No participant was contacted and no results were invented.
 
 ## Completed automated work

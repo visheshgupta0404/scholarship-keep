@@ -12,8 +12,17 @@ Public repository: https://github.com/visheshgupta0404/scholarship-keep
 
 Public app: https://scholarship-keep.visheshg990.workers.dev
 
-Draft video (final production deferred; final captions + audio required): uploaded to Google Drive, duration 2:30.45. https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
+Final video: **2:46.97**, synchronized burned-in captions and English synthetic narration, genuine live app footage and labelled shortened waits.
+https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
 
-Public anyone-with-link Viewer permission confirmed through Google metadata; anonymous HTTP 200 video viewer confirmed.
+## Short description
 
-Before submitting: verify all seven PS-03 requirements against the live model, open every link signed out, keep the repository public, and confirm no secret or personal data is included. Latest user instruction: do not submit now. The app and repository are prepared. The public video is an earlier draft; final current-build narration and synchronized captions remain pending. Keep these fields ready; a fresh explicit instruction is required before entering or submitting the hackathon form.
+Indian college students can miss scholarship renewal conditions hidden across policies and revised notices. Scholarship Keep turns public documents into English/Hindi actions linked to original quotations, evidence and deadlines. Gemini interprets conditions, answers source-based questions and compares revisions; code checks structure, quotations and numerical claims. Students review changes before rebuilding their plan. Missing information stays unknown, and the scholarship office decides renewal.
+
+## Submission gate
+
+The organizer message supplied by the user requires a public GitHub repository, a public live app, a publicly viewable video no longer than three minutes, and a short problem/audience/AI description. The official event page was also checked on 13 December. Deadline: **13 December 2026, 9:00 PM IST**. Results/certificates: 20 December, according to the supplied organizer message.
+
+The README includes purpose, local setup and AI architecture. Final video production is authorized and documented in DEMO.md; older draft/hold statements are superseded. The prepared entry remains **unsubmitted**: user requested the video first, then submission. Review the final video, then obtain the user's instruction to proceed with the form. Do not claim independent student/Hindi/physical-camera validation or guaranteed model accuracy.
+
+Public sharing and final artifact validation are recorded in `evaluation/final-demo-validation.json`.
