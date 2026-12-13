@@ -10,7 +10,7 @@ Local export: `Scholarship-Keep-Demo.mp4`. Accessible sidecar transcript/caption
 
 The opening states the problem through Asha, an explicitly fictional student: seeing a deadline is not enough if signed proof and attendance conditions are missed. The narration follows her from document review through a plan, original evidence, Hindi/Simple reading, source-based questions and a revised notice. Guided instructions invite the viewer to click Source and compare evidence. The ending returns to her clearer next step and thanks the viewer politely, inviting them to try the public sample. No real student outcome, financial-loss statistic or renewal guarantee is invented.
 
-App chapters use a smooth 0–10% push-in and pull-back, with stationary headers/captions. Existing verified recordings are reused; no new provider requests or app changes were needed.
+At the user's request, zoom-in/out effects were removed. App footage uses a fixed frame, with the same story, narration, captions, dissolves and timing. Existing verified recordings are reused; no new provider requests or app changes were needed.
 
 ## What the judge sees
 

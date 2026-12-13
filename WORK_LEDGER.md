@@ -1,5 +1,7 @@
 # Consolidated engineering work ledger
 
+**Latest video revision:** Removed zoom-in/out effects at the user's request. Preserved the accepted student story, narration, captions, chapter transitions and 2:55.40 duration. No app changes or submission.
+
 **13 December storyline revision:** At the user's request, the final demo now opens with a fictional student's problem, guides the viewer through the existing verified workflow with gentle zooms, and ends with a polite thank-you. No product behavior or validation claims changed.
 
 **13 December final-demo update:** The user explicitly resumed and authorized final video production. This supersedes older demo holds below. Current deliverables are recorded in DEMO.md and evaluation/final-demo-validation.json. Submission is prepared but remains unsent; independent student/Hindi/camera checks are still pending.

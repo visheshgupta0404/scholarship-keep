@@ -1,14 +1,14 @@
 {
-  "checkedAt": "2026-12-13T13:44:59.302Z",
+  "checkedAt": "2026-12-13T14:04:59.827Z",
   "file": "Scholarship-Keep-Demo.mp4",
   "durationSeconds": 175.4,
   "editDurationSeconds": 175.39999999999995,
   "width": 1920,
   "height": 1080,
   "fps": 30,
-  "sizeBytes": 28326560,
-  "md5": "e588acfd22526ede29616b40c96fd10f",
-  "sha256": "ed6e98f55bf7c685d1ce52cc60e008ee9753df7d580baab46688d2beb24f24a8",
+  "sizeBytes": 15226325,
+  "md5": "75777db5e2c1c6f3c73435f3fe55f9e8",
+  "sha256": "2dc076b871043c27b1c690562a5d155577e8eb8d1a2acec7d5de4b44c9af3beb",
   "audio": {
     "codec": "AAC",
     "sampleRate": 48000,
@@ -109,19 +109,19 @@
   "publicSharing": {
     "id": "1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu",
     "url": "https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view?usp=drivesdk",
-    "size": "28326560",
-    "md5": "e588acfd22526ede29616b40c96fd10f",
+    "size": "15226325",
+    "md5": "75777db5e2c1c6f3c73435f3fe55f9e8",
     "anyoneReader": true,
-    "modifiedAt": "2026-12-13T13:45:41.030Z",
+    "modifiedAt": "2026-12-13T14:05:24.597Z",
     "checksumMatchesLocal": true,
     "browserPlayback": {
-      "checkedAt": "2026-12-13T13:50:54.786Z",
+      "checkedAt": "2026-12-13T14:09:33.417Z",
       "anonymous": true,
       "status": 200,
       "processing": false,
       "observedPlayback": [
         {
-          "currentTime": 6.067074,
+          "currentTime": 0.398618,
           "duration": 175.44997732426305,
           "paused": false,
           "readyState": 4,
@@ -131,17 +131,13 @@
     }
   },
   "revision": {
-    "story": "Fictional student Asha: missed instructions, review, evidence, questions and revised notice",
-    "opening": "One missed instruction can put a scholarship renewal at risk.",
-    "ending": "Thank you for watching. Please try Scholarship Keep with the public app and sample documents.",
-    "guidedZoom": {
-      "maximumFactor": 1.1,
-      "curve": "sine-squared push-in and pull-back",
-      "chapters": [3, 4, 5, 6, 7],
-      "headersAndCaptionsStationary": true
-    },
-    "reusedVerifiedLiveCapture": true,
-    "additionalAIRequests": 0,
-    "inspectedFramesSeconds": [2, 52, 68, 136, 169]
+    "change": "Removed zoom-in/out effects only",
+    "framing": "fixed",
+    "storyNarrationAndCaptionsUnchanged": true,
+    "durationUnchanged": true,
+    "decodedAudioMatchesAcceptedRevision": true,
+    "decodedAudioMD5": "3f8dc1e96b6c6cb06ad356d945ef9982",
+    "transitionSeconds": 0.4,
+    "inspectedFramesSeconds": [52, 68, 134]
   }
 }
