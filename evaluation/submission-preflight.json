@@ -1,0 +1,360 @@
+{
+  "started": "2026-12-13T14:14:09.258Z",
+  "finished": "2026-12-13T14:14:15.697Z",
+  "url": "https://scholarship-keep.visheshg990.workers.dev",
+  "status": 200,
+  "checks": {
+    "http200": true,
+    "bilingualSummary": true,
+    "deadline": true,
+    "tuitionAmount": true
+  },
+  "result": {
+    "data": {
+      "title": {
+        "en": "Udaya Student Scholarship Renewal Policy 2026-27",
+        "hi": "उदय छात्रवृत्ति नवीनीकरण नीति 2026-27"
+      },
+      "summary": [
+        {
+          "text": {
+            "en": "This policy outlines the renewal requirements for the Udaya Student Scholarship for the 2026-27 academic year.",
+            "hi": "यह नीति शैक्षणिक वर्ष 2026-27 के लिए उदय छात्रवृत्ति के नवीनीकरण की आवश्यकताओं को रेखांकित करती है।"
+          },
+          "citations": [
+            {
+              "passageId": "udaya-p1",
+              "quote": "Renewal policy | Academic year 2026–27"
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "id": "f1",
+          "label": {
+            "en": "Annual award amount",
+            "hi": "वार्षिक पुरस्कार राशि"
+          },
+          "value": "INR 40,000",
+          "kind": "amount",
+          "citations": [
+            {
+              "passageId": "udaya-p1",
+              "quote": "The annual award is INR 40,000 for tuition fees only."
+            }
+          ]
+        },
+        {
+          "id": "f2",
+          "label": {
+            "en": "Excluded costs",
+            "hi": "बहिष्कृत लागत"
+          },
+          "value": "Hostel, meals, transport and other living expenses",
+          "kind": "other",
+          "citations": [
+            {
+              "passageId": "udaya-p1",
+              "quote": "Hostel, meals, transport and other living expenses are not covered."
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "id": "r1",
+          "title": {
+            "en": "Academic and attendance renewal conditions",
+            "hi": "शैक्षणिक और उपस्थिति नवीनीकरण शर्तें"
+          },
+          "explanation": {
+            "en": "Renewal requires both a minimum CGPA and minimum attendance.",
+            "hi": "नवीनीकरण के लिए न्यूनतम सीजीपीए और न्यूनतम उपस्थिति दोनों की आवश्यकता होती है।"
+          },
+          "action": {
+            "en": "Maintain a CGPA of at least 7.5 and attendance of at least 75 percent.",
+            "hi": "कम से कम 7.5 का सीजीपीए और कम से कम 75 प्रतिशत उपस्थिति बनाए रखें।"
+          },
+          "evidence": {
+            "en": "Preceding year's transcript and an attendance certificate signed by the department.",
+            "hi": "पिछले वर्ष की मार्कशीट और विभाग द्वारा हस्ताक्षरित उपस्थिति प्रमाण पत्र।"
+          },
+          "condition": null,
+          "obligation": "required",
+          "deadlineText": null,
+          "deadlineISO": null,
+          "consequence": null,
+          "needsClarification": false,
+          "citations": [
+            {
+              "passageId": "udaya-p1",
+              "quote": "Renewal requires a CGPA of at least 7.5 AND attendance of at least 75 percent in the preceding academic year. Meeting only one condition is not sufficient."
+            },
+            {
+              "passageId": "udaya-p1",
+              "quote": "Attach the preceding year's transcript AND an attendance certificate signed by the department."
+            }
+          ],
+          "logic": [
+            {
+              "operator": "all",
+              "items": [
+                {
+                  "en": "CGPA of at least 7.5",
+                  "hi": "कम से कम 7.5 का सीजीपीए",
+                  "citations": [
+                    {
+                      "passageId": "udaya-p1",
+                      "quote": "CGPA of at least 7.5"
+                    }
+                  ]
+                },
+                {
+                  "en": "Attendance of at least 75 percent",
+                  "hi": "कम से कम 75 प्रतिशत उपस्थिति",
+                  "citations": [
+                    {
+                      "passageId": "udaya-p1",
+                      "quote": "attendance of at least 75 percent"
+                    }
+                  ]
+                }
+              ],
+              "approval": "not-stated",
+              "citations": [
+                {
+                  "passageId": "udaya-p1",
+                  "quote": "Renewal requires a CGPA of at least 7.5 AND attendance of at least 75 percent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "title": {
+            "en": "Medical exception for attendance",
+            "hi": "उपस्थिति के लिए चिकित्सा अपवाद"
+          },
+          "explanation": {
+            "en": "Students with attendance between 70 percent and below 75 percent may request an exception.",
+            "hi": "70 प्रतिशत से 75 प्रतिशत से कम उपस्थिति वाले छात्र अपवाद का अनुरोध कर सकते हैं।"
+          },
+          "action": {
+            "en": "Submit a medical certificate and written approval from the scholarship office.",
+            "hi": "चिकित्सा प्रमाण पत्र और छात्रवृत्ति कार्यालय से लिखित अनुमोदन जमा करें।"
+          },
+          "evidence": {
+            "en": "Medical certificate and written office approval.",
+            "hi": "चिकित्सा प्रमाण पत्र और लिखित कार्यालय अनुमोदन।"
+          },
+          "condition": {
+            "en": "Attendance from 70 percent to below 75 percent.",
+            "hi": "70 प्रतिशत से 75 प्रतिशत से कम उपस्थिति।"
+          },
+          "obligation": "conditional",
+          "deadlineText": null,
+          "deadlineISO": null,
+          "consequence": null,
+          "needsClarification": false,
+          "citations": [
+            {
+              "passageId": "udaya-p1",
+              "quote": "Students with attendance from 70 percent to below 75 percent may request a medical exception by submitting a medical certificate and written approval from the scholarship office."
+            }
+          ],
+          "logic": [
+            {
+              "operator": "all",
+              "items": [
+                {
+                  "en": "Medical certificate",
+                  "hi": "चिकित्सा प्रमाण पत्र",
+                  "citations": [
+                    {
+                      "passageId": "udaya-p1",
+                      "quote": "submitting a medical certificate"
+                    }
+                  ]
+                },
+                {
+                  "en": "Written approval from the scholarship office",
+                  "hi": "छात्रवृत्ति कार्यालय से लिखित अनुमोदन",
+                  "citations": [
+                    {
+                      "passageId": "udaya-p1",
+                      "quote": "written approval from the scholarship office"
+                    }
+                  ]
+                }
+              ],
+              "approval": "not-automatic",
+              "citations": [
+                {
+                  "passageId": "udaya-p1",
+                  "quote": "The exception is not automatic."
+                },
+                {
+                  "passageId": "udaya-p1",
+                  "quote": "Students with attendance from 70 percent to below 75 percent may request a medical exception by submitting a medical certificate and written approval from the scholarship office."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "title": {
+            "en": "Renewal form submission",
+            "hi": "नवीनीकरण फॉर्म जमा करना"
+          },
+          "explanation": {
+            "en": "Submit the renewal form and required documents through the portal.",
+            "hi": "पोर्टल के माध्यम से नवीनीकरण फॉर्म और आवश्यक दस्तावेज जमा करें।"
+          },
+          "action": {
+            "en": "Submit the renewal form and required documents through the institution's scholarship portal.",
+            "hi": "संस्थान के छात्रवृत्ति पोर्टल के माध्यम से नवीनीकरण फॉर्म और आवश्यक दस्तावेज जमा करें।"
+          },
+          "evidence": null,
+          "condition": null,
+          "obligation": "required",
+          "deadlineText": "15 January 2027",
+          "deadlineISO": "2027-01-15",
+          "consequence": {
+            "en": "Late applications will not be considered unless the scholarship office grants a written extension.",
+            "hi": "देर से प्राप्त आवेदनों पर विचार नहीं किया जाएगा जब तक कि छात्रवृत्ति कार्यालय लिखित विस्तार प्रदान न करे।"
+          },
+          "needsClarification": false,
+          "citations": [
+            {
+              "passageId": "udaya-p2",
+              "quote": "Submit the renewal form and required documents by 15 January 2027 through the institution's scholarship portal."
+            },
+            {
+              "passageId": "udaya-p2",
+              "quote": "Late applications will not be considered unless the scholarship office grants a written extension."
+            }
+          ]
+        },
+        {
+          "id": "r4",
+          "title": {
+            "en": "Tuition award declaration",
+            "hi": "ट्यूशन पुरस्कार घोषणा"
+          },
+          "explanation": {
+            "en": "Students cannot receive this award and another tuition scholarship for the same period.",
+            "hi": "छात्र एक ही अवधि के लिए यह पुरस्कार और कोई अन्य ट्यूशन छात्रवृत्ति प्राप्त नहीं कर सकते हैं।"
+          },
+          "action": {
+            "en": "Declare any other tuition scholarship and contact the office before accepting an overlapping award.",
+            "hi": "किसी भी अन्य ट्यूशन छात्रवृत्ति की घोषणा करें और ओवरलैपिंग पुरस्कार स्वीकार करने से पहले कार्यालय से संपर्क करें।"
+          },
+          "evidence": null,
+          "condition": null,
+          "obligation": "required",
+          "deadlineText": null,
+          "deadlineISO": null,
+          "consequence": null,
+          "needsClarification": false,
+          "citations": [
+            {
+              "passageId": "udaya-p2",
+              "quote": "Declare any other tuition scholarship for the same academic year. A student cannot receive this award and another tuition scholarship for the same period; contact the office before accepting an overlapping award."
+            }
+          ]
+        }
+      ],
+      "concerns": [
+        {
+          "id": "c1",
+          "title": {
+            "en": "Overlapping awards",
+            "hi": "ओवरलैपिंग पुरस्कार"
+          },
+          "explanation": {
+            "en": "A student cannot receive this award and another tuition scholarship for the same period.",
+            "hi": "छात्र एक ही अवधि के लिए यह पुरस्कार और कोई अन्य ट्यूशन छात्रवृत्ति प्राप्त नहीं कर सकते हैं।"
+          },
+          "citations": [
+            {
+              "passageId": "udaya-p2",
+              "quote": "A student cannot receive this award and another tuition scholarship for the same period; contact the office before accepting an overlapping award."
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "title": {
+            "en": "Late application rejection",
+            "hi": "देर से आवेदन अस्वीकृति"
+          },
+          "explanation": {
+            "en": "Late applications will not be considered unless a written extension is granted.",
+            "hi": "देर से प्राप्त आवेदनों पर विचार नहीं किया जाएगा जब तक कि लिखित विस्तार प्रदान न किया जाए।"
+          },
+          "citations": [
+            {
+              "passageId": "udaya-p2",
+              "quote": "Late applications will not be considered unless the scholarship office grants a written extension."
+            }
+          ]
+        },
+        {
+          "id": "source-rule-excluded-costs",
+          "title": {
+            "en": "Check the award's coverage limits",
+            "hi": "छात्रवृत्ति की खर्च सीमा देखें"
+          },
+          "explanation": {
+            "en": "This clause limits which costs the award covers. Check the excluded expenses before budgeting.",
+            "hi": "यह खंड बताता है कि किन खर्चों की सहायता मिलती है। बजट बनाने से पहले बाहर रखे गए खर्च देखें।"
+          },
+          "citations": [
+            {
+              "passageId": "udaya-p1",
+              "quote": "Award coverage\nThe annual award is INR 40,000 for tuition fees only."
+            }
+          ]
+        },
+        {
+          "id": "source-rule-no-guarantee",
+          "title": {
+            "en": "An application is not an approval",
+            "hi": "आवेदन का अर्थ स्वीकृति नहीं है"
+          },
+          "explanation": {
+            "en": "This clause says submission does not guarantee approval or renewal. Wait for the office's decision.",
+            "hi": "इस खंड के अनुसार आवेदन देने से स्वीकृति या नवीनीकरण की गारंटी नहीं मिलती। कार्यालय के निर्णय की प्रतीक्षा करें।"
+          },
+          "citations": [
+            {
+              "passageId": "udaya-p2",
+              "quote": "Review and payment\nSubmitting a complete application does not guarantee renewal."
+            }
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "en": "Payment date",
+          "hi": "भुगतान की तारीख"
+        },
+        {
+          "en": "Appeal deadline",
+          "hi": "अपील की समय सीमा"
+        }
+      ]
+    },
+    "provenance": {
+      "mode": "live",
+      "model": "gemini-3.1-flash-lite",
+      "analysedAt": "2026-12-13T14:14:15.897Z",
+      "repairAttempt": 0,
+      "transportRetries": 0
+    }
+  },
+  "note": "Fresh bounded real-provider pre-submission smoke check; no universal accuracy claim."
+}

@@ -51,4 +51,4 @@ node scripts/validate-final-demo.mjs
 
 Capture makes real, bounded Gemini requests against the public app and consumes shared free quota. Use fictional inputs only. `--master-only` reuses encoded scene files when correcting captions/final composition. Reproduction is an authoring workflow, not needed to run the app. Network/provider availability can change.
 
-The user authorized this final demo. The hackathon form has not been submitted. Independent student feedback, fluent Hindi review, physical-camera and full screen-reader checks remain pending; no such results are claimed.
+The user authorized this final demo. The hackathon form was successfully submitted on 13 December 2026 at 7:46 PM IST; see SUBMISSION.md. Independent student feedback, fluent Hindi review, physical-camera and full screen-reader checks remain pending; no such results are claimed.

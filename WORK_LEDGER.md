@@ -1,5 +1,7 @@
 # Consolidated engineering work ledger
 
+**Submission complete — 13 December 2026, 7:46 PM IST:** User explicitly authorized the final submit. The event page confirmed the entry was submitted, reported an email confirmation and retained the correct track and final links. See SUBMISSION.md and evaluation/submission-confirmation.json. Earlier submission holds below are historical. No product changes were made during submission.
+
 **Latest video revision:** Removed zoom-in/out effects at the user's request. Preserved the accepted student story, narration, captions, chapter transitions and 2:55.40 duration. No app changes or submission.
 
 **13 December storyline revision:** At the user's request, the final demo now opens with a fictional student's problem, guides the viewer through the existing verified workflow with gentle zooms, and ends with a polite thank-you. No product behavior or validation claims changed.

@@ -1,4 +1,4 @@
-# Prepared entry — do not submit
+# Submitted entry — 13 December 2026
 
 Project: Scholarship Keep
 
@@ -19,10 +19,12 @@ https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
 
 Indian college students can miss scholarship renewal conditions hidden across policies and revised notices. Scholarship Keep turns public documents into English/Hindi actions linked to original quotations, evidence and deadlines. Gemini interprets conditions, answers source-based questions and compares revisions; code checks structure, quotations and numerical claims. Students review changes before rebuilding their plan. Missing information stays unknown, and the scholarship office decides renewal.
 
-## Submission gate
+## Submission confirmation
 
 The organizer message supplied by the user requires a public GitHub repository, a public live app, a publicly viewable video no longer than three minutes, and a short problem/audience/AI description. The official event page was also checked on 13 December. Deadline: **13 December 2026, 9:00 PM IST**. Results/certificates: 20 December, according to the supplied organizer message.
 
-The README includes purpose, local setup and AI architecture. Final video production is authorized and documented in DEMO.md; older draft/hold statements are superseded. The prepared entry remains **unsubmitted**: user requested the video first, then submission. Review the final video, then obtain the user's instruction to proceed with the form. Do not claim independent student/Hindi/physical-camera validation or guaranteed model accuracy.
+Submitted with the user's explicit final approval. The authenticated event page displayed **“Your project is submitted. We've emailed you a confirmation.”** and **“Saved Sun, 13 Dec, 7:46 pm IST”**. All final links and the PS-03 track persisted, and the form changed to **Update my project**. The website reports a confirmation email; inbox delivery was not independently checked. See `evaluation/submission-confirmation.json`.
+
+The README includes purpose, local setup, AI architecture, dependencies and coding-assistant disclosure. A fresh real-provider check immediately before submission passed bilingual summary, original deadline and amount checks (`evaluation/submission-preflight.json`). Independent student/Hindi/physical-camera validation remains pending; no guaranteed model accuracy is claimed. Keep public links working through results.
 
 Public sharing and final artifact validation are recorded in `evaluation/final-demo-validation.json`.
