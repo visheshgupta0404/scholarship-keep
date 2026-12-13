@@ -14,7 +14,8 @@ if (!/still being processed/i.test(body)) {
   for (const frame of page.frames()) {
     const play = frame.getByRole("button", { name: /^Play/ }).first();
     if (await play.isVisible().catch(() => false)) {
-      await play.click();
+      await play.focus();
+      await play.press("Enter");
       break;
     }
   }

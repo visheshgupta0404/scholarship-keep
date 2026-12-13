@@ -1,23 +1,29 @@
 # Final demonstration — 13 December 2026
 
-Final duration: **2:46.97** (166.967 seconds), below the three-minute limit.
+Final duration: **2:55.40** (175.4 seconds), below the three-minute limit.
 
 Public video: https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
 
 Local export: `Scholarship-Keep-Demo.mp4`. Accessible sidecar transcript/captions: [Scholarship-Keep-Demo.srt](Scholarship-Keep-Demo.srt). Captions are also burned into the video, so they remain visible in any player.
 
+## Storyline revision
+
+The opening states the problem through Asha, an explicitly fictional student: seeing a deadline is not enough if signed proof and attendance conditions are missed. The narration follows her from document review through a plan, original evidence, Hindi/Simple reading, source-based questions and a revised notice. Guided instructions invite the viewer to click Source and compare evidence. The ending returns to her clearer next step and thanks the viewer politely, inviting them to try the public sample. No real student outcome, financial-loss statistic or renewal guarantee is invented.
+
+App chapters use a smooth 0–10% push-in and pull-back, with stationary headers/captions. Existing verified recordings are reused; no new provider requests or app changes were needed.
+
 ## What the judge sees
 
 | Time | Demonstrated behavior |
 |---|---|
-| 0:00–0:18 | Student problem, intended audience and clause-to-action approach; public app upload |
-| 0:18–0:39 | Two-page PDF review, browser OCR of a synthetic printed-page image, document scope and consent |
-| 0:39–1:02 | Genuine Gemini plan, AND conditions, bounded medical exception, actions, proof and consequences |
-| 1:02–1:21 | Quotation and original PDF, personal checklist, evidence and calendar exports |
-| 1:21–1:40 | Hindi, Simple view, browser-voice option and optional device saving |
-| 1:40–1:57 | Source-based questions, document instructions and honest unknown payment date |
-| 1:57–2:24 | Revised 22 January deadline, before/after evidence, impact review, explicit rebuild and revised calendar |
-| 2:24–2:47 | Architecture, public code/app and bounded verification evidence |
+| 0:00–0:22 | Student problem: one missed rule, fictional Asha and where to begin |
+| 0:21–0:42 | Guided PDF/photo upload, local extraction, scope review and consent |
+| 0:42–1:05 | Genuine Gemini plan, AND conditions, medical exception and practical actions |
+| 1:05–1:24 | Click Source, inspect original evidence, checklist and exports |
+| 1:24–1:45 | Hindi, Simple view, browser voice and optional device saving |
+| 1:45–2:05 | Prepare documents, check original instructions and unknown payment date |
+| 2:05–2:32 | Compare revised notice, inspect impact, explicit rebuild and updated calendar |
+| 2:32–2:55 | Return to Asha's next steps, bounded AI explanation, polite thank-you and invitation |
 
 ## Production and verification
 
@@ -25,7 +31,7 @@ The recording uses the deployed app and genuine API responses. Five operations w
 
 All documents are fictional. The photo example is a generated printed-page image, explicitly labelled; it does not establish physical-camera performance. AI/OCR waiting time is removed and labelled in the edit. The revised plan and downloaded `.ics` were checked to contain 22 January 2027 and no old 15 January event.
 
-The light 1080p/30 fps edit uses 0.4-second dissolves, a dedicated caption area and 38 synchronized caption cues derived from speech word boundaries. Narration is the generic synthetic Microsoft en-IN-PrabhatNeural voice, not an impersonation. Audio uses AAC stereo at 48 kHz, normalized near -16 LUFS without clipping. No music or paid service was used. Full technical decode and representative visual checks are recorded in `evaluation/final-demo-validation.json`. Perceptual listening by a human remains a useful final review; the automated environment could verify audio technically but could not hear its audio tool output.
+The light 1080p/30 fps edit uses 0.4-second dissolves, a dedicated caption area and synchronized caption cues derived from speech word boundaries. Narration is the generic synthetic Microsoft en-IN-PrabhatNeural voice, not an impersonation. Audio uses AAC stereo at 48 kHz, normalized near -16 LUFS without clipping. No music or paid service was used. Full technical decode and representative visual checks are recorded in `evaluation/final-demo-validation.json`. Perceptual listening by a human remains a useful final review; the automated environment could verify audio technically but could not hear its audio tool output.
 
 Original captures, API results, word-boundary data and edit metadata remain in ignored `demo-assets/final/`; original binary footage and Microsoft font files are excluded from Git. The MP4 is distributed through the public Drive link. Earlier recordings are superseded. Drive metadata confirms anyone-with-link Reader access, file size and MD5 matching the local export. An anonymous browser opened the final viewer and observed active playback beyond five seconds with no player error after processing completed.
 

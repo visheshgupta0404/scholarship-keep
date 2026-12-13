@@ -12,7 +12,7 @@ Public repository: https://github.com/visheshgupta0404/scholarship-keep
 
 Public app: https://scholarship-keep.visheshg990.workers.dev
 
-Final video: **2:46.97**, synchronized burned-in captions and English synthetic narration, genuine live app footage and labelled shortened waits.
+Final video: **2:55.40**, synchronized burned-in captions and English synthetic narration, genuine live app footage and labelled shortened waits.
 https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view
 
 ## Short description

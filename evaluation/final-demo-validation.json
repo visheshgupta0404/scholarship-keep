@@ -1,27 +1,27 @@
 {
-  "checkedAt": "2026-12-13T13:18:59.773Z",
+  "checkedAt": "2026-12-13T13:44:59.302Z",
   "file": "Scholarship-Keep-Demo.mp4",
-  "durationSeconds": 166.97,
-  "editDurationSeconds": 166.96666666666667,
+  "durationSeconds": 175.4,
+  "editDurationSeconds": 175.39999999999995,
   "width": 1920,
   "height": 1080,
   "fps": 30,
-  "sizeBytes": 15195544,
-  "md5": "5d807f40f54f068b03ae67dfc19ad336",
-  "sha256": "70eb366b88136f58b71a6c1d4e01e16a31286456b64d296ab1d72811ede9ad0e",
+  "sizeBytes": 28326560,
+  "md5": "e588acfd22526ede29616b40c96fd10f",
+  "sha256": "ed6e98f55bf7c685d1ce52cc60e008ee9753df7d580baab46688d2beb24f24a8",
   "audio": {
     "codec": "AAC",
     "sampleRate": 48000,
     "channels": 2,
-    "integratedLUFS": -16.04,
-    "truePeakDBTP": -4.13,
+    "integratedLUFS": -16.01,
+    "truePeakDBTP": -3.94,
     "perceptualListening": "Not completed: audio tool output unavailable to this model"
   },
   "captions": {
     "burnedIn": true,
     "sidecar": "Scholarship-Keep-Demo.srt",
-    "count": 38,
-    "maxCharactersPerSecond": 17.400063220229743,
+    "count": 43,
+    "maxCharactersPerSecond": 17.57551165753123,
     "overlap": false,
     "source": "Synthetic speech word-boundary timings, exact transcript checked"
   },
@@ -109,21 +109,20 @@
   "publicSharing": {
     "id": "1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu",
     "url": "https://drive.google.com/file/d/1JQfccUe_Bjh9i-2J-DtXKpdg83pnNfBu/view?usp=drivesdk",
-    "size": "15195544",
-    "md5": "5d807f40f54f068b03ae67dfc19ad336",
+    "size": "28326560",
+    "md5": "e588acfd22526ede29616b40c96fd10f",
     "anyoneReader": true,
-    "modifiedAt": "2026-12-13T13:19:26.772Z",
+    "modifiedAt": "2026-12-13T13:45:41.030Z",
     "checksumMatchesLocal": true,
-    "anonymousViewerHTTP": 200,
     "browserPlayback": {
-      "checkedAt": "2026-12-13T13:23:55.848Z",
+      "checkedAt": "2026-12-13T13:50:54.786Z",
       "anonymous": true,
       "status": 200,
       "processing": false,
       "observedPlayback": [
         {
-          "currentTime": 5.198954,
-          "duration": 167.02113378684808,
+          "currentTime": 6.067074,
+          "duration": 175.44997732426305,
           "paused": false,
           "readyState": 4,
           "error": null
@@ -131,10 +130,18 @@
       ]
     }
   },
-  "publicLinks": {
-    "appHTTP": 200,
-    "healthHTTP": 200,
-    "repoHTTP": 200,
-    "githubPrivate": false
+  "revision": {
+    "story": "Fictional student Asha: missed instructions, review, evidence, questions and revised notice",
+    "opening": "One missed instruction can put a scholarship renewal at risk.",
+    "ending": "Thank you for watching. Please try Scholarship Keep with the public app and sample documents.",
+    "guidedZoom": {
+      "maximumFactor": 1.1,
+      "curve": "sine-squared push-in and pull-back",
+      "chapters": [3, 4, 5, 6, 7],
+      "headersAndCaptionsStationary": true
+    },
+    "reusedVerifiedLiveCapture": true,
+    "additionalAIRequests": 0,
+    "inspectedFramesSeconds": [2, 52, 68, 136, 169]
   }
 }

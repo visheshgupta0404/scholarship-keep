@@ -1,176 +1,196 @@
 1
-00:00:00,445 --> 00:00:03,362
-A scholarship renewal is more than a deadline.
+00:00:00,445 --> 00:00:04,121
+One missed instruction can put
+a scholarship renewal at risk.
 
 2
-00:00:03,866 --> 00:00:08,814
-Students can miss an attendance rule,
-a signed certificate, or an exception.
+00:00:04,669 --> 00:00:08,636
+Meet Asha, a fictional student
+balancing classes and fees.
 
 3
-00:00:09,357 --> 00:00:13,472
-Scholarship Keep turns public renewal
-notices into source-backed next
+00:00:09,156 --> 00:00:13,881
+She sees the deadline, but misses
+signed proof and attendance conditions.
 
 4
-00:00:13,497 --> 00:00:17,435
-steps for Indian college
-students, in English and Hindi.
+00:00:14,390 --> 00:00:15,723
+Where should she begin?
 
 5
-00:00:18,545 --> 00:00:20,949
-I upload a fictional two-page policy.
+00:00:16,243 --> 00:00:20,426
+Scholarship Keep turns confusion
+into source-backed next steps.
 
 6
-00:00:21,475 --> 00:00:26,472
-PDFs and printed-page photos are
-supported, with extraction and OCR in
+00:00:21,545 --> 00:00:25,623
+First, upload a public policy
+PDF or printed-page photo.
 
 7
-00:00:26,497 --> 00:00:31,617
-the browser. I check the text and
-academic cycle, then consent to AI
+00:00:26,160 --> 00:00:31,242
+Check the extracted text and academic
+cycle, then consent to AI processing.
 
 8
-00:00:31,642 --> 00:00:36,613
-processing. This free prototype
-accepts public or fictional documents,
+00:00:31,774 --> 00:00:34,624
+Extraction and OCR run in the browser.
 
 9
-00:00:36,664 --> 00:00:38,414
-not personal records.
+00:00:35,167 --> 00:00:39,628
+Asha uses fictional documents; this
+free prototype does not accept personal
 
 10
-00:00:39,545 --> 00:00:41,591
-This is a real Gemini result.
+00:00:39,653 --> 00:00:40,700
+records.
 
 11
-00:00:42,129 --> 00:00:48,338
-Both a minimum CGPA of 7.5 and 75
-percent attendance are required.
+00:00:42,545 --> 00:00:44,938
+Now look at her real Gemini plan.
 
 12
-00:00:48,881 --> 00:00:53,845
-The medical exception covers 70 to
-below 75 percent, with no automatic
+00:00:45,463 --> 00:00:51,238
+Asha needs both a CGPA of 7.5
+and 75 percent attendance.
 
 13
-00:00:53,870 --> 00:00:59,470
-approval. Actions, proof, deadlines and
-consequences stay visible, including
+00:00:51,758 --> 00:00:56,599
+The medical exception covers 70 to
+below 75 percent, without automatic
 
 14
-00:00:59,495 --> 00:01:00,910
-the renewal form.
+00:00:56,624 --> 00:01:02,012
+approval. She can see what to do, what
+proof to collect, and what happens
 
 15
-00:01:01,978 --> 00:01:06,748
-Open an instruction to inspect its
-quotation and original PDF page.
+00:01:02,037 --> 00:01:03,977
+if she misses the deadline.
 
 16
-00:01:07,341 --> 00:01:11,713
-The policy requires both academic
-and attendance conditions, not just
+00:01:05,078 --> 00:01:06,690
+But why trust a summary?
 
 17
-00:01:11,738 --> 00:01:16,274
-one. Checklist statuses track
-my actions, not approval.
+00:01:07,227 --> 00:01:10,635
+Click Source to check the
+quotation and original PDF.
 
 18
-00:01:16,783 --> 00:01:20,676
-I can also export source
-evidence and calendar dates.
+00:01:11,155 --> 00:01:15,367
+Asha verifies the rule, then tracks
+her next action in the checklist.
 
 19
-00:01:21,811 --> 00:01:26,191
-Switch to Hindi, or use Simple
-view for one action at a time.
+00:01:15,898 --> 00:01:18,448
+A tick records progress, not approval.
 
 20
-00:01:26,705 --> 00:01:30,036
-Numbers, conditions and warnings remain visible.
+00:01:18,957 --> 00:01:22,849
+Export evidence and calendar
+dates to take the plan with you.
 
 21
-00:01:30,556 --> 00:01:33,228
-Read-aloud uses available browser voices.
+00:01:24,145 --> 00:01:26,900
+Prefer Hindi? Switch the language.
 
 22
-00:01:33,748 --> 00:01:38,120
-Device saving is optional and off
-by default; clearing stays under my
+00:01:27,465 --> 00:01:29,657
+Want less information at once?
 
 23
-00:01:38,145 --> 00:01:39,181
-control.
+00:01:30,200 --> 00:01:33,653
+Choose Simple view and
+follow one action at a time.
 
 24
-00:01:40,278 --> 00:01:44,394
-Questions use the supplied pages,
-with original document instructions
+00:01:34,184 --> 00:01:36,577
+Conditions and warnings stay visible.
 
 25
-00:01:44,419 --> 00:01:49,764
-available to check. The renewal form
-and conditional proof are kept visible.
+00:01:37,097 --> 00:01:39,769
+Read-aloud uses available browser voices.
 
 26
-00:01:50,273 --> 00:01:54,868
-When I ask for the payment date, it
-stays unknown, because the policy
+00:01:40,289 --> 00:01:44,182
+Saving on this device is
+optional and off by default.
 
 27
-00:01:54,893 --> 00:01:56,532
-does not state one.
+00:01:45,311 --> 00:01:48,240
+Next, Asha checks which documents to prepare.
 
 28
-00:01:57,645 --> 00:02:03,568
-A revised notice changes the deadline
-from 15 to 22 January 2027 for
+00:01:48,788 --> 00:01:52,714
+Original instructions keep the form
+and conditional proof visible for
 
 29
-00:02:03,593 --> 00:02:08,485
-the same cycle. Comparison shows
-original and revised evidence, plus
+00:01:52,739 --> 00:01:56,583
+review. She also asks when payment will arrive.
 
 30
-00:02:08,510 --> 00:02:12,365
-checklist impact. Nothing is silently applied.
+00:01:57,092 --> 00:02:01,270
+The answer stays unknown because
+her policy does not state a date.
 
 31
-00:02:12,929 --> 00:02:17,369
-I review, consent and rebuild
-explicitly, with recovery to the earlier
+00:02:01,824 --> 00:02:04,366
+A confident guess would not help her.
 
 32
-00:02:17,394 --> 00:02:23,429
-plan available. The new plan and
-downloaded calendar now use 22 January.
+00:02:05,478 --> 00:02:11,498
+Then a revised notice arrives:
+15 becomes 22 January 2027.
 
 33
-00:02:24,511 --> 00:02:29,710
-React and TypeScript power the
-interface; local PDF and OCR extraction
+00:02:12,024 --> 00:02:15,845
+Instead of guessing which date
+applies, compare the notices.
 
 34
-00:02:29,735 --> 00:02:32,194
-feed Gemini through a Cloudflare Worker.
+00:02:16,388 --> 00:02:19,461
+Inspect both quotations and checklist impact.
 
 35
-00:02:32,743 --> 00:02:35,660
-Code checks quotations and numerical claims.
+00:02:20,004 --> 00:02:23,401
+Review the documents, consent
+and rebuild explicitly.
 
 36
-00:02:36,214 --> 00:02:39,711
+00:02:23,932 --> 00:02:29,320
+The revised plan and downloaded calendar
+now use 22 January, with earlier-plan
+
+37
+00:02:29,345 --> 00:02:30,894
+recovery available.
+
+38
+00:02:32,345 --> 00:02:36,010
+Asha now has clearer next
+steps and evidence to check.
+
+39
+00:02:36,569 --> 00:02:40,290
+Gemini interprets; code checks
+quotations and numbers.
+
+40
+00:02:40,821 --> 00:02:44,319
 Public code includes setup
 and regression evidence.
 
-37
-00:02:40,231 --> 00:02:44,369
-Scholarship Keep clarifies the next
-action; the scholarship office still
+41
+00:02:44,839 --> 00:02:47,612
+The scholarship office still decides renewal.
 
-38
-00:02:44,394 --> 00:02:45,910
-decides renewal.
+42
+00:02:48,109 --> 00:02:49,464
+Thank you for watching.
+
+43
+00:02:50,029 --> 00:02:54,324
+Please try Scholarship Keep with the
+public app and sample documents.

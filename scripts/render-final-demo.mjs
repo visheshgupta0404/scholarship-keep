@@ -271,6 +271,20 @@ for (let i = 0; i < 8; i++) {
     v = out;
     length += parts[j].duration - fade;
   }
+  // Gentle guided push-in and pull-back within app footage only.
+  // Headers and captions remain stationary; 10% magnification retains context.
+  if (i >= 2 && i <= 6) {
+    const frames = Math.ceil(durations[i] * 30);
+    const z = "1+0.10*pow(sin(PI*on/" + (frames - 1) + "),2)";
+    filters.push(
+      "[" +
+        v +
+        "]scale=3200:1440,zoompan=z='" +
+        z +
+        "':x='(iw-iw/zoom)*0.70':y='(ih-ih/zoom)*0.45':d=1:s=1600x720:fps=30,setsar=1[guided]",
+    );
+    v = "guided";
+  }
   let frame =
     "[" +
     v +
